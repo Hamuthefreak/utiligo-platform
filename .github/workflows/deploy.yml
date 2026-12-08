@@ -1,11 +1,9 @@
 name: Deploy to InfinityFree FTP
 
-# Runs automatically on every push to main
+# Manual only: utiligo.ca now serves the agency site from Hamuthefreak/utiligo-site.
+# A push to this repo must not be able to overwrite the live site. To deploy this
+# platform again, run the workflow from the Actions tab.
 on:
-  push:
-    branches:
-      - main
-  # Also lets you trigger it manually from the Actions tab
   workflow_dispatch:
 
 jobs:
