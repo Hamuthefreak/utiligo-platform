@@ -5,6 +5,9 @@ name: tests
 # MySQL to be meaningful, because most of what it asserts is the result of a
 # real UPDATE — the guards in the SQL, not just their text.
 #
+# The platform lives in legacy/ now; the suite calls includes/ and config.php
+# relative to its own folder, so it keeps working from there.
+#
 # No secrets are required. Stripe is replaced by tests/lib/stripe_stub.php and
 # signatures are made with a test webhook secret, so the suite never reaches the
 # network and cannot touch a live payment account.
@@ -87,12 +90,12 @@ jobs:
       # --require-db turns a missing database into a failure: a green run must
       # mean the entitlement UPDATE really executed, not that it was skipped.
       - name: Run the payment-path suite
-        run: php tests/run.php --require-db
+        run: php legacy/tests/run.php --require-db
 
       - name: Upload the application error log on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: app-errors
-          path: tests/tmp/app_errors.log
+          path: legacy/tests/tmp/app_errors.log
           if-no-files-found: ignore

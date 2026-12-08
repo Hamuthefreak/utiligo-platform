@@ -1,9 +1,12 @@
 name: Deploy to InfinityFree FTP
 
-# Manual only: utiligo.ca now serves the agency site from Hamuthefreak/utiligo-site.
-# A push to this repo must not be able to overwrite the live site. To deploy this
-# platform again, run the workflow from the Actions tab.
+# Runs automatically on every push to main. This repository now holds the
+# static agency site at its root, so a push publishes utiligo.ca.
 on:
+  push:
+    branches:
+      - main
+  # Also lets you trigger it manually from the Actions tab
   workflow_dispatch:
 
 jobs:
@@ -19,8 +22,9 @@ jobs:
         with:
           fetch-depth: 2   # needed so ftp-deploy can diff changed files only
 
-      # 2. Deploy changed files to InfinityFree via FTP
-      #    Uses: https://github.com/SamKirkland/FTP-Deploy-Action
+      # 2. Deploy the repo root to InfinityFree via FTP.
+      #    Secrets live in Settings -> Secrets and variables -> Actions.
+      #    They are never written into this repository.
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -32,36 +36,30 @@ jobs:
           protocol: ftp
 
           # --- Paths ---
-          # local-dir: the folder inside your repo to deploy (trailing slash required)
-          # Use './' to deploy the whole repo root, or 'htdocs/' if your files live there
+          # The repo root is the site. server-dir is the same folder the
+          # platform has always deployed to.
           local-dir: ./
-          # server-dir: the remote folder on InfinityFree (usually htdocs/)
           server-dir: /utiligo.ca/htdocs/
 
           # --- Smart sync options ---
-          # Only upload files that actually changed (saves time + quota)
+          # Only upload files that actually changed. Never delete remote files:
+          # the retired platform's PHP is still on the server, and the root
+          # .htaccess is what stops it being served.
           dangerous-clean-slate: false
 
-          # Files/folders to NEVER upload to the server
+          # Files/folders that must never go to the server.
+          # legacy/ is the preserved platform: it stays in git and is never
+          # uploaded, so no platform PHP reaches the web root from here.
           exclude: |
             **/.git*
             **/.git*/**
-            **/node_modules/**
             .github/**
+            .gitignore
             README.md
+            legacy/**
             *.zip
-            storage/error_log.txt
-            storage/error_log.txt.*.bak
-            # The settings page's own record of what it saved, in the folder an
-            # operator checks in FTP. It only ever exists on the server, and a deploy
-            # that uploaded a local copy would overwrite the evidence a live failure
-            # is diagnosed from.
-            storage/config_overrides.log
-            storage/config_overrides.log.*
-            config.php
 
-          # Print every file being transferred (useful for debugging)
           log-level: verbose
 
       - name: Deployment complete
-        run: echo "Deployed to InfinityFree successfully!"
+        run: echo "Deployed utiligo.ca"
