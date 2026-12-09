@@ -1,0 +1,478 @@
+@import 'tailwindcss';
+
+/*
+  Self-hosted fonts, subsetted to the characters this site uses and limited to
+  the weights the design uses (Inter 400 / 500 / 600, Plus Jakarta 500 to 800).
+  No request leaves the site for a font. The fallback faces below use the same
+  measurements as the web fonts, so the swap does not reflow the page.
+*/
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans.woff2') format('woff2');
+  font-weight: 500 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
+  size-adjust: 96%;
+  ascent-override: 96.9%;
+  descent-override: 24.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Jakarta Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
+  size-adjust: 96.2%;
+  ascent-override: 103.8%;
+  descent-override: 22.2%;
+  line-gap-override: 0%;
+}
+
+/*
+  Utiligo design tokens (from the original template). A pale sky, a painted meadow, near-black type,
+  one lime accent for primary actions and a deep leaf green for accent text.
+  The canvas is a warm paper tint that carries down the whole page: a fixed, very faint mesh of the
+  brand colours over a long vertical wash, plus a light grain. No section ever sits on plain white.
+  Everything rounded is a squircle (see the base layer); circles opt out
+  with .round. src/lib/tokens.ts mirrors these values for the style guide.
+*/
+@theme {
+  --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Jakarta Fallback', 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Canvas (warm paper, never plain white) */
+  --color-sky: #b8d5ec;
+  --color-haze: #dfe8ee;
+  --color-paper: #f7f3e9;
+  --color-card: #fffdf8;
+  --color-wash: #f2efe6;
+  --color-wash-2: #e9e5da;
+  --color-line: #e2ddd0;
+  --color-line-strong: #cdc8ba;
+
+  /* Text */
+  --color-ink: #121511;
+  --color-body: #2f3530;
+  --color-muted: #586159;
+  --color-faint: #636c64;
+  --color-on-dark: #f7f8f5;
+
+  /* Accent */
+  --color-lime: #9fe270;
+  --color-lime-hover: #8fd85d;
+  --color-lime-press: #7fcb4c;
+  --color-lime-soft: #e6f8d8;
+  --color-leaf: #3b7a1a;
+  --color-leaf-deep: #2a5a12;
+  --color-night: #141714;
+  --color-night-hover: #2a2e2a;
+
+  /* Data */
+  --color-data-1: #8fd85d;
+  --color-data-2: #3b7a1a;
+  --color-data-3: #6fa8d6;
+  --color-data-4: #e5a33a;
+  --color-data-5: #d9654c;
+
+  /* Status */
+  --color-ok: #24722f;
+  --color-ok-soft: #e3f5e4;
+  --color-warn: #9a6200;
+  --color-warn-soft: #fdf1d9;
+  --color-bad: #b23224;
+  --color-bad-soft: #fbe5e1;
+
+  --radius-pill: 999px;
+  --radius-control: 12px;
+  --radius-card: 22px;
+  --radius-card-sm: 16px;
+  --radius-frame: 18px;
+
+  --shadow-card: 0 1px 2px rgb(18 21 17 / 0.04), 0 6px 24px -12px rgb(18 21 17 / 0.12);
+  --shadow-raised: 0 2px 4px rgb(18 21 17 / 0.04), 0 18px 48px -18px rgb(18 21 17 / 0.22);
+  --shadow-mock: 0 30px 80px -30px rgb(22 46 40 / 0.45), 0 2px 6px rgb(22 46 40 / 0.08);
+  --shadow-pop: 0 12px 32px -8px rgb(18 21 17 / 0.22), 0 0 0 1px rgb(18 21 17 / 0.06);
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+
+  --animate-pulse-dot: pulse-dot 2.4s ease-out infinite;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-spin: spin 0.8s linear infinite;
+
+  @keyframes pulse-dot {
+    0% { box-shadow: 0 0 0 0 rgb(36 114 47 / 0.45); }
+    100% { box-shadow: 0 0 0 8px rgb(36 114 47 / 0); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  @keyframes drift {
+    from { transform: translateX(-2%); }
+    to { transform: translateX(2%); }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+}
+
+/* Slow ambient movement for the big illustrations. Kept in plain CSS with the
+   translate utilities (which use the separate `translate` property), so the
+   two never fight. */
+@keyframes ambient-drift {
+  0% { transform: scale(1.004) translate3d(-0.4%, 0, 0); }
+  100% { transform: scale(1.035) translate3d(0.4%, -0.7%, 0); }
+}
+@keyframes ambient-glow {
+  0% { opacity: 0.55; transform: scale(1); }
+  100% { opacity: 0.9; transform: scale(1.06); }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+    border-color: var(--color-line);
+  }
+  .round,
+  .round::before,
+  .round::after {
+    corner-shape: round;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 88px;
+    background-color: var(--color-paper);
+  }
+  body {
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    /* Grain (tiled), a faint fixed mesh of sky and lime, then a long warm wash
+       that shifts hue from top to bottom of the document. */
+    background-color: var(--color-paper);
+    background-image:
+      url('/images/grain.webp'),
+      radial-gradient(52rem 26rem at 10% -6%, rgb(184 213 236 / 0.55), transparent 62%),
+      radial-gradient(40rem 24rem at 94% 4%, rgb(159 226 112 / 0.28), transparent 65%),
+      radial-gradient(38rem 26rem at 84% 48%, rgb(229 196 142 / 0.2), transparent 66%),
+      radial-gradient(46rem 30rem at 2% 72%, rgb(184 213 236 / 0.34), transparent 66%),
+      linear-gradient(180deg, #f9f5ec 0%, #f4f5ec 15%, #eef3e9 32%, #e9f1f2 50%, #f2f1e4 68%, #f8f3e8 84%, #f3f2e7 100%);
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 72px 72px, cover, cover, cover, cover, 100% 100%;
+    background-attachment: scroll, fixed, fixed, fixed, fixed, scroll;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-leaf);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role='button'],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+}
+
+/* Entrance and slide animations, in plain CSS. One curve, the brand one, so
+   everything moves the same way it did before. */
+/*
+  The hero window scrolls inside its own frame. With a mouse, the page must
+  not move while the pointer is over the window, so the scroll stops at the
+  frame's end (contain). On touch, the page takes the gesture back once the
+  window reaches its end, which gives a short scroll of the window first.
+*/
+.window-scroll {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.window-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .window-scroll {
+    overscroll-behavior-y: contain;
+  }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translate3d(0, var(--rise, 16px), 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sheet-in-right {
+  from { transform: translate3d(100%, 0, 0); }
+  to { transform: none; }
+}
+@keyframes sheet-in-left {
+  from { transform: translate3d(-100%, 0, 0); }
+  to { transform: none; }
+}
+@keyframes sheet-out-right {
+  from { transform: none; }
+  to { transform: translate3d(100%, 0, 0); }
+}
+@keyframes sheet-out-left {
+  from { transform: none; }
+  to { transform: translate3d(-100%, 0, 0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@layer components {
+  /* Fade and rise on mount (the hero copy, the wizard result). */
+  .rise-in {
+    animation: rise-in var(--rise-dur, 0.8s) var(--ease-brand) var(--rise-delay, 0s) both;
+  }
+  /* Fade and rise when the block scrolls into view; Reveal adds .is-in. */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-y, 18px), 0);
+    transition:
+      opacity 0.7s var(--ease-brand) var(--reveal-delay, 0s),
+      transform 0.7s var(--ease-brand) var(--reveal-delay, 0s);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+  /* The mobile sheet, in and out. */
+  .sheet-in-right { animation: sheet-in-right 0.38s var(--ease-brand) both; }
+  .sheet-in-left { animation: sheet-in-left 0.38s var(--ease-brand) both; }
+  .sheet-out-right { animation: sheet-out-right 0.32s cubic-bezier(0.4, 0, 1, 1) both; }
+  .sheet-out-left { animation: sheet-out-left 0.32s cubic-bezier(0.4, 0, 1, 1) both; }
+  .sheet-backdrop-in { animation: fade-in 0.2s linear both; }
+  .sheet-backdrop-out { animation: fade-out 0.2s linear both; }
+
+  /* The one-page sheet: an A4 portrait box, the same on screen and on paper. */
+  .sheet {
+    width: 100%;
+    max-width: 210mm;
+    padding: 24px 20px 28px;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-card);
+    box-shadow: 0 30px 70px -40px rgb(18 21 17 / 0.45);
+  }
+  @media (min-width: 900px) {
+    .sheet {
+      min-height: 297mm;
+      padding: 15mm 16mm;
+    }
+  }
+  .sheet-h2 {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-leaf);
+  }
+
+  /* The phone action bar. Shown under 720 px only; App decides the pages.
+     .action-bar-space keeps the footer clear of it. */
+  .action-bar {
+    display: none;
+  }
+  @media (max-width: 719px) {
+    .action-bar {
+      display: block;
+      transition: transform 0.24s var(--ease-brand);
+    }
+    .action-bar-hide {
+      transform: translate3d(0, 110%, 0);
+      visibility: hidden;
+      transition: transform 0.2s var(--ease-brand), visibility 0s linear 0.2s;
+    }
+    .action-bar-space {
+      padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  /* A forced state for the style guide: data-force pins hover/focus/pressed. */
+  .ring-focus {
+    outline: 2px solid var(--color-leaf);
+    outline-offset: 2px;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-wash-2) 25%, var(--color-wash) 50%, var(--color-wash-2) 75%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .prose-docs p {
+    margin-top: 1em;
+    line-height: 1.7;
+  }
+  .prose-docs code:not(pre code) {
+    border-radius: 6px;
+    background: var(--color-wash-2);
+    padding: 0.1em 0.4em;
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--color-ink);
+  }
+  /* Slow breathing on the painted scenes. Nothing jumps; nothing blocks a tap. */
+  .ambient {
+    animation: ambient-drift 28s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .ambient-slow {
+    animation: ambient-drift 38s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .glow {
+    animation: ambient-glow 14s ease-in-out infinite alternate;
+  }
+  /* Accent underline for inline links that sit in running copy. */
+  .link-accent {
+    color: var(--color-leaf);
+    font-weight: 600;
+    /* A finger needs 44 px. Padding on an inline element widens the tap box
+       without moving the words or the line. */
+    padding-block: 0.85rem;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-leaf) 40%, transparent);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+    transition: text-decoration-color 200ms var(--ease-soft), color 200ms var(--ease-soft);
+  }
+  .link-accent:hover {
+    color: var(--color-leaf-deep);
+    text-decoration-color: var(--color-leaf);
+  }
+}
+
+/*
+  Print rules for the one-page sheet only. The page adds .one-pager to <body>
+  while it is open, so no other page prints differently. One A4 sheet, black
+  text on white, no background blocks that drink ink.
+*/
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  body.one-pager {
+    background: #fff !important;
+  }
+  body.one-pager #root > header,
+  body.one-pager #root > footer,
+  body.one-pager .no-print {
+    display: none !important;
+  }
+  body.one-pager main,
+  body.one-pager article {
+    padding: 0 !important;
+  }
+  body.one-pager .sheet {
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #fff;
+  }
+  body.one-pager .sheet * {
+    color: #000 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-color: #8a8a8a !important;
+  }
+  body.one-pager .sheet img {
+    filter: grayscale(1) contrast(1.05);
+    border: 1px solid #8a8a8a;
+  }
+  /* The mark and the QR keep two colours on paper: black and white. */
+  body.one-pager .sheet .logo-tile { fill: #000 !important; }
+  body.one-pager .sheet .logo-pane { fill: #fff !important; }
+  body.one-pager .sheet .qr-bg { fill: #fff !important; }
+  body.one-pager .sheet .qr-fg { fill: #000 !important; }
+  body.one-pager .sheet header,
+  body.one-pager .sheet section,
+  body.one-pager .sheet footer,
+  body.one-pager .sheet li,
+  body.one-pager .sheet tr {
+    break-inside: avoid;
+  }
+  body.one-pager .sheet h1,
+  body.one-pager .sheet h2 {
+    break-after: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Motion off means the work is already finished, never hidden. */
+  .reveal,
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .rise-in,
+  .sheet-in-right,
+  .sheet-in-left,
+  .sheet-out-right,
+  .sheet-out-left,
+  .sheet-backdrop-in,
+  .sheet-backdrop-out {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  /* The painted scenes, the count-up and the marquee-slow drift stand still. */
+  .ambient,
+  .ambient-slow,
+  .glow {
+    animation: none;
+    transform: none;
+  }
+  .action-bar,
+  .action-bar-hide {
+    transition: none;
+  }
+}

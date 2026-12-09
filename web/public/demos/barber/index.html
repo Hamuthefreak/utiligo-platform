@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rue Wellington Barbers — demo site by Utiligo</title>
+<meta name="description" content="Demo site: a barbershop on Rue Wellington in Verdun, Montreal. Hours, prices and how to book a chair. Made by Utiligo." />
+<link rel="canonical" href="https://utiligo-r41y7a.freebuff.site/demos/barber" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Rue Wellington Barbers — demo site by Utiligo" />
+<meta property="og:description" content="A demo barbershop site: hours, prices and booking. Made by Utiligo, Montreal." />
+<meta property="og:image" content="https://utiligo-r41y7a.freebuff.site/share/demo-barber.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://utiligo-r41y7a.freebuff.site/share/demo-barber.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<style>
+  :root{
+    --ink:#14110f; --cream:#f6efe4; --paper:#fffdf8; --amber:#8a4a0d; --amber-soft:#f6e3c8;
+    --muted:#5d5348; --line:#e2d6c4;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 var(--sans)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+  .strip{background:var(--ink);color:#f6efe4;font-size:12.5px}
+  .strip .wrap{display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:40px;flex-wrap:wrap}
+  .strip a{color:#f6efe4;text-underline-offset:3px}
+  header.site{border-bottom:1px solid var(--line);background:var(--cream)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px;flex-wrap:wrap}
+  .brand{font-family:var(--serif);font-size:22px;letter-spacing:-.01em;text-decoration:none;line-height:1.1}
+  .brand span{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  nav.top{display:flex;gap:1.25rem;font-size:14px}
+  nav.top a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+  nav.top a:hover,nav.top a:focus-visible{border-color:var(--amber)}
+  .hero{display:grid;gap:2rem;padding:2.5rem 0 3rem}
+  .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin:0 0 .75rem}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.04;letter-spacing:-.02em;margin:0 0 1rem}
+  .lede{font-size:1.05rem;color:var(--muted);max-width:34ch;margin:0 0 1.5rem}
+  .cta{display:inline-flex;align-items:center;gap:.6rem;background:var(--ink);color:#fff;text-decoration:none;padding:.9rem 1.4rem;border-radius:2px;font-weight:600;font-size:15px}
+  .cta:hover,.cta:focus-visible{background:var(--amber)}
+  .cta small{font-weight:400;opacity:.8}
+  .hero figure{margin:0;border:1px solid var(--line);background:var(--paper);padding:8px}
+  .hero figure img{width:100%;height:auto;aspect-ratio:640/511;object-fit:cover}
+  .hero figcaption{font-size:12px;color:var(--muted);padding:8px 2px 0}
+  section{padding:2.75rem 0;border-top:1px solid var(--line)}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,4.5vw,2rem);margin:0 0 1.25rem;letter-spacing:-.01em}
+  .cols{display:grid;gap:2rem}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:.6rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600}
+  td.price{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hours td:first-child{color:var(--muted)}
+  .hours td:last-child{text-align:right}
+  .note{font-size:13px;color:var(--muted);margin-top:.75rem}
+  .map{border:1px solid var(--line);background:
+    repeating-linear-gradient(0deg,transparent 0 23px,#e8ddcc 23px 24px),
+    repeating-linear-gradient(90deg,transparent 0 23px,#e8ddcc 23px 24px),
+    var(--paper);
+    min-height:180px;display:grid;place-items:center;text-align:center;padding:1rem}
+  .map p{margin:0;font-size:13px;color:var(--muted);background:var(--cream);padding:.4rem .7rem;border:1px solid var(--line)}
+  .visit p{margin:.25rem 0;font-size:15px}
+  .visit a{color:var(--amber);text-underline-offset:3px}
+  footer.site{background:var(--ink);color:#efe6d8;padding:2rem 0;font-size:13.5px}
+  footer.site .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:center}
+  footer.site a{color:#fff;text-underline-offset:3px}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  .words{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+  .words li{background:var(--paper);border:1px solid var(--line);padding:1rem 1.1rem}
+  .words p{margin:0 0 .45rem;font-size:15px;line-height:1.55}
+  .words cite{font-style:normal;font-size:12.5px;color:var(--muted)}
+  .qa{display:grid;gap:1.4rem;max-width:60ch}
+  .qa h3{font-family:var(--serif);font-weight:400;font-size:1.15rem;margin:0 0 .2rem}
+  .qa p{margin:0;font-size:15px}
+  .call{display:grid;gap:2rem;background:var(--paper);border:1px solid var(--line);padding:1.4rem}
+  .call .hours{margin:0}
+  @media(max-width:759px){a{display:inline-flex;align-items:center;min-height:44px}.brand,.mark,.cta{min-height:48px}}
+  @media(min-width:760px){
+    .hero{grid-template-columns:1.05fr .95fr;align-items:center;padding:4rem 0 4.5rem;gap:3rem}
+    .cols{grid-template-columns:1fr 1fr;gap:3rem}
+    .cols.three{grid-template-columns:repeat(3,1fr)}
+    .words{grid-template-columns:1fr 1fr}
+    .call{grid-template-columns:1.1fr .9fr;align-items:start;padding:2rem 2.2rem}
+  }
+</style>
+</head>
+<body>
+<aside class="strip" aria-label="Demo notice"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></aside>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Rue Wellington Barbers<span>Verdun, Montreal</span></a>
+    <nav class="top" aria-label="Sections">
+      <a href="#hours">Hours</a>
+      <a href="#prices">Prices</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">Walk-ins welcome</p>
+      <h1>Two chairs, sharp cuts, no appointment needed.</h1>
+      <p class="lede">A neighbourhood barbershop on Rue Wellington. Open six days. Coffee while you wait.</p>
+      <a class="cta" href="tel:+15145550142">Call the shop <small>514-555-0142</small></a>
+      <p class="note">Example number for this demo. It does not reach a real shop.</p>
+    </div>
+    <figure>
+      <img src="/images/sample-barber.webp" width="560" height="447" alt="A painted barbershop with a mirror, a chair and a plant." />
+      <figcaption>The shop, painted for this demo.</figcaption>
+    </figure>
+  </div>
+
+  <section id="hours">
+    <div class="wrap cols">
+      <div>
+        <h2>Opening hours</h2>
+        <table class="hours">
+          <tbody>
+            <tr><td>Monday</td><td>Closed</td></tr>
+            <tr><td>Tuesday to Thursday</td><td>9:00 – 18:00</td></tr>
+            <tr><td>Friday</td><td>9:00 – 20:00</td></tr>
+            <tr><td>Saturday</td><td>8:30 – 17:00</td></tr>
+            <tr><td>Sunday</td><td>10:00 – 15:00</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Last cut 30 minutes before closing.</p>
+      </div>
+      <div>
+        <h2>Prices</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Cut</th><td class="price">$35</td></tr>
+            <tr><th scope="row">Cut and beard</th><td class="price">$50</td></tr>
+            <tr><th scope="row">Beard trim</th><td class="price">$20</td></tr>
+            <tr><th scope="row">Cut for a child, 12 and under</th><td class="price">$25</td></tr>
+            <tr><th scope="row">Hot towel shave</th><td class="price">$40</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Cash or card. Prices include tax.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap cols">
+      <div class="visit">
+        <h2>Where to find us</h2>
+        <p>4460 Rue Wellington</p>
+        <p>Verdun, Montreal, QC</p>
+        <p>Phone: <a href="tel:+15145550142">514-555-0142</a></p>
+        <p>Metro De l'Église, then a five-minute walk.</p>
+        <p class="note">The address and number are examples for this demo.</p>
+      </div>
+      <div class="map" role="img" aria-label="Simple map placeholder: the shop sits at the corner of Rue Wellington and Rue Gordon.">
+        <p>Corner of Rue Wellington and Rue Gordon</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="words">
+    <div class="wrap">
+      <h2>What people say</h2>
+      <ul class="words">
+        <li><p>“Walked in on a Thursday, waited eight minutes, and got the best fade I have had in Verdun.”</p><cite>Marc-André, Verdun</cite></li>
+        <li><p>“I bring my son here. Same chair, same ten minutes, no fuss.”</p><cite>Sarah, Pointe-Saint-Charles</cite></li>
+        <li><p>“The hot towel shave is worth the five extra minutes before a wedding.”</p><cite>Olivier, LaSalle</cite></li>
+        <li><p>“They remember my number three, and I have never had to explain it twice.”</p><cite>Dominique, Verdun</cite></li>
+      </ul>
+      <p class="note">Words written for this demo. The people are not real clients.</p>
+    </div>
+  </section>
+
+  <section id="ask">
+    <div class="wrap">
+      <h2>Three questions before you book</h2>
+      <div class="qa">
+        <div><h3>Do I need an appointment?</h3><p>No. Two chairs, walk-ins first. Call ahead if you want a set time, and we hold it for ten minutes.</p></div>
+        <div><h3>How long does a cut take?</h3><p>Twenty-five to forty minutes. A cut and a beard, about fifty. A hot towel shave, thirty.</p></div>
+        <div><h3>Do you cut curly hair?</h3><p>Yes. Ask for the chair by the window: that barber works dry, one curl at a time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap call">
+      <div>
+        <h2>Book a chair</h2>
+        <p>Call the shop and we will give you a time, or walk in and take the next chair.</p>
+        <a class="cta" href="tel:+15145550142">Call 514-555-0142</a>
+        <p class="note">Example number for this demo. It does not reach a real shop.</p>
+      </div>
+      <table class="hours">
+        <tbody>
+          <tr><td>Monday</td><td>Closed</td></tr>
+          <tr><td>Tuesday to Thursday</td><td>9:00 – 18:00</td></tr>
+          <tr><td>Friday</td><td>9:00 – 20:00</td></tr>
+          <tr><td>Saturday</td><td>8:30 – 17:00</td></tr>
+          <tr><td>Sunday</td><td>10:00 – 15:00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p style="margin:0">Demo site made by Utiligo — <a href="/">utiligo.ca</a> · <span lang="fr">Ce site est une démonstration</span></p>
+    <p style="margin:0">Tue–Thu 9–18 · Fri 9–20 · Sat 8:30–17 · Sun 10–15 · Mon closed</p>
+    <p style="margin:0"><a href="/contact">Want one like this?</a></p>
+  </div>
+</footer>
+</body>
+</html>

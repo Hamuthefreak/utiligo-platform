@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 427" width="640" height="427" role="img" aria-labelledby="t">
+  <title id="t">A painted basement corner: copper pipes along a plaster wall, a valve, a bucket under a drip and a toolbox on the floor.</title>
+  <rect width="640" height="427" fill="#f4efe6"/>
+  <!-- wall and floor -->
+  <rect x="0" y="0" width="640" height="330" fill="#eee6d8"/>
+  <rect x="0" y="330" width="640" height="97" fill="#cfc4b2"/>
+  <path d="M0 330 H640" stroke="#b7a996" stroke-width="3"/>
+  <!-- window light -->
+  <rect x="436" y="44" width="150" height="104" fill="#dfe7ec" stroke="#b7a996" stroke-width="4"/>
+  <path d="M511 44 V148 M436 96 H586" stroke="#b7a996" stroke-width="3"/>
+  <path d="M436 148 L320 330 H520 L586 148 Z" fill="#f7f2e7" opacity="0.45"/>
+  <!-- copper pipes -->
+  <g stroke="#b06a2c" stroke-width="16" fill="none" stroke-linecap="round">
+    <path d="M64 96 H300"/>
+    <path d="M300 96 V236"/>
+    <path d="M300 236 H212"/>
+  </g>
+  <g stroke="#8c5220" stroke-width="3" fill="none">
+    <path d="M64 90 H300" opacity="0.5"/>
+    <path d="M294 96 V236" opacity="0.5"/>
+  </g>
+  <!-- pipe brackets -->
+  <rect x="118" y="86" width="12" height="20" rx="3" fill="#2b3b4a"/>
+  <rect x="238" y="86" width="12" height="20" rx="3" fill="#2b3b4a"/>
+  <!-- valve -->
+  <circle cx="300" cy="176" r="26" fill="#cf5a37"/>
+  <circle cx="300" cy="176" r="26" fill="none" stroke="#8f3a20" stroke-width="3"/>
+  <path d="M300 152 V200 M276 176 H324 M283 159 L317 193 M317 159 L283 193" stroke="#f4efe6" stroke-width="4"/>
+  <!-- drip and bucket -->
+  <path d="M212 248 q6 12 0 18 q-6 -6 0 -18 Z" fill="#5b8fa8"/>
+  <path d="M212 274 q-4 9 0 13 q4 -4 0 -13 Z" fill="#5b8fa8" opacity="0.8"/>
+  <path d="M176 300 H248 L238 352 H186 Z" fill="#9aa7ae" stroke="#5f6b72" stroke-width="3"/>
+  <path d="M176 300 q36 -26 72 0" fill="none" stroke="#5f6b72" stroke-width="4"/>
+  <path d="M186 312 H238" stroke="#dfe7ec" stroke-width="6" opacity="0.7"/>
+  <!-- toolbox -->
+  <rect x="398" y="286" width="128" height="60" rx="6" fill="#cf5a37" stroke="#8f3a20" stroke-width="3"/>
+  <rect x="398" y="286" width="128" height="16" rx="6" fill="#e07a56"/>
+  <path d="M440 286 v-14 h44 v14" fill="none" stroke="#2b3b4a" stroke-width="6" stroke-linecap="round"/>
+  <rect x="446" y="308" width="32" height="6" rx="3" fill="#f4efe6"/>
+  <!-- wrench on the floor -->
+  <path d="M96 372 h96" stroke="#5f6b72" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="96" cy="372" r="14" fill="#7d8a91" stroke="#5f6b72" stroke-width="3"/>
+  <!-- wall patch, taped note -->
+  <rect x="520" y="206" width="78" height="60" rx="4" fill="#fffaf0" stroke="#c3b49b" stroke-width="2" transform="rotate(-4 520 206)"/>
+  <path d="M534 226 h50 M534 242 h34" stroke="#b7a996" stroke-width="4" transform="rotate(-4 520 206)"/>
+</svg>

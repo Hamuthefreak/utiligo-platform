@@ -1,0 +1,8 @@
+# Nothing in here belongs in git: the workflow makes all of it from the lockfile.
+node_modules
+dist
+.wrangler
+.dev.vars
+.dev.vars.*
+*.log
+.DS_Store

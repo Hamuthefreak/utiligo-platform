@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Café Bécane — demo site by Utiligo</title>
+<meta name="description" content="Demo site: a 28-seat café-bistro on Rue Beaubien in Rosemont, Montreal. The menu, the hours and a table to book. Made by Utiligo." />
+<link rel="canonical" href="https://utiligo-r41y7a.freebuff.site/demos/resto" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Café Bécane — demo site by Utiligo" />
+<meta property="og:description" content="A demo café-bistro site: the menu, the hours and a table to book. Made by Utiligo, Montreal." />
+<meta property="og:image" content="https://utiligo-r41y7a.freebuff.site/share/demo-resto.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://utiligo-r41y7a.freebuff.site/share/demo-resto.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<style>
+  :root{
+    --paper:#fbf6ec; --ink:#1a1512; --accent:#b3352a; --muted:#5b5148; --rule:#ddd0bb; --card:#fffdf7;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+  img{max-width:100%;display:block;height:auto}
+  a{color:inherit}
+  .wrap{width:min(1060px,100% - 2.5rem);margin-inline:auto}
+  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:9}
+  .skip:focus{left:.5rem;top:.5rem}
+  .strip{background:var(--ink);color:#f4ece0;font-size:12.5px}
+  .strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:.2rem 1rem;min-height:40px;padding:.45rem 0;flex-wrap:wrap}
+  .strip a{color:#f4ece0;text-underline-offset:3px}
+  .mast{padding:1.6rem 0 1.2rem;text-align:center;border-bottom:3px double var(--rule)}
+  .mast .name{font-family:var(--serif);font-size:clamp(2rem,6.5vw,3.1rem);line-height:1;margin:0;letter-spacing:.12em;text-transform:uppercase}
+  .mast .sub{margin:.75rem 0 0}
+  .hero{position:relative;display:grid;gap:2rem;padding:2.25rem 0 2.5rem}
+  .kicker,.mast .sub{margin:0 0 .7rem;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,6.6vw,3.5rem);line-height:1.02;letter-spacing:-.025em;margin:0 0 1rem}
+  .lede{font-size:1.05rem;color:var(--muted);max-width:36ch;margin:0 0 1.4rem}
+  .cta{display:inline-flex;align-items:baseline;gap:.55rem;background:var(--accent);color:#fff;text-decoration:none;padding:.85rem 1.3rem;border-radius:3px;font-weight:600;font-size:15px}
+  .cta:hover,.cta:focus-visible{background:#8f2a21}
+  .cta small{font-weight:400;font-size:13px;opacity:.95}
+  .fine{font-size:12.5px;color:var(--muted);margin:.7rem 0 0}
+  .shot{margin:0}
+  .shot img{width:100%;aspect-ratio:640/427;object-fit:cover;border:1px solid var(--rule)}
+  .book{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--accent);padding:1.1rem 1.15rem 1.2rem}
+  .book h2{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin:0 0 .2rem;letter-spacing:-.01em}
+  .book p{margin:0 0 .6rem;font-size:13.5px;color:var(--muted)}
+  .book dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem .8rem;margin:0 0 .9rem;font-size:14px}
+  .book dt{color:var(--muted)}
+  .book dd{margin:0}
+  .book .go{display:block;text-align:center;border:1px solid var(--ink);padding:.65rem .8rem;text-decoration:none;font-weight:600;font-size:14px}
+  .book .go:hover,.book .go:focus-visible{background:var(--ink);color:var(--paper)}
+  .sec{padding:2.6rem 0;border-top:1px solid var(--rule)}
+  h2.big{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,4.6vw,2.2rem);letter-spacing:-.01em;margin:0 0 .3rem}
+  .sub2{margin:0 0 1.6rem;font-size:14px;color:var(--muted)}
+  .menus{display:grid;gap:2.2rem}
+  h3{font-family:var(--serif);font-weight:400;font-size:1.1rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .7rem;padding-bottom:.45rem;border-bottom:1px solid var(--rule)}
+  ul.dish{list-style:none;margin:0;padding:0}
+  ul.dish li{display:flex;align-items:baseline;gap:.45rem;padding:.34rem 0;font-size:15.5px}
+  ul.dish .dot{flex:1;border-bottom:1px dotted #c3b49b;transform:translateY(-4px)}
+  ul.dish .p{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .drinks{margin:1.9rem 0 0;font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padding-top:.9rem}
+  .drinks strong{color:var(--ink);font-weight:600}
+  .cols{display:grid;gap:2.2rem}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:.5rem 0;border-bottom:1px solid var(--rule)}
+  th{font-weight:600}
+  .hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .note{font-size:13px;color:var(--muted);margin:.7rem 0 0}
+  .contact p{margin:.3rem 0;font-size:15.5px}
+  .contact a{color:var(--accent);text-underline-offset:3px}
+  footer{background:var(--ink);color:#f4ece0;padding:1.8rem 0;font-size:13.5px;margin-top:2.5rem}
+  footer .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:center}
+  footer a{color:#fff;text-underline-offset:3px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  @media(min-width:760px){
+    .menus{grid-template-columns:1fr 1fr;gap:2.6rem}
+    .cols{grid-template-columns:1fr 1fr;gap:3rem}
+  }
+  .words{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+  .words li{background:var(--card);border:1px solid var(--rule);padding:1rem 1.1rem}
+  .words p{margin:0 0 .45rem;font-family:var(--serif);font-size:16px;line-height:1.5}
+  .words cite{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .qa{display:grid;gap:1.4rem;max-width:62ch}
+  .qa h3{font-family:var(--sans);font-size:16px;letter-spacing:0;text-transform:none;border:0;padding:0;margin:0 0 .2rem;font-weight:600}
+  .qa p{margin:0;font-size:15px;color:var(--muted)}
+  .callbox{display:grid;gap:2rem;border:1px solid var(--rule);border-top:3px solid var(--accent);background:var(--card);padding:1.3rem}
+  .callbox h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:0 0 .4rem}
+  .callbox p{margin:0 0 .9rem;font-size:15px;color:var(--muted)}
+  .callbox table{margin:0}
+  @media(max-width:759px){a{display:inline-flex;align-items:center;min-height:44px}.brand,.mark,.cta{min-height:48px}}
+  @media(min-width:760px){.words{grid-template-columns:1fr 1fr}.callbox{grid-template-columns:1.1fr .9fr;align-items:start;gap:2.5rem;padding:1.8rem 2rem}}
+  @media(min-width:900px){
+    .hero{grid-template-columns:1.02fr .98fr;column-gap:3rem;padding:3.2rem 0 3.6rem;align-items:start}
+    .book{position:absolute;right:0;bottom:-1.6rem;width:19rem}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<aside class="strip" aria-label="Demo notice"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></aside>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="name">Café Bécane</p>
+    <p class="sub">Café-bistro · 28 seats · Rosemont, Montréal</p>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">Breakfast, lunch, natural wine</p>
+      <h1>A small room on Beaubien, warm from seven.</h1>
+      <p class="lede">Twelve tables, one kitchen, bread from the bakery across the street. Breakfast at seven, lunch until three, wine on Thursday, Friday and Saturday nights.</p>
+      <a class="cta" href="tel:+15145550182">Book a table <small>514-555-0182</small></a>
+      <p class="fine">Example number for this demo. It does not reach a real café.</p>
+    </div>
+    <figure class="shot">
+      <img src="/images/sample-resto.webp" width="640" height="427" alt="A painted café interior: round marble tables, bentwood chairs, a pastry counter and an olive tree by the window." />
+    </figure>
+    <aside class="book" aria-labelledby="book-h">
+      <h2 id="book-h">Book a table</h2>
+      <p>Lunch and wine nights. Same day is usually fine.</p>
+      <dl>
+        <dt>Day</dt><dd>Thursday to Sunday</dd>
+        <dt>Time</dt><dd>From 17:00, or 12:00 for lunch</dd>
+        <dt>Party</dt><dd>Two to eight people</dd>
+      </dl>
+      <a class="go" href="mailto:bonjour@cafebecane.example?subject=Table%20request%20from%20the%20Caf%C3%A9%20B%C3%A9cane%20demo">Ask for a table<span class="fine" style="display:block;text-align:center;margin:.25rem 0 0">Opens your email app</span></a>
+    </aside>
+  </div>
+
+  <section id="menu" class="sec" aria-labelledby="menu-h">
+    <div class="wrap">
+      <h2 class="big" id="menu-h">The menu, this week</h2>
+      <p class="sub2">Served from 7:00. Kitchen closes at 15:00. Prices in Canadian dollars, tax extra.</p>
+      <div class="menus">
+        <div>
+          <h3>Breakfast</h3>
+          <ul class="dish">
+            <li><span class="n">Two eggs, sourdough, brown butter</span><span class="dot"></span><span class="p">$11</span></li>
+            <li><span class="n">Soft eggs, chives, dark rye</span><span class="dot"></span><span class="p">$13</span></li>
+            <li><span class="n">Yogurt, honey, toasted sunflower seeds</span><span class="dot"></span><span class="p">$8</span></li>
+            <li><span class="n">Croissant, cultured butter, plum jam</span><span class="dot"></span><span class="p">$5.50</span></li>
+            <li><span class="n">Ham, cheddar and pickle on a baguette</span><span class="dot"></span><span class="p">$12</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Lunch</h3>
+          <ul class="dish">
+            <li><span class="n">Soup of the day, thick slice of bread</span><span class="dot"></span><span class="p">$9</span></li>
+            <li><span class="n">Chicken and leek pie, green salad</span><span class="dot"></span><span class="p">$18</span></li>
+            <li><span class="n">Grilled cheese on rye, house pickles</span><span class="dot"></span><span class="p">$14</span></li>
+            <li><span class="n">Market salad, lentils, soft egg</span><span class="dot"></span><span class="p">$15</span></li>
+            <li><span class="n">Chocolate tart, crème fraîche</span><span class="dot"></span><span class="p">$7</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="drinks"><strong>Drinks.</strong> Filter coffee $3 · flat white $4.75 · pot of tea $3.50 · fresh orange juice $5 · natural wine by the glass $9, by the bottle from $34. The evening menu changes on Thursday.</p>
+    </div>
+  </section>
+
+  <section id="visit" class="sec" aria-labelledby="visit-h">
+    <div class="wrap cols">
+      <div>
+        <h2 class="big" id="visit-h">Hours</h2>
+        <table class="hours">
+          <tbody>
+            <tr><th scope="row">Monday</th><td>Closed</td></tr>
+            <tr><th scope="row">Tuesday to Wednesday</th><td>7:00 – 15:00</td></tr>
+            <tr><th scope="row">Thursday to Friday</th><td>7:00 – 22:00</td></tr>
+            <tr><th scope="row">Saturday</th><td>8:00 – 22:00</td></tr>
+            <tr><th scope="row">Sunday</th><td>8:00 – 15:00</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Wine and small plates from 17:00 on Thursday, Friday and Saturday. No reservations for breakfast.</p>
+      </div>
+      <div class="contact">
+        <h2 class="big">Find us</h2>
+        <p>6123 Rue Beaubien Est</p>
+        <p>Rosemont, Montréal, QC</p>
+        <p>Phone: <a href="tel:+15145550182">514-555-0182</a></p>
+        <p>Email: <a href="mailto:bonjour@cafebecane.example">bonjour@cafebecane.example</a></p>
+        <p>Metro Beaubien, then the 18 bus east. Bikes on the pole out front.</p>
+        <p class="note">Address, phone and email are examples for this demo. Café Bécane is not a real café.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="words" class="sec" aria-labelledby="words-h">
+    <div class="wrap">
+      <h2 class="big" id="words-h">What the room says</h2>
+      <ul class="words">
+        <li><p>“The chicken and leek pie at noon is the best lunch in Rosemont.”</p><cite>Camille, Rosemont</cite></li>
+        <li><p>“We came for breakfast and nobody rushed us out when lunch started.”</p><cite>Jonas, La Petite-Patrie</cite></li>
+        <li><p>“The wine list is short and every bottle is good. That is rare.”</p><cite>Sophie, Rosemont</cite></li>
+        <li><p>“I work from the corner table twice a week. The coffee is real.”</p><cite>Thomas, Villeray</cite></li>
+      </ul>
+      <p class="note">Words written for this demo. The people are not real customers.</p>
+    </div>
+  </section>
+
+  <section id="ask" class="sec" aria-labelledby="ask-h">
+    <div class="wrap">
+      <h2 class="big" id="ask-h">Three questions before you come</h2>
+      <div class="qa" style="margin-top:1.2rem">
+        <div><h3>Do I need a reservation?</h3><p>For breakfast and lunch, no. For Thursday, Friday or Saturday evening, call before four and we hold a table.</p></div>
+        <div><h3>Can you seat eight?</h3><p>Yes, at the long table at the back. Call a day ahead and we set it before you arrive.</p></div>
+        <div><h3>Can I work there with a laptop?</h3><p>Before eleven and after two, yes. At lunch we need the tables, so we ask you to pack up by noon.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="call" class="sec" aria-labelledby="call-h">
+    <div class="wrap callbox">
+      <div>
+        <h2 id="call-h">Book a table</h2>
+        <p>Call and we will tell you what is free tonight. For a party over eight, call two days ahead.</p>
+        <a class="cta" href="tel:+15145550182">Call 514-555-0182</a>
+        <p class="note">Example number for this demo. It does not reach a real café.</p>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .4rem;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:0;padding:0">Open this week</h3>
+        <table class="hours">
+          <tbody>
+            <tr><th scope="row">Monday</th><td>Closed</td></tr>
+            <tr><th scope="row">Tuesday to Wednesday</th><td>7:00 – 15:00</td></tr>
+            <tr><th scope="row">Thursday to Friday</th><td>7:00 – 22:00</td></tr>
+            <tr><th scope="row">Saturday</th><td>8:00 – 22:00</td></tr>
+            <tr><th scope="row">Sunday</th><td>8:00 – 15:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">Demo site made by Utiligo — <a href="/">utiligo.ca</a> · <span lang="fr">Ce site est une démonstration</span></p>
+    <p style="margin:0">Tue–Wed 7–15 · Thu–Fri 7–22 · Sat 8–22 · Sun 8–15 · Mon closed</p>
+    <p style="margin:0"><a href="/contact">Want one like this?</a></p>
+  </div>
+</footer>
+</body>
+</html>

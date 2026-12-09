@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Plomberie Bélanger — demo site by Utiligo</title>
+<meta name="description" content="Demo site: a plumbing company on Rue Saint-Hubert in La Petite-Patrie, Montreal. Prices, hours, emergency line and how to call. Made by Utiligo." />
+<link rel="canonical" href="https://utiligo-r41y7a.freebuff.site/demos/plumber" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Plomberie Bélanger — demo site by Utiligo" />
+<meta property="og:description" content="A demo plumbing site: six jobs with prices, hours, an emergency line and a written price before work starts. Made by Utiligo, Montreal." />
+<meta property="og:image" content="https://utiligo-r41y7a.freebuff.site/share/demo-plumber.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://utiligo-r41y7a.freebuff.site/share/demo-plumber.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<style>
+  :root{
+    --navy:#12263a; --navy-soft:#1d3a55; --copper:#b06a2c; --copper-deep:#8c5220;
+    --cream:#f4efe6; --card:#fffdf8; --steel:#4d5c68; --line:#ddd2c0;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--navy);font:16px/1.62 var(--sans)}
+  img,svg{max-width:100%;display:block;height:auto}
+  a{color:var(--copper-deep)}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:.6rem 1rem;z-index:9}
+  .skip:focus{left:.5rem;top:.5rem}
+  .wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+  .strip{background:var(--navy);color:#f4efe6;font-size:12.5px}
+  .strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:.4rem 1rem;min-height:44px;flex-wrap:wrap}
+  .strip a{color:#fff}
+  header.site{background:var(--cream);border-bottom:3px solid var(--navy)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:76px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--navy)}
+  .brand b{display:block;font-size:19px;line-height:1.1;letter-spacing:-.02em}
+  .brand small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+  .mark{width:38px;height:38px;border-radius:8px;background:var(--copper);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;flex:none}
+  nav.top{display:flex;gap:1.1rem;font-size:14px}
+  nav.top a{color:var(--navy);text-decoration:none;padding:.2rem 0;border-bottom:2px solid transparent}
+  nav.top a:hover,nav.top a:focus-visible{border-color:var(--copper)}
+  .hero{display:grid;gap:2rem;padding:2.25rem 0 2.75rem}
+  .tag{display:inline-flex;align-items:center;gap:.45rem;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--copper-deep);margin:0 0 .9rem}
+  .tag i{width:9px;height:9px;border-radius:50%;background:var(--copper);display:block}
+  h1{font-size:clamp(2.05rem,6.8vw,3.3rem);line-height:1.04;letter-spacing:-.035em;margin:0 0 1rem;font-weight:800}
+  .lede{font-size:1.05rem;color:var(--steel);max-width:38ch;margin:0 0 1.5rem}
+  .cta{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;background:var(--copper-deep);color:#fff;text-decoration:none;font-weight:700;font-size:15.5px;padding:.9rem 1.4rem;border-radius:6px}
+  .cta:hover,.cta:focus-visible{background:#6f3f16}
+  .cta small{font-weight:400;font-size:13px;opacity:.92}
+  .fine{font-size:12.5px;color:var(--steel);margin:.7rem 0 0}
+  .hero figure{margin:0;border:2px solid var(--navy);border-radius:10px;overflow:hidden;background:var(--card)}
+  .hero figcaption{font-size:12px;color:var(--steel);padding:.5rem .8rem;border-top:1px solid var(--line)}
+  section{padding:2.5rem 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.45rem,4.2vw,1.95rem);letter-spacing:-.02em;margin:0 0 .4rem}
+  .sub{margin:0 0 1.4rem;font-size:14.5px;color:var(--steel);max-width:60ch}
+  ol.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  ol.svc li{display:grid;grid-template-columns:2.4rem 1fr;gap:.1rem .8rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+  ol.svc .n{font-weight:800;font-size:1.3rem;line-height:1;color:var(--copper);font-variant-numeric:tabular-nums}
+  ol.svc h3{font-size:1.02rem;margin:0;font-weight:700}
+  ol.svc p{margin:.15rem 0 0;font-size:14px;color:var(--steel)}
+  .pr{font-size:13.5px;font-weight:700;margin:.4rem 0 0}
+  .cols{display:grid;gap:2rem}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:.55rem 0;border-bottom:1px solid var(--line)}
+  td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .note{font-size:13px;color:var(--steel);margin:.8rem 0 0}
+  .map{border:2px solid var(--navy);border-radius:10px;min-height:180px;background:
+    repeating-linear-gradient(0deg,transparent 0 27px,#e6ddcd 27px 28px),
+    repeating-linear-gradient(90deg,transparent 0 27px,#e6ddcd 27px 28px),
+    var(--card);
+    display:grid;place-items:center;padding:1rem;text-align:center}
+  .map p{margin:0;font-size:12.5px;background:var(--cream);border:1px solid var(--navy);padding:.4rem .7rem;border-radius:4px}
+  .visit p{margin:.3rem 0}
+  .words{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+  .words li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--copper);padding:1rem 1.1rem}
+  .words p{margin:0 0 .45rem;font-size:15px;line-height:1.55}
+  .words cite{font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
+  .qa{display:grid;gap:1.35rem;max-width:62ch}
+  .qa h3{font-size:16.5px;margin:0 0 .2rem}
+  .qa p{margin:0;font-size:15px;color:var(--steel)}
+  .callblock{display:grid;gap:1.8rem;border:2px solid var(--navy);border-radius:12px;background:var(--card);padding:1.3rem}
+  .callblock p{margin:0 0 .9rem;font-size:15px;color:var(--steel)}
+  .callblock table{margin:0}
+  footer.site{background:var(--navy);color:#e9e3d7;padding:2rem 0;font-size:13.5px;margin-top:2rem}
+  footer.site .wrap{display:flex;gap:.6rem 1.4rem;justify-content:space-between;flex-wrap:wrap;align-items:center}
+  footer.site a{color:#fff}
+  :focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+  @media(max-width:759px){a{display:inline-flex;align-items:center;min-height:44px}.brand,.cta{min-height:48px}}
+  @media(min-width:640px){ol.svc li{grid-template-columns:3rem 1fr 9rem;align-items:baseline}.pr{text-align:right;margin:0}}
+  @media(min-width:760px){
+    .hero{grid-template-columns:1.1fr .9fr;align-items:center;padding:3rem 0 3.5rem;gap:2.6rem}
+    .cols{grid-template-columns:1fr 1fr;gap:2.6rem}
+    .words{grid-template-columns:1fr 1fr}
+    .callblock{grid-template-columns:1.1fr .9fr;align-items:start;gap:2.4rem;padding:1.8rem 2rem}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="strip" aria-label="Demo notice"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></aside>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#main"><span class="mark" aria-hidden="true">B</span><span><b>Plomberie Bélanger</b><small>La Petite-Patrie · Licensed plumbers</small></span></a>
+    <nav class="top" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#hours">Hours</a>
+      <a href="#call">Call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero" id="top">
+    <div>
+      <p class="tag"><i aria-hidden="true"></i>Night calls answered</p>
+      <h1>Water where it should not be. We come the same day.</h1>
+      <p class="lede">Two plumbers in La Petite-Patrie. A burst pipe at night, a blocked drain on a Sunday, a hot water tank that leaks on the floor. A price before the work starts.</p>
+      <a class="cta" href="tel:+15145550121">Call · 514-555-0121</a>
+      <p class="fine">Example number for this demo. It does not reach a real plumber.</p>
+    </div>
+    <figure>
+      <img src="/images/plumber-scene.svg" width="640" height="427" alt="A painted basement corner: copper pipes on a plaster wall, a valve, a bucket under a drip and a toolbox on the floor." />
+      <figcaption>A basement, painted for this demo.</figcaption>
+    </figure>
+  </div>
+
+  <section id="work" aria-labelledby="h-work">
+    <div class="wrap">
+      <h2 id="h-work">What we fix</h2>
+      <p class="sub">Prices below are starting prices, before tax. We look at the job, say the price out loud, and only then take the tools out of the van.</p>
+      <ol class="svc">
+        <li><span class="n">01</span><div><h3>Blocked drain</h3><p>Kitchen, bathroom or main line. Camera when the snake does not clear it.</p></div><p class="pr">From $145</p></li>
+        <li><span class="n">02</span><div><h3>Burst pipe</h3><p>Water off first, then the repair. Drywall left open until it is dry.</p></div><p class="pr">From $190</p></li>
+        <li><span class="n">03</span><div><h3>Hot water tank</h3><p>Rental or owned. Removal, new tank, and the old one out the door.</p></div><p class="pr">From $1,150</p></li>
+        <li><span class="n">04</span><div><h3>Faucet and sink</h3><p>A drip, a slow drain, a new kitchen faucet you already bought.</p></div><p class="pr">From $95</p></li>
+        <li><span class="n">05</span><div><h3>Toilet and shower</h3><p>Running toilet, valve behind the wall, a shower that will not get hot.</p></div><p class="pr">From $120</p></li>
+        <li><span class="n">06</span><div><h3>Night call</h3><p>Between 22:00 and 6:00. One price said on the phone before we drive.</p></div><p class="pr">From $260</p></li>
+      </ol>
+      <p class="note">Prices are examples for this demo.</p>
+    </div>
+  </section>
+
+  <section id="hours" aria-labelledby="h-hours">
+    <div class="wrap cols">
+      <div>
+        <h2 id="h-hours">Hours</h2>
+        <table>
+          <tbody>
+            <tr><td>Monday to Friday</td><td>7:00 – 18:00</td></tr>
+            <tr><td>Saturday</td><td>8:00 – 14:00</td></tr>
+            <tr><td>Sunday</td><td>Emergency line only</td></tr>
+            <tr><td>Night line</td><td>Seven days, 22:00 – 6:00</td></tr>
+          </tbody>
+        </table>
+        <p class="note">The phone is answered by one of the two plumbers, not by a call service.</p>
+      </div>
+      <div class="visit">
+        <h2>Find us</h2>
+        <p>6840 Rue Saint-Hubert</p>
+        <p>La Petite-Patrie, Montréal, QC</p>
+        <p>Phone: <a href="tel:+15145550121">514-555-0121</a></p>
+        <p>We work in La Petite-Patrie, Rosemont, Villeray, Plateau and Mile End. Outside that list, call and ask.</p>
+        <p class="note">The address and number are examples for this demo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="words" aria-labelledby="h-words">
+    <div class="wrap">
+      <h2 id="h-words">What people say</h2>
+      <ul class="words">
+        <li><p>“A pipe let go at eleven at night. He was here at midnight and the water was off in ten minutes.”</p><cite>Chantal, La Petite-Patrie</cite></li>
+        <li><p>“He said the price before he opened the wall, and the bill was that price.”</p><cite>Yves, Rosemont</cite></li>
+        <li><p>“The drain was blocked for a week. They cleared it in an hour and showed me the camera.”</p><cite>Nadine, Villeray</cite></li>
+        <li><p>“New hot water tank in the morning, old one gone, floor swept.”</p><cite>Éric, Mile End</cite></li>
+      </ul>
+      <p class="fine">Words written for this demo. The people are not real clients.</p>
+    </div>
+  </section>
+
+  <section id="ask" aria-labelledby="h-ask">
+    <div class="wrap">
+      <h2 id="h-ask">Three questions before you call</h2>
+      <div class="qa">
+        <div><h3>What does a night call cost?</h3><p>From $260 for the first hour, said on the phone before we leave. No surprise for the drive: it is inside the price.</p></div>
+        <div><h3>Can you give a price before the work?</h3><p>Yes. We look, we say the number, and we start only when you say yes. If the wall hides a second problem, we stop and call you.</p></div>
+        <div><h3>Do you work in my borough?</h3><p>La Petite-Patrie, Rosemont, Villeray, Plateau and Mile End. For another borough, call: if the day is not full, we come.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="call" aria-labelledby="h-call">
+    <div class="wrap callblock">
+      <div>
+        <h2 id="h-call">Call the plumber</h2>
+        <p>One number, answered by a plumber. Say what the water is doing and we tell you what to shut off before we arrive.</p>
+        <a class="cta" href="tel:+15145550121">Call 514-555-0121</a>
+        <p class="note">Example number for this demo. It does not reach a real plumber.</p>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Open this week</h3>
+        <table>
+          <tbody>
+            <tr><td>Monday to Friday</td><td>7:00 – 18:00</td></tr>
+            <tr><td>Saturday</td><td>8:00 – 14:00</td></tr>
+            <tr><td>Sunday</td><td>Emergency line only</td></tr>
+            <tr><td>Night line</td><td>22:00 – 6:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p style="margin:0">Demo site made by Utiligo — <a href="/">utiligo.ca</a> · <span lang="fr">Ce site est une démonstration</span></p>
+    <p style="margin:0">Mon–Fri 7–18 · Sat 8–14 · night line seven days</p>
+    <p style="margin:0"><a href="/contact">Want one like this?</a></p>
+  </div>
+</footer>
+</body>
+</html>

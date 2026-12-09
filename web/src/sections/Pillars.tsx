@@ -1,0 +1,92 @@
+import { ArrowUpRight } from 'lucide-react'
+
+import { Card } from '../components/Card'
+import { Container } from '../components/Container'
+import { Reveal } from '../components/Reveal'
+import { SectionHeading } from '../components/SectionHeading'
+import { SitePreview } from '../components/SitePreview'
+import { check, exemples, pillars, ui } from '../content'
+import { Link } from '../lib/router'
+
+/* Three short case stories. The painted site screens stay; the words around
+   them say who the business is, what was wrong, what changed and what it did.
+   Result numbers are written as examples, never as a claim. */
+export function Pillars() {
+  return (
+    <section id="services" aria-labelledby="pillars-h" className="scroll-mt-20 py-24 sm:py-32">
+      <Container>
+        <SectionHeading id="pillars-h" eyebrow={pillars.eyebrow} title={pillars.title} lede={pillars.lede} />
+        <div className="mt-14 grid gap-5 md:grid-cols-3">
+          {pillars.items.map((p, i) => (
+            <Reveal key={p.id} delay={i * 0.08} className="h-full">
+              <Card
+                pad="none"
+                className="group flex h-full flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-brand)] hover:-translate-y-1 hover:border-line-strong hover:shadow-raised"
+              >
+                <div className="flex h-[236px] items-center bg-[linear-gradient(180deg,#eaf0e4,#fbf9f2)] px-5 py-6">
+                  <div className="flex h-full w-full items-center justify-center">
+                    <SitePreview variant="phone" word={p.word} kicker={p.kicker} action={p.action} image={p.image} />
+                  </div>
+                </div>
+                <div className="flex flex-1 flex-col gap-4 border-t border-line p-6">
+                  <div>
+                    <h3 className="font-display text-[19px] font-bold tracking-[-0.025em] text-ink">{p.title}</h3>
+                    <p className="mt-1 text-[14px] leading-snug text-muted">{p.who}</p>
+                  </div>
+                  <dl className="flex flex-col gap-2.5 text-[14px] leading-snug">
+                    <div className="flex gap-3">
+                      <dt className="w-11 shrink-0 pt-px font-display text-[12.5px] font-semibold text-faint">{ui.before}</dt>
+                      <dd className="text-muted">{p.before}</dd>
+                    </div>
+                    <div className="flex gap-3">
+                      <dt className="w-11 shrink-0 pt-px font-display text-[12.5px] font-semibold text-leaf">{ui.now}</dt>
+                      <dd className="text-body">{p.now}</dd>
+                    </div>
+                  </dl>
+                  <p className="flex items-start gap-2 rounded-[12px] bg-lime-soft/70 px-3 py-2.5 text-[13.5px] font-medium leading-snug text-leaf-deep">
+                    <span className="round mt-[7px] size-1.5 shrink-0 rounded-full bg-leaf" aria-hidden />
+                    {p.result}
+                  </p>
+                  <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1">
+                    <a
+                      href={p.demo}
+                      className="inline-flex min-h-11 items-center gap-1 rounded-[8px] font-display text-[14px] font-semibold text-ink underline decoration-lime decoration-2 underline-offset-4 transition-colors duration-200 hover:text-leaf-deep focus-visible:outline-2 focus-visible:outline-leaf"
+                    >
+                      {ui.openDemo}
+                      <span className="sr-only"> — {p.title}</span>
+                      <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                    </a>
+                    <Link
+                      href={p.href}
+                      className="inline-flex min-h-11 items-center rounded-[8px] font-display text-[14px] font-semibold text-leaf underline decoration-leaf/0 decoration-2 underline-offset-4 transition-[color,text-decoration-color] duration-200 hover:text-leaf-deep hover:decoration-leaf focus-visible:outline-2 focus-visible:outline-leaf"
+                    >
+                      {ui.seeCosts}
+                      <span className="sr-only"> — {p.title}</span>
+                    </Link>
+                  </div>
+                </div>
+              </Card>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="mt-10 flex justify-center">
+          <Link
+            href={exemples.href}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-card px-5 font-display text-[14px] font-semibold text-ink transition-colors duration-200 hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+          >
+            {exemples.homeLine}
+            <ArrowUpRight className="size-4" aria-hidden />
+          </Link>
+        </Reveal>
+        <Reveal className="mt-3 text-center">
+          <Link
+            href={check.href}
+            className="inline-flex min-h-11 items-center rounded-[8px] text-[13.5px] font-medium text-muted underline decoration-line-strong decoration-1 underline-offset-4 transition-colors duration-200 hover:text-leaf-deep hover:decoration-leaf focus-visible:outline-2 focus-visible:outline-leaf"
+          >
+            {check.homeLine}
+          </Link>
+        </Reveal>
+      </Container>
+    </section>
+  )
+}
