@@ -3,8 +3,9 @@ name: Import the published Utiligo build
 # utiligo.ca follows the published build with no one asking: this workflow
 # runs every 20 minutes, and it can also be started by hand from the Actions
 # tab. It downloads index.html, the hashed files under assets/, the pictures
-# under images/, the typefaces under fonts/, the icons the shell names at the
-# root, the six demo pages under demos/ and the installable-app files
+# under images/, the typefaces under fonts/, the pictures and icons under
+# brand/, the icons the shell names at the root, the demo pages under demos/
+# and the installable-app files
 # (manifest, service worker and its preload list), compares them with the
 # repository, and only commits and deploys when a file really differs.
 #
@@ -58,7 +59,16 @@ jobs:
           # The demo pages are separate documents on the build host, not
           # screens of the shell. Each one is fetched by the clean address the
           # build links to.
-          demos = ("barber", "dental", "shop", "resto", "contractor", "salon")
+          demos = ("barber", "dental", "shop", "resto", "contractor", "salon", "plumber")
+
+          # The logo and the brand pictures. The shell draws the header mark from
+          # brand/mark-96.png, and it names that file only inside its own code.
+          # These two are listed here as well, so a change in the code cannot
+          # leave the header without its picture.
+          brand_files = (
+              "brand/mark-96.png",
+              "brand/mark-512.png",
+          )
 
           # Files the app needs that no page in the shell names: the service
           # worker, its preload list, the two large icons and the share
@@ -93,13 +103,17 @@ jobs:
                       last = exc
               raise IOError(f"{path or '/'}: {last}")
 
-          asset = re.compile(rb"(?:\./|/)?(assets/[A-Za-z0-9_.@-]+\.(?:js|css|woff2|woff|ttf|png|jpg|jpeg|webp|svg|gif))")
-          image = re.compile(rb"(?:\./|/)?(images/[A-Za-z0-9_.@-]+\.(?:webp|png|jpg|jpeg|svg|gif))")
+          asset = re.compile(rb"(?:\./|/)?(assets/[A-Za-z0-9_.@-]+\.(?:js|css|woff2|woff|ttf|png|jpg|jpeg|webp|avif|svg|gif))")
+          image = re.compile(rb"(?:\./|/)?(images/[A-Za-z0-9_.@-]+\.(?:webp|png|jpg|jpeg|avif|svg|gif))")
+          # The header logo, the icons and the brand pictures live in brand/.
+          # The shell names them only inside its own code, and they sit in a
+          # folder, so the scan for root files below skips them.
+          brand = re.compile(rb"(?:\./|/)?(brand/[A-Za-z0-9_.@-]+\.(?:png|svg|webp|avif|ico|jpg|jpeg))")
           # A page route loads its own code as a sibling chunk, written as
           # "./OnePager-x.js", with no assets/ prefix. The pattern above needs
           # that prefix, so without this one the address answers 404 for its
           # own code and the screen stays blank.
-          chunk = re.compile(rb"\./([A-Za-z0-9_]*-?[A-Za-z0-9_]{1,40}-[A-Za-z0-9_-]{8}\.(?:js|css))")
+          chunk = re.compile(rb"\./([A-Za-z0-9_]*-?[A-Za-z0-9_]{1,40}-[A-Za-z0-9_-]{6,16}\.(?:js|css))")
           # The stylesheet pins the typefaces as /fonts/*.woff2.
           font = re.compile(rb"/?(fonts/[A-Za-z0-9_.@-]+\.(?:woff2|woff|ttf))")
           beach = re.compile(rb"[ \t]*<script[^>]*static\.cloudflareinsights\.com[^>]*>[^<]*</script>[ \t]*\r?\n?")
@@ -146,6 +160,7 @@ jobs:
 
               wanted = {m.decode() for m in asset.findall(html)}
               extra = {m.decode() for m in image.findall(html)}
+              extra |= {m.decode() for m in brand.findall(html)}
               done = set()
               for _ in range(6):
                   queue = sorted(wanted - done)
@@ -160,6 +175,7 @@ jobs:
                           wanted |= {"assets/" + m.decode() for m in chunk.findall(body)}
                           extra |= {m.decode() for m in image.findall(body)}
                           extra |= {m.decode() for m in font.findall(body)}
+                          extra |= {m.decode() for m in brand.findall(body)}
               if not done:
                   raise IOError("index.html points at no build files")
           except Exception as exc:
@@ -183,12 +199,23 @@ jobs:
                   files[f"demos/{name}.html"] = page
                   wanted |= {m.decode() for m in asset.findall(page)}
                   extra |= {m.decode() for m in image.findall(page)}
+                  extra |= {m.decode() for m in brand.findall(page)}
               except Exception as exc:
                   print(f"::warning::Skipped demo {name}: {exc}")
 
           for path in sorted(extra):
               body, __ = get(path)
               files[path] = body
+
+          # The logo the header shows. A missing one is a warning, not a reason
+          # to hold the whole site back, so the copy already on the site stays.
+          for name in brand_files:
+              if name in files:
+                  continue
+              try:
+                  files[name] = get(name)[0]
+              except Exception as exc:
+                  print(f"::warning::Skipped {name}: {exc}")
 
           # Files the shell names at the root (icons, share picture). A missing
           # one is a warning, not a reason to hold the whole site back.
@@ -207,6 +234,19 @@ jobs:
               except Exception as exc:
                   print(f"::warning::Skipped {name}: {exc}")
 
+          # The manifest names the icons the installed app shows. Read it and
+          # take what it names, so a new brand icon arrives with the manifest.
+          if "manifest.webmanifest" in files:
+              manifest = files["manifest.webmanifest"]
+              for pattern in (asset, image, brand):
+                  for path in {m.decode() for m in pattern.findall(manifest)}:
+                      if path in files:
+                          continue
+                      try:
+                          files[path] = get(path)[0]
+                      except Exception as exc:
+                          print(f"::warning::Skipped {path}: {exc}")
+
           # sw.js lists every file the app keeps offline, and it is the only
           # place that names the small copy of a picture: the page rewrites
           # ".webp" to "-sm.webp" while it runs, so no page or bundle holds
@@ -215,6 +255,7 @@ jobs:
               offline = {m.decode() for m in asset.findall(files["sw.js"])}
               offline |= {m.decode() for m in image.findall(files["sw.js"])}
               offline |= {m.decode() for m in font.findall(files["sw.js"])}
+              offline |= {m.decode() for m in brand.findall(files["sw.js"])}
               for path in sorted(offline):
                   if path in files:
                       continue
