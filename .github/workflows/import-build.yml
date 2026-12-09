@@ -261,18 +261,12 @@ jobs:
           # Only the build is staged: index.html, the root icons, assets/,
           # images/, demos/, share/ and the app files. A hand edit to
           # .htaccess, README, .github/ or legacy/ is never undone here.
-          git add -A -- index.html favicon.svg assets images
-          for dir in demos share; do
-            if [ -d "$dir" ]; then git add -A -- "$dir"; fi
-          done
-          for name in manifest.webmanifest sw.js precache.json icon-512.png icon-maskable-512.png; do
-            if [ -f "$name" ]; then git add -- "$name"; fi
-          done
-          for name in $(git status --porcelain --untracked-files=all | awk '$1 == "??" { print $2 }'); do
-            case "$name" in
-              assets/*|images/*|demos/*|share/*|*.png|*.svg|*.ico|*.webp|*.jpg|*.jpeg|*.gif|*.webmanifest) git add -- "$name" ;;
-            esac
-          done
+          #
+          # This stages exactly the set the check above looks at. Staging a
+          # hand-written list of names was not enough: a root icon that
+          # changed made every run look like a change and still committed
+          # nothing, and the deploy then ran for nothing.
+          git add -A -- . ':!.github' ':!legacy' ':!README.md' ':!.htaccess'
           if git diff --cached --quiet; then
             echo "Nothing staged after all."
             exit 0
