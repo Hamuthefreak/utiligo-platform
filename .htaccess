@@ -87,8 +87,12 @@ DirectoryIndex index.html
   # edit this file when a page is added. Anything with a dot in it keeps its
   # real 404, demo addresses go to their own file above, and the retired
   # paths keep their 410.
+  #
+  # The build's own file folders are left out: /images/ or /assets/ is not a
+  # page, so it falls through to the folder rule below and answers 404.
   # -------------------------------------------------------------------------
   RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !^/(?:assets|images|fonts|brand|share)(?:/|$)
   RewriteRule ^[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*){0,2}/?$ index.html [L]
 
   # -------------------------------------------------------------------------
