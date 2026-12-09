@@ -19,6 +19,11 @@ DirectoryIndex index.html
   # Belt and braces for the line above.
   RewriteRule ^$ index.html [L]
 
+  # Clean addresses for the two other pages: /pricing and /contact are
+  # pricing.html and contact.html. One rule, same site, no redirect. A trailing
+  # slash is accepted so /pricing/ lands on the same page.
+  RewriteRule ^(pricing|contact)/?$ $1.html [L]
+
   # -------------------------------------------------------------------------
   # Credential files: refuse (403). These hold the platform's database
   # credentials and may still be on disk. 403, not 410, because a 410 would
@@ -78,10 +83,11 @@ ErrorDocument 410 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
   Header always unset X-Powered-By
-  # No third-party origins are used: fonts, styles and scripts are self-hosted.
+  # Bricolage Grotesque comes from Google Fonts, so the policy allows that
+  # font host and its stylesheet. Scripts and images stay on this host.
   # When a form endpoint is added, add its origin to connect-src and
   # form-action in the same line.
-  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self' mailto:; base-uri 'self'; frame-ancestors 'self'; object-src 'none'"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; script-src 'self'; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'; frame-ancestors 'self'; object-src 'none'"
 </IfModule>
 
 AddDefaultCharset UTF-8

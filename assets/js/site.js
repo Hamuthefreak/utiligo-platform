@@ -1,98 +1,127 @@
-/* utiligo.ca — the only script on the page.
-   Two jobs: mark the section you are reading, and send the enquiry form. */
+/* utiligo.ca — one small script for index.html, pricing.html, contact.html
+   and 404.html. Two jobs: the phone menu, and the enquiry form.
 
-/* ── 1. Contact form ──────────────────────────────────────────────────────
-   The site is static, so there is no server to post to. Right now the form
-   hands the message to the visitor's email app (mailto:).
+   There is no server on this host, so the form opens the visitor's own email
+   app with every field filled in, and the note under each button says so.
 
-   To deliver enquiries properly, put a form service URL on the next line —
-   Formspree (https://formspree.io/f/xxxxxxx) or Web3Forms
-   (https://api.web3forms.com/submit) both work as-is. Nothing else changes:
-   the form note under the button rewrites itself, and the page posts JSON.
-   Remember to allow that origin in the connect-src of .htaccess too.       */
+   To deliver enquiries without the email app instead, put a form service URL
+   on the next line (https://formspree.io/f/xxxxxxx or
+   https://api.web3forms.com/submit work unchanged). The form then posts JSON
+   to it and the note rewrites itself. Add that origin to connect-src and
+   form-action in the Content-Security-Policy line of .htaccess too. */
+
 const CONTACT_ENDPOINT = ''
+const MAILBOX = 'hello@utiligo.ca'
 
-const MAILBOX = 'hello@utiligo.ca' // keep in step with the address in index.html
+/* ── Header line on scroll ────────────────────────────────────────────── */
 
-const form = document.getElementById('enquiry')
-const statusEl = document.getElementById('form-status')
-const noteEl = document.getElementById('form-note')
-
-function setStatus(text, tone) {
-  statusEl.textContent = text
-  if (tone) statusEl.dataset.tone = tone
-  else delete statusEl.dataset.tone
+const masthead = document.querySelector('.masthead')
+if (masthead) {
+  const onScroll = () => {
+    if (window.scrollY > 8) masthead.setAttribute('data-stuck', '')
+    else masthead.removeAttribute('data-stuck')
+  }
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
 }
 
-function markInvalid(field, invalid) {
-  if (invalid) field.setAttribute('aria-invalid', 'true')
-  else field.removeAttribute('aria-invalid')
+/* ── Phone menu ───────────────────────────────────────────────────────── */
+
+const menuLayer = document.getElementById('mobile-menu')
+const menuOpen = document.querySelector('[data-open-menu]')
+
+function setMenu(open) {
+  if (!menuLayer || !menuOpen) return
+  menuLayer.hidden = !open
+  menuOpen.setAttribute('aria-expanded', open ? 'true' : 'false')
+  document.body.style.overflow = open ? 'hidden' : ''
+  const target = open ? menuLayer.querySelector('[data-close-menu]') : menuOpen
+  if (target) target.focus()
 }
 
-if (form && CONTACT_ENDPOINT) {
-  noteEl.innerHTML =
-    'Sent straight from this page. Prefer to write directly? ' +
-    '<a href="mailto:' + MAILBOX + '">' + MAILBOX + '</a>.'
+if (menuLayer && menuOpen) {
+  menuOpen.addEventListener('click', () => setMenu(true))
+  menuLayer.querySelectorAll('[data-close-menu]').forEach((button) =>
+    button.addEventListener('click', () => setMenu(false))
+  )
+  menuLayer.querySelectorAll('a').forEach((link) =>
+    link.addEventListener('click', () => setMenu(false))
+  )
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !menuLayer.hidden) setMenu(false)
+  })
 }
 
-if (form) {
+/* ── Enquiry forms → email app ────────────────────────────────────────── */
+
+function read(form, name) {
+  const field = form.elements[name]
+  return field ? String(field.value || '').trim() : ''
+}
+
+document.querySelectorAll('form[data-enquiry]').forEach((form) => {
+  const status = form.querySelector('[data-form-status]')
+
+  function say(text) {
+    if (status) status.textContent = text
+  }
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault()
 
-    const fields = {
-      name: form.elements.name,
-      email: form.elements.email,
-      message: form.elements.message,
+    const data = {
+      name: read(form, 'name'),
+      business: read(form, 'business'),
+      email: read(form, 'email'),
+      phone: read(form, 'phone'),
+      need: read(form, 'need'),
+      site: read(form, 'site'),
+      message: read(form, 'message'),
     }
 
-    let firstInvalid = null
-    for (const [key, field] of Object.entries(fields)) {
-      const empty = !field.value.trim()
-      const badEmail = key === 'email' && field.value.trim() && !field.validity.valid
-      const invalid = empty || badEmail
-      markInvalid(field, invalid)
-      if (invalid && !firstInvalid) firstInvalid = field
-    }
+    const emailField = form.elements.email
+    const badEmail = data.email && emailField && !emailField.validity.valid
+    const needsMessage = !!form.elements.message
+    const missing = !data.name || !data.email || badEmail || (needsMessage && !data.message)
 
-    if (firstInvalid) {
-      setStatus('Please fill in your name, email and a line about the business.', 'error')
-      firstInvalid.focus()
+    ;[['name', !data.name], ['email', !data.email || badEmail], ['message', needsMessage && !data.message]].forEach(
+      (pair) => {
+        const field = form.elements[pair[0]]
+        if (!field) return
+        if (pair[1]) field.setAttribute('aria-invalid', 'true')
+        else field.removeAttribute('aria-invalid')
+      }
+    )
+
+    if (missing) {
+      say('Please fill in your name, a working email address and a line about the business.')
+      const first = !data.name ? form.elements.name : !data.email || badEmail ? form.elements.email : form.elements.message
+      if (first) first.focus()
       return
     }
 
-    const data = {
-      name: form.elements.name.value.trim(),
-      business: form.elements.business.value.trim(),
-      email: form.elements.email.value.trim(),
-      phone: form.elements.phone.value.trim(),
-      need: form.elements.need.value,
-      site: form.elements.site.value.trim(),
-      message: form.elements.message.value.trim(),
-    }
+    const lines = [
+      'Name: ' + data.name,
+      'Business: ' + (data.business || '—'),
+      'Email: ' + data.email,
+      'Phone: ' + (data.phone || '—'),
+      'Looking for: ' + (data.need || '—'),
+      'Current site: ' + (data.site || '—'),
+      '',
+      data.message,
+    ]
 
     if (!CONTACT_ENDPOINT) {
       const subject = 'Website enquiry — ' + (data.business || data.name)
-      const body = [
-        'Name: ' + data.name,
-        'Business: ' + (data.business || '—'),
-        'Email: ' + data.email,
-        'Phone: ' + (data.phone || '—'),
-        'Looking for: ' + data.need,
-        'Current site: ' + (data.site || '—'),
-        '',
-        data.message,
-      ].join('\n')
-
       window.location.href =
         'mailto:' + MAILBOX +
         '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(body)
-
-      setStatus('Your email app should be opening now. If nothing happens, write to ' + MAILBOX + '.', 'ok')
+        '&body=' + encodeURIComponent(lines.join('\n'))
+      say('Your email app should open now, with the details filled in. If nothing happens, write to ' + MAILBOX + '.')
       return
     }
 
-    setStatus('Sending…')
+    say('Sending…')
     try {
       const response = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
@@ -101,52 +130,9 @@ if (form) {
       })
       if (!response.ok) throw new Error('HTTP ' + response.status)
       form.reset()
-      setStatus('That’s in. I’ll reply by email.', 'ok')
+      say('That is in. I will reply by email.')
     } catch (error) {
-      setStatus('That didn’t send. Email ' + MAILBOX + ' directly and I’ll pick it up.', 'error')
+      say('That did not send. Email ' + MAILBOX + ' directly and I will pick it up.')
     }
   })
-}
-
-/* ── 2. Section marker ────────────────────────────────────────────────────
-   Marks the band you are reading on the street line. No layout work, and it
-   is skipped entirely when the visitor has asked for less motion. */
-
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-
-if (!reducedMotion.matches) {
-  const bands = Array.from(document.querySelectorAll('.band[data-band]'))
-  let queued = false
-
-  const update = () => {
-    queued = false
-    const line = window.innerHeight * 0.38
-    let nearest = null
-    let best = Infinity
-
-    for (const band of bands) {
-      const box = band.getBoundingClientRect()
-      if (box.bottom < 0 || box.top > window.innerHeight) continue
-      const distance = Math.abs(box.top - line)
-      if (distance < best) {
-        best = distance
-        nearest = band
-      }
-    }
-
-    for (const band of bands) {
-      if (band === nearest) band.setAttribute('data-current', '')
-      else band.removeAttribute('data-current')
-    }
-  }
-
-  const request = () => {
-    if (queued) return
-    queued = true
-    window.requestAnimationFrame(update)
-  }
-
-  window.addEventListener('scroll', request, { passive: true })
-  window.addEventListener('resize', request, { passive: true })
-  update()
-}
+})
