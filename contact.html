@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#EFF1EC">
+<title>Book a call — Utiligo</title>
+<meta name="description" content="Tell Utiligo about your business and what the site should get you. A sentence is enough to start. You get a straight answer and a price, not a pitch deck.">
+<link rel="canonical" href="https://utiligo.ca/contact">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Utiligo">
+<meta property="og:locale" content="en_CA">
+<meta property="og:url" content="https://utiligo.ca/contact">
+<meta property="og:title" content="Book a call — Utiligo">
+<meta property="og:description" content="Tell Utiligo about your business and what the site should get you. A sentence is enough to start.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body data-page="contact">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead" id="top">
+  <div class="wrap">
+    <a class="wordmark" href="/" aria-label="Utiligo, home">utiligo<span aria-hidden="true">.</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <ul>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/#questions">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn--small" href="/contact">Book a call</a>
+      <button class="menu-btn" type="button" data-open-menu aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-menu" hidden>
+  <div class="scrim" data-close-menu></div>
+  <div class="menu-panel" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title">
+    <div class="menu-head">
+      <h2 id="mobile-menu-title">Menu</h2>
+      <button class="menu-btn" type="button" data-close-menu aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="/#services">Services</a>
+      <a href="/#work">Work</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/#questions">FAQ</a>
+    </nav>
+    <a class="btn" href="/contact">Book a call</a>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Book a call</p>
+      <h1>Tell me about the business.</h1>
+      <p class="lede">What do you do, where do you work, and what should the site get you: calls, bookings, quote requests? A sentence is enough to start. You will get a straight answer and a price, not a pitch deck.</p>
+    </div>
+  </section>
+
+  <section class="band flush">
+    <div class="wrap door-grid">
+      <div>
+        <h2 class="subhead">Tell me about your site</h2>
+        <p class="fine mb-4">A sentence is enough. I reply within one working day.</p>
+        <p class="fine">A written quote before any work starts.</p>
+      </div>
+
+      <form class="form" data-enquiry novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="contact-name">Your name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="contact-need">What do you need?</label>
+          <select id="contact-need" name="need">
+            <option value="new">A new website</option>
+            <option value="redesign">A redesign</option>
+            <option value="landing">A landing page</option>
+            <option value="care">A care plan</option>
+            <option value="unsure">Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="contact-business">Business <span class="optional">(optional)</span></label>
+            <input id="contact-business" name="business" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="contact-phone">Phone <span class="optional">(optional)</span></label>
+            <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="contact-site">Current website <span class="optional">(optional)</span></label>
+          <input id="contact-site" name="site" type="text" inputmode="url" placeholder="yourbusiness.ca">
+        </div>
+        <div class="field">
+          <label for="contact-message">What should the site do?</label>
+          <textarea id="contact-message" name="message" required></textarea>
+        </div>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        <p class="form-note" data-form-note>This form opens your email app with the details filled in. Nothing is sent from this website. You can also write to <a href="mailto:hello@utiligo.ca">hello@utiligo.ca</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="band" id="details">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Contact details</p>
+        <h2>Where to find me</h2>
+        <p>Weekdays, by appointment. Montreal and nearby.</p>
+      </header>
+
+      <ul class="included">
+        <li><a href="mailto:hello@utiligo.ca">hello@utiligo.ca</a></li>
+        <li>Phone: To be confirmed</li>
+        <li>Weekdays, by appointment</li>
+        <li>Montreal and nearby</li>
+      </ul>
+      <p class="provisional-note">Contact details and prices on this site are provisional until confirmed.</p>
+    </div>
+  </section>
+
+  <section class="band" id="expect">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">What to expect</p>
+        <h2>A straight answer</h2>
+      </header>
+
+      <div class="expect">
+        <div>
+          <h3>A straight answer</h3>
+          <p>I tell you if a new website is the right spend this quarter.</p>
+        </div>
+        <div>
+          <h3>One page, one price</h3>
+          <p>What gets built, what it costs, when it goes live.</p>
+        </div>
+        <div>
+          <h3>No pitch deck</h3>
+          <p>A short written quote, then you decide.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="wordmark" href="/">utiligo<span aria-hidden="true">.</span></a>
+        <p class="fine">Websites for local businesses. Built in Montreal, usually live in two weeks.</p>
+        <p class="fine mt-2">Montreal, Quebec</p>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#process">Process</a></li>
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/#questions">Questions</a></li>
+          <li><a href="/contact">Book a call</a></li>
+          <li><a href="mailto:hello@utiligo.ca">Email</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get a quote</h2>
+        <p class="fine">Name, email, and what you need. I reply within one working day.</p>
+        <form class="mini" data-enquiry novalidate>
+          <label class="sr-only" for="mini-contact-name">Your name</label>
+          <input id="mini-contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+          <label class="sr-only" for="mini-contact-email">Email</label>
+          <input id="mini-contact-email" name="email" type="email" autocomplete="email" placeholder="Email" required>
+          <label class="sr-only" for="mini-contact-need">What do you need?</label>
+          <select id="mini-contact-need" name="need">
+            <option value="new">A new website</option>
+            <option value="redesign">A redesign</option>
+            <option value="landing">A landing page</option>
+            <option value="care">A care plan</option>
+            <option value="unsure">Not sure yet</option>
+          </select>
+          <button class="btn" type="submit">Get a quote</button>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+          <p class="form-note" data-form-note>This form opens your email app with the details filled in. Nothing is sent from this website.</p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Utiligo, Montreal, Quebec.</span>
+      <span>Prices and contact details are provisional.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
