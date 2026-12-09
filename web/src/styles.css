@@ -105,6 +105,9 @@
 
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  /* The spring of the entrance move. Most of the distance is covered in the
+     first fifth of the time, then a long soft tail. */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-pulse-dot: pulse-dot 2.4s ease-out infinite;
   --animate-shimmer: shimmer 1.4s linear infinite;
@@ -125,6 +128,17 @@
   }
   @keyframes spin {
     to { transform: rotate(360deg); }
+  }
+}
+
+/*
+  The curve above is the safe fallback. Browsers that understand linear() get
+  the measured spring itself: the same decay the reference site shows frame
+  by frame (87% of the move at a fifth of the time, then 97%, 99%, 99.8%).
+*/
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(0, 0.42 10%, 0.72 20%, 0.867 30%, 0.95 45%, 0.985 62%, 0.997 80%, 1);
   }
 }
 
@@ -151,6 +165,21 @@
   .round::before,
   .round::after {
     corner-shape: round;
+  }
+  /* Lenis puts .lenis on <html> while smooth scroll is on. These four rules
+     are the whole of its stylesheet, inlined: no third request. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
   }
   html {
     -webkit-font-smoothing: antialiased;
@@ -253,18 +282,67 @@
   .rise-in {
     animation: rise-in var(--rise-dur, 0.8s) var(--ease-brand) var(--rise-delay, 0s) both;
   }
-  /* Fade and rise when the block scrolls into view; Reveal adds .is-in. */
+  /*
+    The entrance, measured on the reference: nearly invisible but never 0
+    (0.001 keeps the element painted and measured, so the first frame never
+    jumps), a small offset that varies per block, and a spring in about 0.7 s.
+    Reveal adds .is-in once, when the block first comes into view.
+  */
   .reveal {
-    opacity: 0;
-    transform: translate3d(0, var(--reveal-y, 18px), 0);
+    opacity: 0.001;
+    transform: translate3d(0, var(--reveal-y, 24px), 0);
     transition:
-      opacity 0.7s var(--ease-brand) var(--reveal-delay, 0s),
-      transform 0.7s var(--ease-brand) var(--reveal-delay, 0s);
+      opacity 0.7s var(--ease-spring) var(--reveal-delay, 0s),
+      transform 0.7s var(--ease-spring) var(--reveal-delay, 0s);
   }
   .reveal.is-in {
     opacity: 1;
     transform: none;
   }
+  /*
+    Sections that read as a sequence: each panel pins under the top bar and
+    the next one slides over it. Pure CSS, no script. It stands down on a
+    short screen, where a pinned panel could hide its own bottom under the
+    bar, and when the visitor asks for less motion.
+  */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 700px) {
+    .panel {
+      position: sticky;
+      top: 120px;
+    }
+  }
+
+  /*
+    The inner-page sky. It thins out over the last 160 px instead of ending on
+    a flat line, so the paper of the page below reads as the same surface.
+    Nothing is painted at the very bottom: the page shows through.
+  */
+  .page-header-sky {
+    background-image: linear-gradient(
+      180deg,
+      #b8d5ec 0%,
+      #d9e7ef calc(100% - 240px),
+      rgb(217 231 239 / 0.55) calc(100% - 96px),
+      rgb(217 231 239 / 0) 100%
+    );
+  }
+
+  /*
+    A soft light under the pointer, in the site's paper and lime. Very low
+    alpha; the centre is fed by lib/pointerGlow.ts. Only a mouse sees it.
+  */
+  @media (hover: hover) and (pointer: fine) {
+    [data-glow]:hover {
+      background-image: radial-gradient(
+        620px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+        rgb(182 225 59 / 0.18),
+        rgb(247 243 233 / 0.5) 36%,
+        rgb(247 243 233 / 0) 70%
+      );
+      background-repeat: no-repeat;
+    }
+  }
+
   /* The mobile sheet, in and out. */
   .sheet-in-right { animation: sheet-in-right 0.38s var(--ease-brand) both; }
   .sheet-in-left { animation: sheet-in-left 0.38s var(--ease-brand) both; }

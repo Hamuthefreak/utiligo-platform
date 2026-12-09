@@ -22,7 +22,7 @@ export function SectionHeading({
   className?: string
 }) {
   return (
-    <Reveal>
+    <Reveal y={72}>
       <div className={cx('flex flex-col gap-4', align === 'center' ? 'mx-auto max-w-[660px] items-center text-center' : 'max-w-[620px]', className)}>
         {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
         <As

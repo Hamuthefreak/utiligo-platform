@@ -17,7 +17,7 @@ export function Cta() {
   return (
     <section ref={section} aria-labelledby="cta-h" className="pb-20">
       <Container>
-        <Reveal>
+        <Reveal y={48}>
           <div className="relative isolate overflow-hidden rounded-[28px] px-6 pb-56 pt-16 text-center sm:px-12 sm:pb-72 sm:pt-20">
             <div ref={layer} className="absolute inset-0 -z-10">
               <img src={images.meadowPath} alt={ui.altMeadow} width={1200} height={800} className="ambient-slow size-full object-cover object-[center_70%]" loading="lazy" decoding="async" />

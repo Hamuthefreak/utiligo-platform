@@ -4,7 +4,9 @@ import type { ComponentType, ReactNode } from 'react'
 import { brand, setLang, ui } from './content'
 import type { Lang } from './content'
 import { langOf } from './lib/lang'
+import { startPointerGlow } from './lib/pointerGlow'
 import { match, navigate, scrollToHash, useLocation } from './lib/router'
+import { startSmoothScroll } from './lib/smoothScroll'
 import { read, write } from './lib/storage'
 import { ActionBar, BAR_PAGES } from './components/ActionBar'
 import { Home } from './pages/Home'
@@ -107,6 +109,11 @@ export function App() {
     document.title = title === brand.name ? `${brand.name}: ${brand.tagline}` : `${title} · ${brand.name}`
     write('lang', lang)
   }, [title, lang])
+
+  // Smooth scroll (mouse only, never with less motion) and the pointer light
+  // on cards. Both are one setup for the whole page.
+  useEffect(() => startSmoothScroll(), [])
+  useEffect(() => startPointerGlow(), [])
 
   // A visitor who chose French last time lands on the French home page.
   useEffect(() => {

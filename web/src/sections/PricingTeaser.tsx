@@ -11,9 +11,9 @@ export function PricingTeaser() {
     <section aria-labelledby="pricing-h" className="pb-24 sm:pb-32">
       <Container>
         <SectionHeading id="pricing-h" eyebrow={pricing.eyebrow} title={pricing.title} lede={pricing.lede} />
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        <div className="mt-14 flex flex-col gap-5 lg:grid lg:grid-cols-3">
           {plans.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.08} className="h-full">
+            <Reveal key={p.id} delay={i * 0.1} className="panel h-full">
               <PlanCard plan={p} />
             </Reveal>
           ))}
@@ -29,7 +29,7 @@ export function PricingTeaser() {
             {ui.fitLink}
           </Link>
         </p>
-        <Reveal className="mt-8 flex flex-col items-center gap-2">
+        <Reveal y={48} className="mt-8 flex flex-col items-center gap-2">
           <Button href={ui.contactHref} size="lg" arrow>
             {ui.callLabel}
           </Button>

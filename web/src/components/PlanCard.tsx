@@ -9,7 +9,7 @@ import { Button } from './Button'
 export function PlanCard({ plan }: { plan: Plan }) {
   const featured = plan.featured
   return (
-    <div className={cx('group relative flex h-full flex-col rounded-[var(--radius-card)] border p-7 transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-brand)] hover:-translate-y-1 hover:shadow-raised', featured ? 'border-night bg-night text-on-dark shadow-raised' : 'border-line bg-card shadow-card hover:border-line-strong')}>
+    <div data-glow className={cx('group relative flex h-full flex-col rounded-[var(--radius-card)] border p-7 transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-brand)] hover:-translate-y-1 hover:shadow-raised', featured ? 'border-night bg-night text-on-dark shadow-raised' : 'border-line bg-card shadow-card hover:border-line-strong')}>
       <div className="flex items-center justify-between">
         <h2 className={cx('font-display text-[18px] font-bold tracking-[-0.02em]', featured ? 'text-white' : 'text-ink')}>{plan.name}</h2>
       </div>

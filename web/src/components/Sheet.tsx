@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { cx } from '../lib/cx'
+import { lockScroll } from '../lib/smoothScroll'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
@@ -57,6 +58,7 @@ export function Sheet({
     const opener = document.activeElement as HTMLElement | null
     const prevOverflow = document.documentElement.style.overflow
     document.documentElement.style.overflow = 'hidden'
+    lockScroll(true)
     const focusFirst = requestAnimationFrame(() => {
       panel.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus()
     })
@@ -84,6 +86,7 @@ export function Sheet({
       cancelAnimationFrame(focusFirst)
       document.removeEventListener('keydown', onKey)
       document.documentElement.style.overflow = prevOverflow
+      lockScroll(false)
       opener?.focus?.()
     }
   }, [open])

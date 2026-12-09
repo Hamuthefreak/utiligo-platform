@@ -31,9 +31,9 @@ export function PricingPage() {
       </PageHeader>
 
       <Container className="pb-24">
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="flex flex-col gap-5 lg:grid lg:grid-cols-3">
           {plans.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.07} className="h-full">
+            <Reveal key={p.id} delay={i * 0.1} className="panel h-full">
               <PlanCard plan={p} />
             </Reveal>
           ))}
@@ -50,8 +50,8 @@ export function PricingPage() {
         <FitWizard />
 
         <section id="calculator" aria-labelledby="calc-h" className="mt-24 scroll-mt-24">
-          <Reveal>
-            <Card pad="lg" className="grid gap-10 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <Reveal y={48}>
+            <Card pad="lg" glow={false} className="grid gap-10 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
               <h2 id="calc-h" className="font-display text-[28px] font-bold tracking-[-0.04em] text-ink sm:text-[34px]">
                 {ui.whichFits}
@@ -123,7 +123,7 @@ export function PricingPage() {
               ))}
             </table>
           </div>
-          <Reveal className="mt-8 flex flex-col items-center justify-center gap-3 text-center text-[15px] text-body sm:flex-row">
+          <Reveal y={-36} className="mt-8 flex flex-col items-center justify-center gap-3 text-center text-[15px] text-body sm:flex-row">
             {ui.notSure}
             <Button href={ui.contactHref} arrow size="md">
               {ui.callLabel}

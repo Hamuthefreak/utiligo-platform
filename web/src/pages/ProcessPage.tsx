@@ -22,8 +22,8 @@ export function ProcessPage() {
       <Container className="pb-24">
         <ol className="mx-auto flex max-w-[880px] flex-col gap-4">
           {processPage.steps.map((s, i) => (
-            <li key={s.title}>
-              <Reveal delay={i * 0.04}>
+            <li key={s.title} className="panel">
+              <Reveal delay={i * 0.1}>
                 <Card className="grid gap-4 sm:grid-cols-[auto_1fr] sm:gap-6">
                   <span
                     aria-hidden
@@ -52,7 +52,7 @@ export function ProcessPage() {
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
             {processPage.worries.map((w, i) => (
               <li key={w.q} className="h-full">
-                <Reveal delay={i * 0.06} className="h-full">
+                <Reveal delay={i * 0.1} className="h-full">
                   <Card className="flex h-full flex-col gap-2">
                     <h3 className="text-balance font-display text-[17px] font-bold leading-snug tracking-[-0.02em] text-ink">{w.q}</h3>
                     <p className="text-[14.5px] leading-relaxed text-muted">{w.a}</p>
@@ -63,9 +63,10 @@ export function ProcessPage() {
           </ul>
         </section>
 
-        <Reveal className="mt-16">
+        <Reveal y={48} className="mt-16">
           <Card
             pad="lg"
+            glow={false}
             className="flex flex-col items-start gap-6 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="max-w-[520px]">

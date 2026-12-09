@@ -1,6 +1,8 @@
 import { forwardRef, useSyncExternalStore } from 'react'
 import type { AnchorHTMLAttributes, MouseEvent } from 'react'
 
+import { scrollToBlock, scrollToTop } from './smoothScroll'
+
 /*
   A tiny History API router. `useLocation()` re-renders on navigation,
   `navigate()` pushes a URL, and `<Link>` turns same-origin clicks into
@@ -53,13 +55,13 @@ export function navigate(to: string, { replace = false }: { replace?: boolean } 
 
 export function scrollToHash(hash: string, smooth = true) {
   if (!hash) {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+    scrollToTop()
     return
   }
   const el = document.getElementById(decodeURIComponent(hash.slice(1)))
   if (!el) return
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  el.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : ('instant' as ScrollBehavior), block: 'start' })
+  scrollToBlock(el, smooth && !reduce)
 }
 
 /** Match `/blog/:slug`-style patterns. Returns params or null. */

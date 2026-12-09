@@ -160,7 +160,7 @@ export function CheckPage() {
               const on = band === b.id
               return (
                 <li key={b.id} className="h-full">
-                  <Reveal delay={i * 0.06} className="h-full">
+                  <Reveal delay={i * 0.1} className="h-full">
                     <Card pad="md" className={cx('flex h-full flex-col gap-3', on ? 'border-leaf ring-2 ring-leaf/35' : 'border-line')}>
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="font-display text-[12px] font-semibold uppercase tracking-[0.12em] text-leaf-deep">{b.range}</p>
@@ -189,8 +189,8 @@ export function CheckPage() {
           </ul>
         </section>
 
-        <Reveal className="mt-16">
-          <Card pad="lg" className="flex flex-col items-start gap-5 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] sm:flex-row sm:items-center sm:justify-between">
+        <Reveal y={48} className="mt-16">
+          <Card pad="lg" glow={false} className="flex flex-col items-start gap-5 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-[520px]">
               <h2 className="font-display text-[22px] font-bold tracking-[-0.03em] text-ink sm:text-[26px]">{check.callTitle}</h2>
               <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{check.callBody}</p>
@@ -201,8 +201,8 @@ export function CheckPage() {
           </Card>
         </Reveal>
 
-        <Reveal className="mt-12">
-          <div className="mx-auto max-w-[720px] rounded-[20px] border border-line bg-card/60 p-6 text-center">
+        <Reveal y={-36} className="mt-12">
+          <div data-glow className="mx-auto max-w-[720px] rounded-[20px] border border-line bg-card/60 p-6 text-center">
             <h2 className="font-display text-[18px] font-bold tracking-[-0.02em] text-ink">{check.sendTitle}</h2>
             <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{check.sendBody}</p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">

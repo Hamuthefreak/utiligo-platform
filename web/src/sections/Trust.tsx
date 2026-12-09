@@ -21,7 +21,7 @@ export function Trust() {
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {trust.facts.map((f, i) => (
                 <li key={f.title}>
-                  <Reveal delay={i * 0.06} className="h-full">
+                  <Reveal delay={i * 0.1} className="h-full">
                     <div className="flex h-full flex-col rounded-[var(--radius-card-sm)] border border-line/70 bg-card p-5 shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-brand)] hover:-translate-y-0.5 hover:border-line-strong hover:shadow-raised">
                       <p className="flex items-center gap-2 font-display text-[15.5px] font-semibold text-ink">
                         <span className="round size-1.5 rounded-full bg-lime ring-2 ring-lime-soft" aria-hidden />
@@ -41,7 +41,7 @@ export function Trust() {
           <ul className="mx-auto mt-5 flex max-w-[760px] flex-wrap justify-center gap-2" aria-label={ui.everySiteIncludes}>
             {includes.map((s, i) => (
               <li key={s}>
-                <Reveal delay={i * 0.05} y={10}>
+                <Reveal delay={i * 0.1} y={24}>
                   <Badge tone="outline" size="lg" className="transition-colors duration-200 hover:border-lime hover:bg-lime-soft/60">
                     {s}
                   </Badge>

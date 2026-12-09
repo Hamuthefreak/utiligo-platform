@@ -22,8 +22,8 @@ export function FaqPage() {
             <Accordion items={faqPage.items} defaultOpen={null} level={2} />
           </Reveal>
 
-          <Reveal delay={0.06} className="mt-10">
-            <Card pad="lg" className="flex flex-col items-start gap-5 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] sm:flex-row sm:items-center sm:justify-between">
+          <Reveal y={48} className="mt-10">
+            <Card pad="lg" glow={false} className="flex flex-col items-start gap-5 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="font-display text-[22px] font-bold tracking-[-0.03em] text-ink sm:text-[26px]">{faqPage.endTitle}</h2>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{faqPage.endBody}</p>
@@ -34,7 +34,7 @@ export function FaqPage() {
             </Card>
           </Reveal>
 
-          <Reveal className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
+          <Reveal y={-36} className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
             <Link href={faqPage.pricesHref} className="link-accent inline-flex min-h-11 items-center rounded text-[14px] focus-visible:outline-2 focus-visible:outline-leaf">
               {faqPage.pricesLabel}
             </Link>

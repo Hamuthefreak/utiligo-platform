@@ -48,7 +48,9 @@ export function ScaledFrame({
   return (
     <div ref={box} className={cx('relative w-full', className)} style={{ height: height * scale }} role="group" aria-label={label}>
       <div className="absolute left-0 top-0 origin-top-left" style={{ width, height, transform: `scale(${scale})` }} inert={inert} aria-hidden={inert || undefined}>
-        {scrollable ? <div className="window-scroll h-full">{children}</div> : children}
+        {/* The smooth scroller keeps its hands off this window: the wheel
+            scrolls the frame first, then the page (see .window-scroll). */}
+        {scrollable ? <div className="window-scroll h-full" data-lenis-prevent>{children}</div> : children}
       </div>
     </div>
   )

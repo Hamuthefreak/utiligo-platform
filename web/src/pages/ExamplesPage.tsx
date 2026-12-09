@@ -52,12 +52,13 @@ export function ExamplesPage() {
           </p>
         </div>
 
-        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 flex flex-col gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-3">
           {items.map((d, i) => (
-            <li key={d.id} className="h-full">
-              <Reveal delay={i * 0.05} className="h-full">
+            <li key={d.id} className="panel h-full">
+              <Reveal delay={i * 0.1} className="h-full">
               <a
                 href={d.demo}
+                data-glow
                 className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-card shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-brand)] hover:-translate-y-1 hover:border-line-strong hover:shadow-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
               >
                 <div className="relative aspect-[3/2] overflow-hidden bg-wash">
@@ -89,7 +90,7 @@ export function ExamplesPage() {
         </ul>
 
         {/* The three trade pages, one small block. Not the main menu. */}
-        <Reveal className="mt-12 flex flex-wrap items-center gap-2">
+        <Reveal y={-36} className="mt-12 flex flex-wrap items-center gap-2">
           <p className="mr-1 font-display text-[14px] font-semibold text-ink">{exemples.byTrade}</p>
           {[trades.barber, trades.plumber, trades.clinic, trades.electrician, trades.salon, trades.restaurant, trades.depanneur].map((t) => (
             <Link
@@ -102,8 +103,8 @@ export function ExamplesPage() {
           ))}
         </Reveal>
 
-        <Reveal className="mt-12">
-          <Card pad="lg" className="flex flex-col items-start gap-6 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] sm:flex-row sm:items-center sm:justify-between">
+        <Reveal y={48} className="mt-12">
+          <Card pad="lg" glow={false} className="flex flex-col items-start gap-6 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-[520px]">
               <h2 className="font-display text-[24px] font-bold tracking-[-0.03em] text-ink sm:text-[28px]">{exemples.moreTitle}</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">{exemples.moreBody}</p>

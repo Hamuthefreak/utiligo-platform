@@ -18,7 +18,7 @@ export function Pillars() {
         <SectionHeading id="pillars-h" eyebrow={pillars.eyebrow} title={pillars.title} lede={pillars.lede} />
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {pillars.items.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.08} className="h-full">
+            <Reveal key={p.id} delay={i * 0.1} className="h-full">
               <Card
                 pad="none"
                 className="group flex h-full flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-brand)] hover:-translate-y-1 hover:border-line-strong hover:shadow-raised"
@@ -69,7 +69,7 @@ export function Pillars() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-10 flex justify-center">
+        <Reveal y={-36} className="mt-10 flex justify-center">
           <Link
             href={exemples.href}
             className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-card px-5 font-display text-[14px] font-semibold text-ink transition-colors duration-200 hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
