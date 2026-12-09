@@ -1,23 +1,4 @@
 # ===========================================================================
-# TEMPORARY REDIRECT - READ THIS FIRST
-#
-# utiligo.ca is moving to a new site on Freebuff Sites. Until the DNS records
-# are switched, this host only sends visitors to the new site:
-#
-#   https://utiligo-r41y7a.freebuff.site
-#
-# Every request to utiligo.ca or www.utiligo.ca gets a permanent (301)
-# redirect to the same path on the new site, and the query string is kept.
-# The redirect is temporary: it exists only until utiligo.ca points at
-# Freebuff Sites, and then this file is never used. To make this host serve
-# the local copy of the site again, remove the "Temporary redirect" block
-# below (the one that starts with "Redirect to the new site") and deploy. The
-# retirement rules further down (410 for PHP and retired folders, 403 for the
-# credential files) are kept below the redirect and apply again as soon as the
-# redirect block is gone.
-# ===========================================================================
-
-# ===========================================================================
 # utiligo.ca — the agency site is the root of this repository
 #
 # Deployed from Hamuthefreak/utiligo-platform by .github/workflows/deploy.yml.
@@ -31,30 +12,6 @@
 # "/" is the new site. Set explicitly: the host's default DirectoryIndex order
 # is not guaranteed, and the old index.php may still be on the server.
 DirectoryIndex index.html
-
-# ---------------------------------------------------------------------------
-# Redirect to the new site. Temporary, see the note at the top of this file.
-#
-# Host-based, not path-based:
-#   * Only hosts that this account answers are redirected: utiligo.ca and
-#     www.utiligo.ca. Any other host falls through to the rules below.
-#   * The new site's own host is exempt. If this document root is ever served
-#     under utiligo-r41y7a.freebuff.site too, that request is not redirected
-#     back to itself, so a redirect loop is not possible.
-#   * %{REQUEST_URI} keeps the path and the query string, so /pricing goes to
-#     .../pricing and /pricing?plan=x goes to .../pricing?plan=x.
-# ---------------------------------------------------------------------------
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-
-  # Explicit exemption: never redirect the new site to itself.
-  RewriteCond %{HTTP_HOST} !^utiligo-r41y7a\.freebuff\.site$ [NC]
-
-  # The two hosts this account serves. www.utiligo.ca is redirected too.
-  RewriteCond %{HTTP_HOST} ^(www\.)?utiligo\.ca$ [NC]
-
-  RewriteRule ^ https://utiligo-r41y7a.freebuff.site%{REQUEST_URI} [R=301,L]
-</IfModule>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
