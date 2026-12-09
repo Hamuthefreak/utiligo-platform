@@ -111,8 +111,8 @@ export function Hero() {
         {/* Logos on the grass */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-5 pb-24 text-center sm:pb-28">
           <Reveal delay={0.5}>
-            <p className="text-[13px] font-medium text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.35)]">{hero.clientsLabel}</p>
-            <ul className="mx-auto mt-4 flex max-w-[820px] flex-wrap items-center justify-center gap-x-10 sm:gap-x-14 gap-y-3 text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.25)]" aria-label={ui.clientsNav}>
+            <p className="text-[13px] font-medium text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.6)]">{hero.clientsLabel}</p>
+            <ul className="mx-auto mt-4 flex max-w-[820px] flex-wrap items-center justify-center gap-x-10 sm:gap-x-14 gap-y-3 text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.55),0_1px_3px_rgb(0_0_0/0.35)]" aria-label={ui.clientsNav}>
               {clients.map((l) => (
                 <li key={l.name} className={logoClass[l.style]}>
                   {l.name}
