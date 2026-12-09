@@ -207,6 +207,22 @@ jobs:
               except Exception as exc:
                   print(f"::warning::Skipped {name}: {exc}")
 
+          # sw.js lists every file the app keeps offline, and it is the only
+          # place that names the small copy of a picture: the page rewrites
+          # ".webp" to "-sm.webp" while it runs, so no page or bundle holds
+          # that name. Read the list and take what it names.
+          if "sw.js" in files:
+              offline = {m.decode() for m in asset.findall(files["sw.js"])}
+              offline |= {m.decode() for m in image.findall(files["sw.js"])}
+              offline |= {m.decode() for m in font.findall(files["sw.js"])}
+              for path in sorted(offline):
+                  if path in files:
+                      continue
+                  try:
+                      files[path] = get(path)[0]
+                  except Exception as exc:
+                      print(f"::warning::Skipped {path}: {exc}")
+
           changed = []
           for path, body in sorted(files.items()):
               target = pathlib.Path(path)
@@ -219,6 +235,7 @@ jobs:
           # demos/, the icons and the app files are replaced in place, so a
           # demo that fails to download keeps the copy the repo already has.
           keep = {pathlib.Path(p).name for p in done}
+          keep |= {pathlib.Path(p).name for p in files if p.startswith("assets/")}
           for old in pathlib.Path("assets").iterdir():
               if old.is_file() and old.name not in keep:
                   print("remove stale asset:", old)
