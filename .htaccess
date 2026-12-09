@@ -59,6 +59,14 @@ DirectoryIndex index.html
   RewriteRule ^tmp-note\.txt$ - [G,L]
 
   # -------------------------------------------------------------------------
+  # The demo pages are separate documents, not screens of the shell. The
+  # build links to the clean address, so /demos/barber serves
+  # demos/barber.html. A demo whose file has not arrived answers a real 404,
+  # not a page that only says 404. A trailing slash lands on the same page.
+  # -------------------------------------------------------------------------
+  RewriteRule ^(demos/(barber|dental|shop|resto|contractor|salon))/?$ $1.html [L]
+
+  # -------------------------------------------------------------------------
   # The build's inner pages. The shell reads the address and renders that
   # screen, so each address below answers index.html with a 200 and no
   # redirect. A trailing slash lands on the same page.
