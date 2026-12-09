@@ -18,12 +18,16 @@ export type Force = 'hover' | 'focus' | 'pressed'
 const base =
   'group/btn round relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-display font-semibold tracking-[-0.01em] transition-[background-color,box-shadow,color,transform] duration-200 ease-[var(--ease-brand)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf active:scale-[0.97] data-[force=pressed]:scale-[0.97] data-[force=focus]:outline-2 data-[force=focus]:outline-offset-2 data-[force=focus]:outline-leaf disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45'
 
+/*
+  Flat pills: no border, ring, outline line or inner highlight. The only
+  depth is a soft shadow that appears on hover, so the button lifts without
+  an edge. The keyboard focus ring stays (see `base`).
+*/
 const variants: Record<ButtonVariant, string> = {
-  /* Flat pills: no border, ring, outline line, drop shadow or inner highlight. */
-  lime: 'bg-lime text-ink hover:bg-lime-hover data-[force=hover]:bg-lime-hover active:bg-lime-press data-[force=pressed]:bg-lime-press',
-  dark: 'bg-night text-on-dark hover:bg-night-hover data-[force=hover]:bg-night-hover active:bg-black data-[force=pressed]:bg-black',
-  outline: 'bg-card text-ink ring-1 ring-inset ring-line-strong hover:bg-wash data-[force=hover]:bg-wash active:bg-wash-2 data-[force=pressed]:bg-wash-2',
-  white: 'bg-white/90 text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)] backdrop-blur hover:bg-white data-[force=hover]:bg-white active:bg-wash data-[force=pressed]:bg-wash',
+  lime: 'bg-lime text-ink hover:bg-lime-hover hover:shadow-[0_10px_24px_-14px_rgb(18_21_17/0.55)] data-[force=hover]:bg-lime-hover active:bg-lime-press data-[force=pressed]:bg-lime-press',
+  dark: 'bg-night text-on-dark hover:bg-night-hover hover:shadow-[0_10px_24px_-14px_rgb(18_21_17/0.55)] data-[force=hover]:bg-night-hover active:bg-black data-[force=pressed]:bg-black',
+  outline: 'bg-wash text-ink hover:bg-wash-2 hover:shadow-[0_10px_24px_-16px_rgb(18_21_17/0.4)] data-[force=hover]:bg-wash-2 active:bg-line data-[force=pressed]:bg-line',
+  white: 'bg-white/90 text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)] backdrop-blur hover:bg-white hover:shadow-[0_10px_24px_-16px_rgb(18_21_17/0.35)] data-[force=hover]:bg-white active:bg-wash data-[force=pressed]:bg-wash',
   ghost: 'text-body hover:bg-ink/[0.05] data-[force=hover]:bg-ink/[0.05] active:bg-ink/[0.09] data-[force=pressed]:bg-ink/[0.09]',
 }
 

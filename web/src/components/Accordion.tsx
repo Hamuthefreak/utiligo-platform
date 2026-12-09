@@ -23,7 +23,7 @@ export function Accordion({
   const id = useId()
   const H = level === 2 ? 'h2' : 'h3'
   return (
-    <div className={cx('divide-y divide-line rounded-[var(--radius-card)] border border-line bg-card shadow-card', className)}>
+    <div data-glow className={cx('divide-y divide-line rounded-[var(--radius-card)] border border-line bg-card shadow-card', className)}>
       {items.map((it, i) => {
         const on = open === i
         return (

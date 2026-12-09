@@ -1,15 +1,21 @@
 /*
-  A soft light that follows the mouse over any surface marked `data-glow`.
+  A soft light that follows the mouse over any surface marked `data-glow`,
+  and the lit edge that fades in with it.
 
   One listener pair for the whole page, one write per frame, and only where a
   mouse can hover. On a phone nothing is added, so the light costs nothing
-  there. The gradient itself lives in styles.css, in the site's paper and
-  lime, at very low alpha; this file only feeds the pointer's position.
+  there. With less motion nothing is added either, and the listeners come off
+  if that setting changes while the page is open.
+
+  The gradient and the edge live in styles.css; this file only feeds the
+  pointer's position into --mx and --my.
 */
 const MOUSE = '(hover: hover) and (pointer: fine)'
+const REDUCE = '(prefers-reduced-motion: reduce)'
 
 export function startPointerGlow(): () => void {
-  if (!window.matchMedia(MOUSE).matches) return () => {}
+  const mouse = window.matchMedia(MOUSE)
+  const reduce = window.matchMedia(REDUCE)
 
   let raf = 0
   let last: PointerEvent | null = null
@@ -22,8 +28,8 @@ export function startPointerGlow(): () => void {
     const el = target?.closest?.('[data-glow]') as HTMLElement | null
     if (!el) return
     const r = el.getBoundingClientRect()
-    el.style.setProperty('--glow-x', `${Math.round(e.clientX - r.left)}px`)
-    el.style.setProperty('--glow-y', `${Math.round(e.clientY - r.top)}px`)
+    el.style.setProperty('--mx', `${Math.round(e.clientX - r.left)}px`)
+    el.style.setProperty('--my', `${Math.round(e.clientY - r.top)}px`)
   }
 
   const onPointer = (e: PointerEvent) => {
@@ -31,11 +37,31 @@ export function startPointerGlow(): () => void {
     if (!raf) raf = requestAnimationFrame(paint)
   }
 
-  window.addEventListener('pointermove', onPointer, { passive: true })
-  window.addEventListener('pointerover', onPointer, { passive: true })
-  return () => {
+  const attach = () => {
+    window.addEventListener('pointermove', onPointer, { passive: true })
+    window.addEventListener('pointerover', onPointer, { passive: true })
+  }
+
+  const detach = () => {
     window.removeEventListener('pointermove', onPointer)
     window.removeEventListener('pointerover', onPointer)
-    if (raf) cancelAnimationFrame(raf)
+    if (raf) {
+      cancelAnimationFrame(raf)
+      raf = 0
+    }
+  }
+
+  const sync = () => {
+    detach()
+    if (mouse.matches && !reduce.matches) attach()
+  }
+
+  sync()
+  mouse.addEventListener('change', sync)
+  reduce.addEventListener('change', sync)
+  return () => {
+    mouse.removeEventListener('change', sync)
+    reduce.removeEventListener('change', sync)
+    detach()
   }
 }

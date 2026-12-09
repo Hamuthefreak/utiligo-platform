@@ -328,18 +328,45 @@
   }
 
   /*
-    A soft light under the pointer, in the site's paper and lime. Very low
-    alpha; the centre is fed by lib/pointerGlow.ts. Only a mouse sees it.
+    A soft light under the pointer, and a lit 1 px edge that fades in as the
+    pointer enters. Both follow the pointer through --mx/--my, set by
+    lib/pointerGlow.ts. Only a mouse sees them, and never with less motion.
+    The edge is a masked ring, so it never changes the card's size.
   */
-  @media (hover: hover) and (pointer: fine) {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    [data-glow] {
+      position: relative;
+    }
     [data-glow]:hover {
       background-image: radial-gradient(
-        620px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-        rgb(182 225 59 / 0.18),
-        rgb(247 243 233 / 0.5) 36%,
-        rgb(247 243 233 / 0) 70%
+        735px circle at var(--mx, 50%) var(--my, 50%),
+        rgb(255 255 255 / 0.25),
+        transparent 60%
       );
       background-repeat: no-repeat;
+    }
+    [data-glow]::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      border-radius: inherit;
+      background: radial-gradient(
+        240px circle at var(--mx, 50%) var(--my, 50%),
+        rgb(182 225 59 / 0.85),
+        rgb(182 225 59 / 0.1) 72%,
+        transparent 100%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 200ms ease;
+      pointer-events: none;
+    }
+    [data-glow]:hover::after {
+      opacity: 1;
     }
   }
 
