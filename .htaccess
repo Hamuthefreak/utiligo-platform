@@ -88,11 +88,15 @@ DirectoryIndex index.html
   # real 404, demo addresses go to their own file above, and the retired
   # paths keep their 410.
   #
-  # The build's own file folders are left out: /images/ or /assets/ is not a
-  # page, so it falls through to the folder rule below and answers 404.
+  # The build's own file folders are left out, so a request for one of those
+  # folders cannot answer the shell. It falls to the folder rule below.
   # -------------------------------------------------------------------------
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_URI} !^/(?:assets|images|fonts|brand|share)(?:/|$)
+  RewriteCond %{REQUEST_URI} !^/assets/
+  RewriteCond %{REQUEST_URI} !^/images/
+  RewriteCond %{REQUEST_URI} !^/fonts/
+  RewriteCond %{REQUEST_URI} !^/brand/
+  RewriteCond %{REQUEST_URI} !^/share/
   RewriteRule ^[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*){0,2}/?$ index.html [L]
 
   # -------------------------------------------------------------------------
