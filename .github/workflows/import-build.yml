@@ -3,10 +3,10 @@ name: Import the published Utiligo build
 # utiligo.ca follows the published build with no one asking: this workflow
 # runs every 20 minutes, and it can also be started by hand from the Actions
 # tab. It downloads index.html, the hashed files under assets/, the pictures
-# under images/, the icons the shell names at the root, the six demo pages
-# under demos/ and the installable-app files (manifest, service worker and its
-# preload list), compares them with the repository, and only commits and
-# deploys when a file really differs.
+# under images/, the typefaces under fonts/, the icons the shell names at the
+# root, the six demo pages under demos/ and the installable-app files
+# (manifest, service worker and its preload list), compares them with the
+# repository, and only commits and deploys when a file really differs.
 #
 # It never writes .htaccess, README, .github/ or legacy/, and it never commits
 # when the download fails, so a broken source cannot break the site.
@@ -95,6 +95,13 @@ jobs:
 
           asset = re.compile(rb"(?:\./|/)?(assets/[A-Za-z0-9_.@-]+\.(?:js|css|woff2|woff|ttf|png|jpg|jpeg|webp|svg|gif))")
           image = re.compile(rb"(?:\./|/)?(images/[A-Za-z0-9_.@-]+\.(?:webp|png|jpg|jpeg|svg|gif))")
+          # A page route loads its own code as a sibling chunk, written as
+          # "./OnePager-x.js", with no assets/ prefix. The pattern above needs
+          # that prefix, so without this one the address answers 404 for its
+          # own code and the screen stays blank.
+          chunk = re.compile(rb"\./([A-Za-z0-9_]*-?[A-Za-z0-9_]{1,40}-[A-Za-z0-9_-]{8}\.(?:js|css))")
+          # The stylesheet pins the typefaces as /fonts/*.woff2.
+          font = re.compile(rb"/?(fonts/[A-Za-z0-9_.@-]+\.(?:woff2|woff|ttf))")
           beach = re.compile(rb"[ \t]*<script[^>]*static\.cloudflareinsights\.com[^>]*>[^<]*</script>[ \t]*\r?\n?")
           attr = re.compile(rb"(?:href|src|content)=\"([^\"]+)\"")
 
@@ -150,7 +157,9 @@ jobs:
                       files[path] = body
                       if path.endswith((".js", ".css")):
                           wanted |= {m.decode() for m in asset.findall(body)}
+                          wanted |= {"assets/" + m.decode() for m in chunk.findall(body)}
                           extra |= {m.decode() for m in image.findall(body)}
+                          extra |= {m.decode() for m in font.findall(body)}
               if not done:
                   raise IOError("index.html points at no build files")
           except Exception as exc:
