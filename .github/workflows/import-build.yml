@@ -1,11 +1,18 @@
 name: Import the published Utiligo build
 
-# The site is a generated build that lives outside this repository, so this
-# workflow copies it in: index.html, its hashed files under assets/ and the
-# pictures under images/. It commits them to main, then asks the FTP workflow
-# to publish. Run it by hand from the Actions tab, or change this file.
+# utiligo.ca follows the published build with no one asking: this workflow
+# runs every 20 minutes, and it can also be started by hand from the Actions
+# tab. It downloads index.html, the hashed files under assets/ and the
+# pictures under images/ from the preview site, compares them with the
+# repository, and only commits and deploys when a file really differs.
+#
+# It never writes .htaccess, README, .github/ or legacy/, and it never
+# commits when the download fails, so a broken source cannot break the site.
 
 on:
+  schedule:
+    # Every 20 minutes. GitHub may start a scheduled run a few minutes late.
+    - cron: '*/20 * * * *'
   workflow_dispatch:
   push:
     branches:
@@ -34,6 +41,7 @@ jobs:
           fetch-depth: 0
 
       - name: Download the build
+        id: fetch
         env:
           BASE: https://utiligo-r41y7a.freebuff.site
         run: |
@@ -41,73 +49,146 @@ jobs:
           import os, re, sys, pathlib, urllib.request
 
           base = os.environ["BASE"].rstrip("/") + "/"
+          step_output = os.environ.get("GITHUB_OUTPUT")
 
-          def get(path):
-              req = urllib.request.Request(base + path, headers={"User-Agent": "utiligo-import"})
-              with urllib.request.urlopen(req, timeout=60) as r:
-                  return r.read()
+          def note(ok):
+              if step_output:
+                  with open(step_output, "a") as f:
+                      f.write(f"ok={ok}\n")
 
-          # A file in assets/ (script, stylesheet, font, picture) or in images/.
+          def get(path, tries=3):
+              last = None
+              for _ in range(tries):
+                  try:
+                      req = urllib.request.Request(base + path, headers={"User-Agent": "utiligo-import"})
+                      with urllib.request.urlopen(req, timeout=60) as r:
+                          if r.status != 200:
+                              raise IOError(f"status {r.status}")
+                          body = r.read()
+                          if not body:
+                              raise IOError("empty body")
+                          return body, (r.headers.get("Content-Type") or "")
+                  except Exception as exc:
+                      last = exc
+              raise IOError(f"{path or '/'}: {last}")
+
           asset = re.compile(rb"(?:\./|/)?(assets/[A-Za-z0-9_.@-]+\.(?:js|css|woff2|woff|ttf|png|jpg|jpeg|webp|svg|gif))")
           image = re.compile(rb"(?:\./|/)?(images/[A-Za-z0-9_.@-]+\.(?:webp|png|jpg|jpeg|svg|gif))")
 
-          html = get("")
-          # The preview host adds its own analytics beacon; it does not belong
-          # in the deployed page.
-          html = b"\n".join(l for l in html.split(b"\n") if b"static.cloudflareinsights.com" not in l)
-          if b"/assets/" not in html:
-              sys.exit("index.html has no asset paths - the preview host answered something else")
-          pathlib.Path("index.html").write_bytes(html)
+          # Everything is held in memory first. Nothing on disk is touched
+          # until the whole build has arrived, so a failed fetch cannot leave a
+          # half-copied site behind.
+          files = {}
+          assets = set()
+          try:
+              html, kind = get("")
+              if "text/html" not in kind.lower():
+                  raise IOError(f"index.html came back as {kind or 'no content type'}")
+              if len(html) < 500 or b"/assets/" not in html:
+                  raise IOError("index.html is not the build (it has no asset paths)")
+              # The preview host adds its own analytics script; it does not
+              # belong on utiligo.ca.
+              html = b"\n".join(l for l in html.split(b"\n") if b"static.cloudflareinsights.com" not in l)
+              files["index.html"] = html
 
-          wanted = {m.decode() for m in asset.findall(html)}
-          extra = {m.decode() for m in image.findall(html)}
-          done = set()
+              wanted = {m.decode() for m in asset.findall(html)}
+              extra = {m.decode() for m in image.findall(html)}
+              done = set()
+              for _ in range(6):
+                  queue = sorted(wanted - done)
+                  if not queue:
+                      break
+                  for path in queue:
+                      done.add(path)
+                      body, __ = get(path)
+                      files[path] = body
+                      if path.endswith((".js", ".css")):
+                          wanted |= {m.decode() for m in asset.findall(body)}
+                          extra |= {m.decode() for m in image.findall(body)}
+              if not done:
+                  raise IOError("index.html points at no build files")
+              for path in sorted(extra):
+                  body, __ = get(path)
+                  files[path] = body
+              files["favicon.svg"] = get("favicon.svg")[0]
+          except Exception as exc:
+              print(f"::warning::Nothing was imported: {exc}")
+              print(f"Nothing was imported: {exc}")
+              note("false")
+              sys.exit(0)
 
-          for _ in range(6):
-              queue = sorted(wanted - done)
-              if not queue:
-                  break
-              for path in queue:
-                  done.add(path)
-                  data = get(path)
-                  target = pathlib.Path(path)
-                  target.parent.mkdir(parents=True, exist_ok=True)
-                  target.write_bytes(data)
-                  if path.endswith((".js", ".css")):
-                      wanted |= {m.decode() for m in asset.findall(data)}
-                      extra |= {m.decode() for m in image.findall(data)}
-
-          for path in sorted(extra):
-              data = get(path)
+          changed = []
+          for path, body in sorted(files.items()):
               target = pathlib.Path(path)
+              if not target.exists() or target.read_bytes() != body:
+                  changed.append(path)
               target.parent.mkdir(parents=True, exist_ok=True)
-              target.write_bytes(data)
+              target.write_bytes(body)
 
-          pathlib.Path("favicon.svg").write_bytes(get("favicon.svg"))
-
-          # Drop hashed files from an older import so assets/ holds one build.
+          # Remove hashed files from an older build. Only assets/ is pruned, so
+          # .htaccess, README, .github/ and legacy/ are never touched.
           keep = {pathlib.Path(p).name for p in done}
           for old in pathlib.Path("assets").iterdir():
               if old.is_file() and old.name not in keep:
-                  print("remove stale asset", old)
+                  print("remove stale asset:", old)
                   old.unlink()
 
-          print("imported", len(done), "assets and", len(extra), "images")
+          print(f"downloaded {len(files)} files, {len(changed)} differ from the repository")
+          for path in changed:
+              print("  differs:", path)
+          note("true")
           PY
 
-      - name: Commit the build
+      - name: Look for a change
+        id: diff
         run: |
-          git config user.name "utiligo-import"
-          git config user.email "utiligo-import@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "The build in the repository is already current."
+          set -euo pipefail
+          if [ "${{ steps.fetch.outputs.ok }}" != "true" ]; then
+            {
+              echo "### No change: the download failed"
+              echo ""
+              echo "The published site did not answer with the build. Nothing was written, committed or deployed, so utiligo.ca is unchanged."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          if [ -z "$(git status --porcelain -- index.html favicon.svg assets images)" ]; then
+            {
+              echo "### No change"
+              echo ""
+              echo "utiligo.ca already matches the published site. Nothing was committed and no deploy was started."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            {
+              echo "### Change found"
+              echo ""
+              echo '```'
+              git status --porcelain -- index.html favicon.svg assets images
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit the build
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "utiligo-import"
+          git config user.email "utiligo-import@users.noreply.github.com"
+          # Only the files the build owns are staged, so a hand edit to
+          # .htaccess, the README, .github/ or legacy/ is never undone here.
+          git add -A -- index.html favicon.svg assets images
           git commit -m "Import the published Utiligo build"
-          git push
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "push failed, retrying on the newer main"
+            git pull --rebase --autostash origin main
+          done
+          exit 1
 
       - name: Start the FTP deploy
+        if: steps.diff.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run "Deploy to InfinityFree FTP" --ref main
