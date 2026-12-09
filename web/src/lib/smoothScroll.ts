@@ -76,9 +76,14 @@ export function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
 }
 
-/** Scroll to a block: a glide with a mouse, a jump when motion is off. */
+/**
+  Scroll to a block: a glide with a mouse, a jump when motion is off.
+  The page can be a new one that has just mounted and grown, so the scroller
+  measures the document again first; otherwise it stops at the old height.
+*/
 export function scrollToBlock(el: HTMLElement, smooth: boolean) {
   if (lenis) {
+    lenis.resize()
     lenis.scrollTo(el, { immediate: !smooth, offset: ANCHOR_GAP })
     return
   }

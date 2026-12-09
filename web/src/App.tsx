@@ -115,6 +115,14 @@ export function App() {
   useEffect(() => startSmoothScroll(), [])
   useEffect(() => startPointerGlow(), [])
 
+  // A plain hash link (the skip link) is the browser's own jump, which the
+  // smooth scroller would undo. Take it over and glide to the same block.
+  useEffect(() => {
+    const onHash = () => scrollToHash(window.location.hash, true)
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
   // A visitor who chose French last time lands on the French home page.
   useEffect(() => {
     if (storedLang === 'fr' && window.location.pathname === '/') navigate('/fr', { replace: true })
