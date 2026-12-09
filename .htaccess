@@ -110,7 +110,12 @@ ErrorDocument 410 /index.html
   AddType font/woff2 .woff2
   AddType image/webp .webp
   AddType image/svg+xml .svg
+  AddType application/manifest+json .webmanifest
 </IfModule>
+
+# The demo pages are marked here so the headers below can give them their
+# own policy. Everything else on the site keeps the strict one.
+SetEnvIf Request_URI "^/demos/" DEMO_PAGE
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
@@ -122,6 +127,10 @@ ErrorDocument 410 /index.html
   # that host and its stylesheet. Scripts, images and connections stay on
   # this host; React writes element styles from script, which is allowed.
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; script-src 'self'; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'; frame-ancestors 'self'; object-src 'none'"
+  # The demo pages carry their styles inside the document, so their policy
+  # allows inline styles. It is set last, so it replaces the line above on
+  # those pages only. Scripts still stay on this host.
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'; frame-ancestors 'self'; object-src 'none'" env=DEMO_PAGE
 </IfModule>
 
 AddDefaultCharset UTF-8
