@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://utiligo.ca/sitemap.xml

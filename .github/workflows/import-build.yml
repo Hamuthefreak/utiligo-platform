@@ -1,0 +1,113 @@
+name: Import the published Utiligo build
+
+# The site is a generated build that lives outside this repository, so this
+# workflow copies it in: index.html, its hashed files under assets/ and the
+# pictures under images/. It commits them to main, then asks the FTP workflow
+# to publish. Run it by hand from the Actions tab, or change this file.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/import-build.yml
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: import-utiligo-build
+  cancel-in-progress: false
+
+jobs:
+  import:
+    name: Copy build files
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download the build
+        env:
+          BASE: https://utiligo-r41y7a.freebuff.site
+        run: |
+          python3 - <<'PY'
+          import os, re, sys, pathlib, urllib.request
+
+          base = os.environ["BASE"].rstrip("/") + "/"
+
+          def get(path):
+              req = urllib.request.Request(base + path, headers={"User-Agent": "utiligo-import"})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return r.read()
+
+          # A file in assets/ (script, stylesheet, font, picture) or in images/.
+          asset = re.compile(rb"(?:\./|/)?(assets/[A-Za-z0-9_.@-]+\.(?:js|css|woff2|woff|ttf|png|jpg|jpeg|webp|svg|gif))")
+          image = re.compile(rb"(?:\./|/)?(images/[A-Za-z0-9_.@-]+\.(?:webp|png|jpg|jpeg|svg|gif))")
+
+          html = get("")
+          # The preview host adds its own analytics beacon; it does not belong
+          # in the deployed page.
+          html = b"\n".join(l for l in html.split(b"\n") if b"static.cloudflareinsights.com" not in l)
+          if b"/assets/" not in html:
+              sys.exit("index.html has no asset paths - the preview host answered something else")
+          pathlib.Path("index.html").write_bytes(html)
+
+          wanted = {m.decode() for m in asset.findall(html)}
+          extra = {m.decode() for m in image.findall(html)}
+          done = set()
+
+          for _ in range(6):
+              queue = sorted(wanted - done)
+              if not queue:
+                  break
+              for path in queue:
+                  done.add(path)
+                  data = get(path)
+                  target = pathlib.Path(path)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(data)
+                  if path.endswith((".js", ".css")):
+                      wanted |= {m.decode() for m in asset.findall(data)}
+                      extra |= {m.decode() for m in image.findall(data)}
+
+          for path in sorted(extra):
+              data = get(path)
+              target = pathlib.Path(path)
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+
+          pathlib.Path("favicon.svg").write_bytes(get("favicon.svg"))
+
+          # Drop hashed files from an older import so assets/ holds one build.
+          keep = {pathlib.Path(p).name for p in done}
+          for old in pathlib.Path("assets").iterdir():
+              if old.is_file() and old.name not in keep:
+                  print("remove stale asset", old)
+                  old.unlink()
+
+          print("imported", len(done), "assets and", len(extra), "images")
+          PY
+
+      - name: Commit the build
+        run: |
+          git config user.name "utiligo-import"
+          git config user.email "utiligo-import@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The build in the repository is already current."
+            exit 0
+          fi
+          git commit -m "Import the published Utiligo build"
+          git push
+
+      - name: Start the FTP deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run "Deploy to InfinityFree FTP" --ref main

@@ -1,16 +1,19 @@
 # ===========================================================================
-# utiligo.ca — the agency site is the root of this repository
+# utiligo.ca — the site is the root of this repository
 #
 # Deployed from Hamuthefreak/utiligo-platform by .github/workflows/deploy.yml.
+# The root holds a static build: index.html plus assets/ and images/. The
+# shell renders every address itself, so /pricing and /contact are the same
+# document with no redirect.
+#
 # The PHP platform that used to be the public site is preserved in this repo
 # under legacy/. It is not served: every request to a platform path answers
 # 410 Gone (403 for the credential files), and no rule rewrites a request
-# into legacy/. The old clean-URL rule that turned /about into about.php is
-# gone with the platform.
+# into legacy/.
 # ===========================================================================
 
-# "/" is the new site. Set explicitly: the host's default DirectoryIndex order
-# is not guaranteed, and the old index.php may still be on the server.
+# "/" is the site shell. Set explicitly: the host's default DirectoryIndex
+# order is not guaranteed, and the old index.php may still be on the server.
 DirectoryIndex index.html
 
 <IfModule mod_rewrite.c>
@@ -18,11 +21,6 @@ DirectoryIndex index.html
 
   # Belt and braces for the line above.
   RewriteRule ^$ index.html [L]
-
-  # Clean addresses for the two other pages: /pricing and /contact are
-  # pricing.html and contact.html. One rule, same site, no redirect. A trailing
-  # slash is accepted so /pricing/ lands on the same page.
-  RewriteRule ^(pricing|contact)/?$ $1.html [L]
 
   # -------------------------------------------------------------------------
   # Credential files: refuse (403). These hold the platform's database
@@ -56,15 +54,33 @@ DirectoryIndex index.html
   RewriteRule ^(admin|portal|api|cron|migrations|db|sql|includes|storage|notfound|content|errors|exports|s|blog|leads)(/|$) - [G,L]
 
   # -------------------------------------------------------------------------
-  # Everything that really exists is served as-is. Anything else is a 404.
+  # The build's inner pages. The shell reads the address and renders the
+  # pricing or contact screen, so both answer index.html with a 200 and no
+  # redirect. A trailing slash lands on the same page.
+  # -------------------------------------------------------------------------
+  RewriteRule ^(pricing|contact)/?$ index.html [L]
+
+  # -------------------------------------------------------------------------
+  # Everything that really exists is served as-is.
   # -------------------------------------------------------------------------
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
+
+  # -------------------------------------------------------------------------
+  # Single-page fallback. Any other clean address gets the shell, which shows
+  # its own not-found screen, and a deep link such as /pricing#compare works.
+  # Anything that looks like a file (an extension at the end) is left alone,
+  # so a missing script or image still answers 404.
+  # -------------------------------------------------------------------------
+  RewriteCond %{REQUEST_URI} !\.[A-Za-z0-9]{2,5}$
+  RewriteRule ^ index.html [L]
 </IfModule>
 
-ErrorDocument 404 /404.html
-ErrorDocument 410 /404.html
+# The build has one document, so a 404 and a 410 both show it. The status code
+# stays 404 or 410 for crawlers; the shell prints its not-found screen.
+ErrorDocument 404 /index.html
+ErrorDocument 410 /index.html
 
 # Data and log files are never served, wherever they sit.
 <FilesMatch "\.(sql|sh|env|log|bak|ini)$">
@@ -83,10 +99,9 @@ ErrorDocument 410 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
   Header always unset X-Powered-By
-  # Bricolage Grotesque comes from Google Fonts, so the policy allows that
-  # font host and its stylesheet. Scripts and images stay on this host.
-  # When a form endpoint is added, add its origin to connect-src and
-  # form-action in the same line.
+  # The build loads three typefaces from Google Fonts, so the policy allows
+  # that host and its stylesheet. Scripts, images and connections stay on
+  # this host; React writes element styles from script, which is allowed.
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; script-src 'self'; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'; frame-ancestors 'self'; object-src 'none'"
 </IfModule>
 
@@ -112,8 +127,9 @@ ServerSignature Off
 # </IfModule>
 
 # ---------------------------------------------------------------------------
-# Performance. Filenames are stable rather than content-hashed, so the cache
-# windows stay short enough to publish a change without a version bump.
+# Performance. The build's assets carry a content hash in the name, so they
+# can sit in the browser cache for a year. The shell is revalidated on every
+# load, which is what makes a new import visible at once.
 # ---------------------------------------------------------------------------
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml
@@ -121,16 +137,17 @@ ServerSignature Off
 
 <IfModule mod_expires.c>
   ExpiresActive On
-  ExpiresByType text/css "access plus 7 days"
-  ExpiresByType application/javascript "access plus 7 days"
-  ExpiresByType font/woff2 "access plus 30 days"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
 </IfModule>
 
 <IfModule mod_headers.c>
-  # A deploy should be visible on the next reload, so pages themselves are
-  # revalidated while the assets above can sit in the browser cache.
+  # A deploy should be visible on the next reload, so the shell is
+  # revalidated while hashed assets can sit in the browser cache.
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
