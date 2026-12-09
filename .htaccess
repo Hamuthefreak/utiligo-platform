@@ -77,7 +77,7 @@ DirectoryIndex index.html
   # keeps a real file (a demo page, for example) winning over the shell.
   # -------------------------------------------------------------------------
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteRule ^(pricing|contact|faq|exemples|demos/(barber|dental|shop|resto|contractor|salon)|fr|fr/(tarifs|contact|faq|exemples))/?$ index.html [L]
+  RewriteRule ^(pricing|contact|faq|exemples|one-pager|demos/(barber|dental|shop|resto|contractor|salon)|fr|fr/(tarifs|contact|faq|exemples|feuillet))/?$ index.html [L]
 
   # -------------------------------------------------------------------------
   # Everything that really exists is served as-is.
