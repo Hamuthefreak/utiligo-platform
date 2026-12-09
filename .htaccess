@@ -61,10 +61,15 @@ DirectoryIndex index.html
   # -------------------------------------------------------------------------
   # The demo pages are separate documents, not screens of the shell. The
   # build links to the clean address, so /demos/barber serves
-  # demos/barber.html. A demo whose file has not arrived answers a real 404,
-  # not a page that only says 404. A trailing slash lands on the same page.
+  # demos/barber.html. Every demo name is taken, so a demo added to the build
+  # works here without touching this file.
+  #
+  # A demo whose file has not arrived answers a real 404: the rewrite points
+  # at a file that is not there, and the error document below shows the
+  # shell's not-found screen with that 404. A trailing slash lands on the
+  # same page.
   # -------------------------------------------------------------------------
-  RewriteRule ^(demos/(barber|dental|shop|resto|contractor|salon))/?$ $1.html [L]
+  RewriteRule ^demos/([a-z0-9-]+)/?$ demos/$1.html [L]
 
   # -------------------------------------------------------------------------
   # The build's inner pages. The shell reads the address and renders that
@@ -75,9 +80,22 @@ DirectoryIndex index.html
   # the shell can draw. Any other clean address stays a real 404. When a page
   # is added to the build, add its address here. The condition above the rule
   # keeps a real file (a demo page, for example) winning over the shell.
+  #
+  # Demo addresses are NOT in this list on purpose. The rule above sends them
+  # to their own file, so a demo page that has not been copied yet is a 404
+  # and not a blank shell screen with a 200.
   # -------------------------------------------------------------------------
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteRule ^(pricing|contact|faq|exemples|one-pager|demos/(barber|dental|shop|resto|contractor|salon)|fr|fr/(tarifs|contact|faq|exemples|feuillet))/?$ index.html [L]
+  RewriteRule ^(pricing|contact|faq|exemples|one-pager|fr|fr/(tarifs|contact|faq|exemples|feuillet))/?$ index.html [L]
+
+  # -------------------------------------------------------------------------
+  # No folder is browsable. A folder answers 404 unless it holds its own
+  # index.html, and only the root does. This keeps a listing off /demos/ and
+  # off the asset folders, and it is what an address under a folder gets when
+  # its file has not arrived.
+  # -------------------------------------------------------------------------
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [R=404,L]
 
   # -------------------------------------------------------------------------
   # Everything that really exists is served as-is.
