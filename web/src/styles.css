@@ -558,6 +558,14 @@
   }
 }
 
+/* Frosted glass becomes solid when the reader asks for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  header[data-nav] {
+    background: var(--color-card);
+    backdrop-filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

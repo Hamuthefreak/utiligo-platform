@@ -30,11 +30,20 @@ export function Nav() {
 
   return (
     <header
+      data-nav
       className={cx(
-        'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300',
-        scrolled ? 'bg-card/80 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl backdrop-saturate-150' : 'bg-transparent',
+        'fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter] duration-300',
+        scrolled ? 'bg-card/80 backdrop-blur-xl backdrop-saturate-150' : 'bg-transparent',
       )}
     >
+      {/* A soft edge where the page passes under the bar, not a drawn line. */}
+      <div
+        aria-hidden
+        className={cx(
+          'pointer-events-none absolute inset-x-0 top-full h-6 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-card)_72%,transparent),transparent)] transition-opacity duration-300',
+          scrolled ? 'opacity-100' : 'opacity-0',
+        )}
+      />
       <div className="mx-auto grid h-16 max-w-[1140px] grid-cols-[1fr_auto] items-center px-5 sm:px-8 md:grid-cols-[1fr_auto_1fr]">
         <Logo />
         <nav aria-label={ui.mainNav} className="hidden md:block">
