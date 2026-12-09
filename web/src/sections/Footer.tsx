@@ -11,7 +11,7 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,0.65fr)] lg:gap-8">
           <div className="max-w-[340px]">
             <Logo mark />
-            <p className="mt-4 text-[14.5px] leading-relaxed text-muted">{footer.blurb}</p>
+            <p className="mt-4 text-[15.5px] leading-relaxed text-muted">{footer.blurb}</p>
             <div className="mt-6">
               <Button href={ui.contactHref} size="md" arrow>
                 {ui.callLabel}
@@ -28,7 +28,7 @@ export function Footer() {
               <ul className="mt-4 flex flex-col gap-2">
                 {c.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="inline-flex min-h-11 items-center rounded-[6px] text-[14.5px] text-muted underline decoration-transparent decoration-1 underline-offset-4 transition-[color,text-decoration-color] duration-200 hover:text-leaf hover:decoration-leaf/60 focus-visible:outline-2 focus-visible:outline-leaf">
+                    <Link href={l.href} className="inline-flex min-h-11 items-center rounded-[6px] text-[15.5px] text-muted underline decoration-transparent decoration-1 underline-offset-4 transition-[color,text-decoration-color] duration-200 hover:text-leaf hover:decoration-leaf/60 focus-visible:outline-2 focus-visible:outline-leaf">
                       {l.label}
                     </Link>
                   </li>

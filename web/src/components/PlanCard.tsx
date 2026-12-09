@@ -13,7 +13,7 @@ export function PlanCard({ plan }: { plan: Plan }) {
       <div className="flex items-center justify-between">
         <h2 className={cx('font-display text-[18px] font-bold tracking-[-0.02em]', featured ? 'text-white' : 'text-ink')}>{plan.name}</h2>
       </div>
-      <p className={cx('mt-1.5 text-[14.5px]', featured ? 'text-white/75' : 'text-muted')}>{plan.blurb}</p>
+      <p className={cx('mt-1.5 text-[15.5px]', featured ? 'text-white/75' : 'text-muted')}>{plan.blurb}</p>
       <p className="mt-6 flex items-baseline gap-1.5">
         {plan.from ? <span className={cx('text-[14px]', featured ? 'text-white/75' : 'text-muted')}>{ui.from}</span> : null}
         <span className={cx('font-display text-[46px] font-bold tabular-nums tracking-[-0.05em]', featured ? 'text-white' : 'text-ink')}>
@@ -26,7 +26,7 @@ export function PlanCard({ plan }: { plan: Plan }) {
       <Button href={plan.href} variant="lime" size="md" className="mt-6 w-full" arrow>
         {plan.cta}
       </Button>
-      <ul className="mt-7 flex flex-col gap-3 text-[14.5px]">
+      <ul className="mt-7 flex flex-col gap-3 text-[15.5px]">
         {plan.features.map((f) => (
           <li key={f} className="flex gap-2.5">
             <span className={cx('round mt-0.5 grid size-5 shrink-0 place-items-center rounded-full', featured ? 'bg-lime text-ink' : 'bg-lime-soft text-leaf')}>

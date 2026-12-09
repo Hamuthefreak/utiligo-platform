@@ -27,7 +27,7 @@ export function GuidesPage() {
                 >
                   <span className="min-w-0">
                     <h2 className="font-display text-[20px] font-bold leading-snug tracking-[-0.025em] text-ink sm:text-[22px]">{g.title}</h2>
-                    <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{g.line}</p>
+                    <p className="mt-1.5 text-[16px] leading-relaxed text-muted">{g.line}</p>
                   </span>
                   <span className="inline-flex shrink-0 items-center gap-1.5 font-display text-[14px] font-semibold text-leaf-deep">
                     {guides.read}
@@ -40,10 +40,10 @@ export function GuidesPage() {
         </ul>
 
         <div className="mx-auto mt-12 max-w-[820px] text-center">
-          <p className="text-[15px] leading-relaxed text-muted">{ui.notSure}</p>
+          <p className="text-[16px] leading-relaxed text-muted">{ui.notSure}</p>
           <Link
             href={ui.contactHref}
-            className="mt-2 inline-flex min-h-11 items-center rounded-[6px] font-display text-[15px] font-semibold text-leaf-deep underline decoration-leaf/40 decoration-1 underline-offset-4 transition-colors hover:text-leaf hover:decoration-leaf focus-visible:outline-2 focus-visible:outline-leaf"
+            className="mt-2 inline-flex min-h-11 items-center rounded-[6px] font-display text-[16px] font-semibold text-leaf-deep underline decoration-leaf/40 decoration-1 underline-offset-4 transition-colors hover:text-leaf hover:decoration-leaf focus-visible:outline-2 focus-visible:outline-leaf"
           >
             {guides.endLabel}
           </Link>

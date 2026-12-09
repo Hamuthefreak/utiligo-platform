@@ -37,7 +37,7 @@ export function Trust() {
         </Reveal>
 
         <div className="mt-16 text-center">
-          <p className="font-display text-[15px] font-semibold text-ink">{ui.everySiteIncludes}</p>
+          <p className="font-display text-[16px] font-semibold text-ink">{ui.everySiteIncludes}</p>
           <ul className="mx-auto mt-5 flex max-w-[760px] flex-wrap justify-center gap-2" aria-label={ui.everySiteIncludes}>
             {includes.map((s, i) => (
               <li key={s}>

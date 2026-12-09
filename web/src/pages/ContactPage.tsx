@@ -95,7 +95,7 @@ export function ContactPage() {
         <Card tone="wash" className="mb-8 flex flex-col items-start gap-3 border border-line/70 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-display text-[15.5px] font-semibold text-ink">{faqPage.contactTitle}</p>
-            <p className="mt-1 text-[14.5px] leading-relaxed text-muted">{faqPage.contactBody}</p>
+            <p className="mt-1 text-[15.5px] leading-relaxed text-muted">{faqPage.contactBody}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
@@ -209,16 +209,16 @@ export function ContactPage() {
                     <span className="round size-1.5 rounded-full bg-lime" aria-hidden />
                     {x.title}
                   </p>
-                  <p className="mt-1 text-[14.5px] leading-relaxed text-muted">{x.body}</p>
+                  <p className="mt-1 text-[15.5px] leading-relaxed text-muted">{x.body}</p>
                 </Card>
               </Reveal>
             ))}
             <Card tone="wash" pad="sm" className="px-5">
               <p className="font-display text-[15.5px] font-semibold text-ink">{ui.emailLabel}</p>
-              <a href={`mailto:${brand.email}`} className="link-accent mt-0.5 inline-flex min-h-11 items-center text-[14.5px]">
+              <a href={`mailto:${brand.email}`} className="link-accent mt-0.5 inline-flex min-h-11 items-center text-[15.5px]">
                 {brand.email}
               </a>
-              <p className="mt-1 text-[14.5px] text-muted">{ui.weekdays}</p>
+              <p className="mt-1 text-[15.5px] text-muted">{ui.weekdays}</p>
             </Card>
           </aside>
         </div>

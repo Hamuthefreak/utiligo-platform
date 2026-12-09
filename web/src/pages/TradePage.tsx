@@ -49,7 +49,7 @@ export function TradePage({ trade }: { trade: TradeId }) {
                       {i + 1}
                     </span>
                     <h3 className="font-display text-[19px] font-bold leading-snug tracking-[-0.025em] text-ink">{n.title}</h3>
-                    <p className="text-[14.5px] leading-relaxed text-muted">{n.body}</p>
+                    <p className="text-[15.5px] leading-relaxed text-muted">{n.body}</p>
                   </Card>
                 </Reveal>
               </li>
@@ -80,7 +80,7 @@ export function TradePage({ trade }: { trade: TradeId }) {
                 <h2 id="trade-prices" className="font-display text-[26px] font-bold tracking-[-0.04em] text-ink sm:text-[30px]">
                   {t.pricesTitle}
                 </h2>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{t.pricesNote}</p>
+                <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{t.pricesNote}</p>
               </div>
               <ul className="flex flex-col gap-2.5">
                 {t.prices.map((p, i) => {
@@ -93,7 +93,7 @@ export function TradePage({ trade }: { trade: TradeId }) {
                         dark ? 'bg-night text-on-dark' : 'bg-wash text-ink',
                       )}
                     >
-                      <span className="font-display text-[14.5px] font-semibold leading-snug">{p.note}</span>
+                      <span className="font-display text-[15.5px] font-semibold leading-snug">{p.note}</span>
                       <span className="whitespace-nowrap font-display text-[20px] font-bold tracking-[-0.03em]">
                         {p.lead ? (
                           <span className={cx('mr-1 text-[12.5px] font-medium', dark ? 'text-white/70' : 'text-muted')}>{p.lead}</span>
@@ -124,7 +124,7 @@ export function TradePage({ trade }: { trade: TradeId }) {
           >
             <div className="max-w-[540px]">
               <h2 className="font-display text-[24px] font-bold tracking-[-0.03em] text-ink sm:text-[30px]">{t.closingTitle}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">{t.closingBody}</p>
+              <p className="mt-2 text-[16px] leading-relaxed text-muted">{t.closingBody}</p>
             </div>
             <Button href={ui.contactHref} size="lg" arrow className="h-auto max-w-full py-3">
               <span className="block whitespace-normal text-center leading-snug">{t.closingCta}</span>

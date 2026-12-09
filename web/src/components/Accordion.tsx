@@ -52,7 +52,7 @@ export function Accordion({
               style={{ gridTemplateRows: on ? '1fr' : '0fr' }}
             >
               <div className="overflow-hidden">
-                <p className="max-w-[640px] px-6 pb-6 text-[15px] leading-relaxed text-muted">{it.a}</p>
+                <p className="max-w-[640px] px-6 pb-6 text-[16px] leading-relaxed text-muted">{it.a}</p>
               </div>
             </div>
           </div>

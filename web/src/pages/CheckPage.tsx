@@ -124,8 +124,8 @@ export function CheckPage() {
             {done && current ? (
               <>
                 <h2 className="mt-5 font-display text-[21px] font-bold tracking-[-0.03em] text-white">{current.name}</h2>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-white/80">{current.meaning}</p>
-                <p className="mt-4 text-[14.5px] font-semibold text-lime">{current.step}</p>
+                <p className="mt-2 text-[15.5px] leading-relaxed text-white/80">{current.meaning}</p>
+                <p className="mt-4 text-[15.5px] font-semibold text-lime">{current.step}</p>
                 <div className="mt-4">
                   <Button href={current.href} size="md" arrow>
                     {current.cta}
@@ -153,7 +153,7 @@ export function CheckPage() {
             <h2 id="bands-h" className="text-balance font-display text-[28px] font-bold tracking-[-0.04em] text-ink sm:text-[34px]">
               {check.bandsTitle}
             </h2>
-            <p className="mt-2 max-w-[560px] text-[15px] leading-relaxed text-muted">{check.bandsLede}</p>
+            <p className="mt-2 max-w-[560px] text-[16px] leading-relaxed text-muted">{check.bandsLede}</p>
           </Reveal>
           <ul className="mt-8 grid gap-4 lg:grid-cols-3">
             {check.bands.map((b, i) => {
@@ -171,7 +171,7 @@ export function CheckPage() {
                         ) : null}
                       </div>
                       <h3 className="font-display text-[19px] font-bold leading-snug tracking-[-0.03em] text-ink">{b.name}</h3>
-                      <p className="text-[14.5px] leading-relaxed text-muted">{b.meaning}</p>
+                      <p className="text-[15.5px] leading-relaxed text-muted">{b.meaning}</p>
                       <div className="mt-auto border-t border-line pt-3">
                         <p className="text-[13.5px] font-semibold text-ink">{b.step}</p>
                         <Link
@@ -193,7 +193,7 @@ export function CheckPage() {
           <Card pad="lg" glow={false} className="flex flex-col items-start gap-5 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-[520px]">
               <h2 className="font-display text-[22px] font-bold tracking-[-0.03em] text-ink sm:text-[26px]">{check.callTitle}</h2>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{check.callBody}</p>
+              <p className="mt-1.5 text-[16px] leading-relaxed text-muted">{check.callBody}</p>
             </div>
             <Button href={ui.contactHref} arrow size="lg" className="h-auto max-w-full py-3">
               <span className="block whitespace-normal text-center leading-snug">{check.callLabel}</span>
@@ -204,7 +204,7 @@ export function CheckPage() {
         <Reveal y={-36} className="mt-12">
           <div data-glow className="mx-auto max-w-[720px] rounded-[20px] border border-line bg-card/60 p-6 text-center">
             <h2 className="font-display text-[18px] font-bold tracking-[-0.02em] text-ink">{check.sendTitle}</h2>
-            <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{check.sendBody}</p>
+            <p className="mt-1.5 text-[15.5px] leading-relaxed text-muted">{check.sendBody}</p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
               <Button onClick={copyLink} variant="dark" icon={<Copy className="size-4" aria-hidden />}>
                 {check.copy}

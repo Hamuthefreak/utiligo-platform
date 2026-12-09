@@ -28,7 +28,7 @@ export function NotFound() {
               {ui.emailUs}
             </Button>
           </div>
-          <ul className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-[14.5px]">
+          <ul className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-[15.5px]">
             {nav.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="inline-flex min-h-11 items-center rounded font-medium text-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-leaf">

@@ -34,12 +34,12 @@ export function Metrics() {
                   delay={i * 0.08}
                   className="group flex items-center gap-5 rounded-[var(--radius-card)] border border-line bg-card p-6 shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-brand)] hover:-translate-y-0.5 hover:border-line-strong hover:shadow-raised"
                 >
-                  <span className="font-display text-[15px] font-bold text-leaf transition-colors group-hover:text-leaf-deep" aria-hidden>
+                  <span className="font-display text-[16px] font-bold text-leaf transition-colors group-hover:text-leaf-deep" aria-hidden>
                     {s.n}
                   </span>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-display text-[18px] font-bold tracking-[-0.02em] text-ink">{s.title}</h3>
-                    <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{s.body}</p>
+                    <p className="mt-1.5 text-[16px] leading-relaxed text-muted">{s.body}</p>
                   </div>
                   <img
                     src={s.spot}

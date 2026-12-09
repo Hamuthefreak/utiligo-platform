@@ -45,7 +45,7 @@ export function GuidePage({ id }: { id: string }) {
                 <li key={s.id}>
                   <a
                     href={`#${s.id}`}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-[6px] text-[15px] text-body underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:text-leaf hover:decoration-leaf/60 focus-visible:outline-2 focus-visible:outline-leaf"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-[6px] text-[16px] text-body underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:text-leaf hover:decoration-leaf/60 focus-visible:outline-2 focus-visible:outline-leaf"
                   >
                     <span aria-hidden className="font-display text-[12px] font-semibold text-faint">
                       {String(i + 1).padStart(2, '0')}

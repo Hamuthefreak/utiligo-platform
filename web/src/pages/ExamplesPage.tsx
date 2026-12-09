@@ -107,7 +107,7 @@ export function ExamplesPage() {
           <Card pad="lg" glow={false} className="flex flex-col items-start gap-6 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-[520px]">
               <h2 className="font-display text-[24px] font-bold tracking-[-0.03em] text-ink sm:text-[28px]">{exemples.moreTitle}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">{exemples.moreBody}</p>
+              <p className="mt-2 text-[16px] leading-relaxed text-muted">{exemples.moreBody}</p>
             </div>
             <Button href={ui.contactHref} arrow size="lg">
               {exemples.moreCta}

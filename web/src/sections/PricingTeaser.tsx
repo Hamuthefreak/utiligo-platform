@@ -18,13 +18,13 @@ export function PricingTeaser() {
             </Reveal>
           ))}
         </div>
-        <p className="mt-8 text-center text-[14.5px] text-muted">
+        <p className="mt-8 text-center text-[15.5px] text-muted">
           {pricing.note}{' '}
           <Link href={`${ui.pricingHref}#compare`} className="link-accent inline-flex min-h-11 items-center rounded focus-visible:outline-2 focus-visible:outline-leaf">
             {ui.compareLink}
           </Link>
         </p>
-        <p className="mt-0 text-center text-[14.5px]">
+        <p className="mt-0 text-center text-[15.5px]">
           <Link href={`${ui.pricingHref}#fit`} className="link-accent inline-flex min-h-11 items-center rounded font-medium focus-visible:outline-2 focus-visible:outline-leaf">
             {ui.fitLink}
           </Link>

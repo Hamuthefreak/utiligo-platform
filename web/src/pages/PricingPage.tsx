@@ -56,15 +56,15 @@ export function PricingPage() {
               <h2 id="calc-h" className="font-display text-[28px] font-bold tracking-[-0.04em] text-ink sm:text-[34px]">
                 {ui.whichFits}
               </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">{ui.whichFitsBody}</p>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted">{pricing.note}</p>
+              <p className="mt-2 text-[16px] leading-relaxed text-muted">{ui.whichFitsBody}</p>
+              <p className="mt-4 text-[16px] leading-relaxed text-muted">{pricing.note}</p>
             </div>
               <ul className="flex flex-col gap-2.5" aria-live="polite">
               {rows.map(({ id, name, amount, note }) => {
                 const on = id === 'new'
                 return (
                   <li key={id} className={cx('flex items-center justify-between rounded-[14px] px-5 py-4', on ? 'bg-night text-on-dark' : 'bg-wash text-ink')}>
-                    <span className="flex items-center gap-2 font-display text-[15px] font-semibold">{name}</span>
+                    <span className="flex items-center gap-2 font-display text-[16px] font-semibold">{name}</span>
                     <span className="font-display text-[20px] font-bold tracking-[-0.03em]">
                       {amount}
                       <span className={cx('ml-1 text-[13px] font-medium', on ? 'text-white/75' : 'text-muted')}>{note}</span>
@@ -80,7 +80,7 @@ export function PricingPage() {
         <section id="compare" aria-labelledby="compare-h" className="mt-24 scroll-mt-24">
           <SectionHeading id="compare-h" title={ui.compareTitle} lede={ui.compareLede} />
           <div className="mt-10 overflow-x-auto rounded-[var(--radius-card)] border border-line bg-card shadow-card" tabIndex={0} role="region" aria-label={ui.compareTableLabel}>
-            <table className="w-full min-w-[640px] text-left text-[14.5px]">
+            <table className="w-full min-w-[640px] text-left text-[15.5px]">
               <caption className="sr-only">{ui.caption}</caption>
               <thead>
                 <tr className="border-b border-line">
@@ -123,7 +123,7 @@ export function PricingPage() {
               ))}
             </table>
           </div>
-          <Reveal y={-36} className="mt-8 flex flex-col items-center justify-center gap-3 text-center text-[15px] text-body sm:flex-row">
+          <Reveal y={-36} className="mt-8 flex flex-col items-center justify-center gap-3 text-center text-[16px] text-body sm:flex-row">
             {ui.notSure}
             <Button href={ui.contactHref} arrow size="md">
               {ui.callLabel}

@@ -44,7 +44,7 @@ function PhoneSite({ word, kicker, action, image }: { word: string; kicker: stri
       </div>
       <div className="flex shrink-0 flex-col gap-2 px-3 pb-3 pt-2.5">
         <p className="text-[7px] font-semibold uppercase tracking-[0.08em] text-leaf">{kicker}</p>
-        <p className="font-display text-[15px] font-extrabold leading-[1.05] tracking-[-0.04em] text-ink">{word}</p>
+        <p className="font-display text-[16px] font-extrabold leading-[1.05] tracking-[-0.04em] text-ink">{word}</p>
         <span className="round mt-auto inline-flex h-6 items-center justify-center gap-1 self-start rounded-full bg-lime px-3 font-display text-[8px] font-bold text-ink">
           {action}
           <ArrowRight className="size-2.5" aria-hidden />

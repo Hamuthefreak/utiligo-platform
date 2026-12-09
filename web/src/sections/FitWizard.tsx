@@ -61,7 +61,7 @@ export function FitWizard() {
           <h2 id="fit-h" className="text-balance font-display text-[28px] font-bold tracking-[-0.04em] text-ink sm:text-[34px]">
             {wizard.title}
           </h2>
-          <p className="max-w-[520px] text-[15px] leading-relaxed text-muted">{wizard.lede}</p>
+          <p className="max-w-[520px] text-[16px] leading-relaxed text-muted">{wizard.lede}</p>
         </div>
 
         <div className="mt-8 max-w-[620px]">
@@ -93,7 +93,7 @@ export function FitWizard() {
                         onChange={() => setAnswers((s) => ({ ...s, [question.key]: o.value }))}
                         className="peer sr-only"
                       />
-                      <span className="flex items-center gap-3 rounded-[14px] border border-line bg-card px-4 py-3.5 text-[15px] text-ink transition-[border-color,background-color] duration-200 hover:border-line-strong peer-checked:border-leaf peer-checked:bg-lime-soft/60 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf">
+                      <span className="flex items-center gap-3 rounded-[14px] border border-line bg-card px-4 py-3.5 text-[16px] text-ink transition-[border-color,background-color] duration-200 hover:border-line-strong peer-checked:border-leaf peer-checked:bg-lime-soft/60 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf">
                         <span
                           aria-hidden
                           className="grid size-4 shrink-0 place-items-center rounded-full border border-line-strong bg-card transition-colors peer-checked:border-leaf peer-checked:bg-leaf"
@@ -131,7 +131,7 @@ export function FitWizard() {
                   <h3 className="font-display text-[22px] font-bold tracking-[-0.03em] text-ink">{result!.name}</h3>
                   <p className="font-display text-[20px] font-bold tracking-[-0.03em] text-leaf-deep">{result!.price}</p>
                 </div>
-                <ul className="mt-3 flex flex-col gap-1.5 text-[14.5px] leading-relaxed text-muted">
+                <ul className="mt-3 flex flex-col gap-1.5 text-[15.5px] leading-relaxed text-muted">
                   {result!.why.map((w) => (
                     <li key={w} className="flex gap-2.5">
                       <span className="round mt-[7px] size-1.5 shrink-0 rounded-full bg-leaf" aria-hidden />

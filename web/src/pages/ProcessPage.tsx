@@ -33,7 +33,7 @@ export function ProcessPage() {
                   </span>
                   <div className="min-w-0">
                     <h2 className="font-display text-[21px] font-bold leading-snug tracking-[-0.025em] text-ink sm:text-[23px]">{s.title}</h2>
-                    <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.body}</p>
+                    <p className="mt-2 text-[16px] leading-relaxed text-muted">{s.body}</p>
                     <p className="mt-3 flex items-start gap-2 rounded-[12px] bg-lime-soft/70 px-3 py-2.5 text-[13.5px] font-medium leading-snug text-leaf-deep">
                       <Check className="mt-0.5 size-4 shrink-0" strokeWidth={3} aria-hidden />
                       <span>
@@ -55,7 +55,7 @@ export function ProcessPage() {
                 <Reveal delay={i * 0.08} className="h-full">
                   <Card className="flex h-full flex-col gap-2">
                     <h3 className="text-balance font-display text-[17px] font-bold leading-snug tracking-[-0.02em] text-ink">{w.q}</h3>
-                    <p className="text-[14.5px] leading-relaxed text-muted">{w.a}</p>
+                    <p className="text-[15.5px] leading-relaxed text-muted">{w.a}</p>
                   </Card>
                 </Reveal>
               </li>
@@ -71,7 +71,7 @@ export function ProcessPage() {
           >
             <div className="max-w-[520px]">
               <h2 className="font-display text-[24px] font-bold tracking-[-0.03em] text-ink sm:text-[30px]">{processPage.closingTitle}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">{processPage.closingBody}</p>
+              <p className="mt-2 text-[16px] leading-relaxed text-muted">{processPage.closingBody}</p>
             </div>
             <Button href={ui.contactHref} size="lg" arrow className="h-auto max-w-full py-3">
               <span className="block whitespace-normal text-center leading-snug">{processPage.closingCta}</span>
