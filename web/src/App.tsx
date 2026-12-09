@@ -160,7 +160,7 @@ export function App() {
       {/* The phone action bar needs room under the footer where it shows. */}
       <div className={bar ? 'action-bar-space' : undefined}>
         <main id="main" ref={main} tabIndex={-1} className="outline-none">
-          <Suspense fallback={<div className="min-h-screen" />}>{hit ? hit.render() : <NotFound />}</Suspense>
+          <Suspense fallback={<div className="min-h-dvh" />}>{hit ? hit.render() : <NotFound />}</Suspense>
         </main>
         <Footer />
       </div>

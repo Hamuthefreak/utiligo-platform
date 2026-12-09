@@ -46,7 +46,7 @@ export function Hero() {
           ))}
         </h1>
         <p
-          className="rise-in mt-4 max-w-[480px] text-[15px] leading-[1.5] text-[#1d221c] sm:text-[14.5px]"
+          className="rise-in mt-4 max-w-[480px] text-[16px] leading-[1.55] text-[#1d221c]"
           style={{ ['--rise' as string]: '12px', ['--rise-delay' as string]: '0.1s' }}
         >
           {hero.lede}
@@ -104,10 +104,12 @@ export function Hero() {
           fetchPriority="low"
           decoding="async"
         />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[260px] bg-[linear-gradient(to_top,rgb(26_48_10/0.55),rgb(26_48_10/0.18)_55%,transparent)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[260px] bg-[linear-gradient(to_top,rgb(26_48_10/0.62),rgb(26_48_10/0.2)_55%,transparent)]" />
+        {/* The meadow dissolves into the paper instead of stopping on a line. */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[84px] bg-[linear-gradient(to_bottom,transparent,var(--color-paper))]" />
 
         {/* Logos on the grass */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-5 pb-10 text-center sm:pb-12">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-5 pb-24 text-center sm:pb-28">
           <Reveal delay={0.5}>
             <p className="text-[13px] font-medium text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.35)]">{hero.clientsLabel}</p>
             <ul className="mx-auto mt-4 flex max-w-[820px] flex-wrap items-center justify-center gap-x-10 sm:gap-x-14 gap-y-3 text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.25)]" aria-label={ui.clientsNav}>

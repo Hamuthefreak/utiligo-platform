@@ -16,7 +16,7 @@ export function PlanCard({ plan }: { plan: Plan }) {
       <p className={cx('mt-1.5 text-[14.5px]', featured ? 'text-white/75' : 'text-muted')}>{plan.blurb}</p>
       <p className="mt-6 flex items-baseline gap-1.5">
         {plan.from ? <span className={cx('text-[14px]', featured ? 'text-white/75' : 'text-muted')}>{ui.from}</span> : null}
-        <span className={cx('font-display text-[44px] font-bold tracking-[-0.05em]', featured ? 'text-white' : 'text-ink')}>
+        <span className={cx('font-display text-[46px] font-bold tabular-nums tracking-[-0.05em]', featured ? 'text-white' : 'text-ink')}>
           {ui.pricePrefix}
           {plan.price.toLocaleString(ui.locale)}
           {ui.priceSuffix}

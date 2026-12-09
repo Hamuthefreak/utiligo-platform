@@ -206,6 +206,24 @@
     background-size: 72px 72px, cover, cover, cover, cover, 100% 100%;
     background-attachment: scroll, fixed, fixed, fixed, fixed, scroll;
   }
+  /* No sideways scroll at any width, and no stray scroll container: clip
+     keeps position: sticky working, unlike hidden. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+  /* Running copy breaks with fewer orphans and no lonely last word. */
+  p {
+    text-wrap: pretty;
+  }
+  /* A tap acts at once, with no 300 ms wait for a double tap. */
+  button,
+  a,
+  label,
+  summary,
+  [role='button'] {
+    touch-action: manipulation;
+  }
   ::selection {
     background: var(--color-lime);
     color: var(--color-ink);
