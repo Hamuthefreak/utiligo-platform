@@ -3,8 +3,10 @@ name: Import the published Utiligo build
 # utiligo.ca follows the published build with no one asking: this workflow
 # runs every 20 minutes, and it can also be started by hand from the Actions
 # tab. It downloads index.html, the hashed files under assets/, the pictures
-# under images/ and the icons the shell names at the root, compares them with
-# the repository, and only commits and deploys when a file really differs.
+# under images/, the icons the shell names at the root, the six demo pages
+# under demos/ and the installable-app files (manifest, service worker and its
+# preload list), compares them with the repository, and only commits and
+# deploys when a file really differs.
 #
 # It never writes .htaccess, README, .github/ or legacy/, and it never commits
 # when the download fails, so a broken source cannot break the site.
@@ -52,6 +54,23 @@ jobs:
           base = os.environ["BASE"].rstrip("/") + "/"
           live = os.environ["LIVE"].rstrip("/")
           step_output = os.environ.get("GITHUB_OUTPUT")
+
+          # The demo pages are separate documents on the build host, not
+          # screens of the shell. Each one is fetched by the clean address the
+          # build links to.
+          demos = ("barber", "dental", "shop", "resto", "contractor", "salon")
+
+          # Files the app needs that no page in the shell names: the service
+          # worker, its preload list, the two large icons and the share
+          # picture the og:image tag points at.
+          app_files = (
+              "manifest.webmanifest",
+              "sw.js",
+              "precache.json",
+              "icon-512.png",
+              "icon-maskable-512.png",
+              "share/home.png",
+          )
 
           def note(ok):
               if step_output:
@@ -134,18 +153,46 @@ jobs:
                           extra |= {m.decode() for m in image.findall(body)}
               if not done:
                   raise IOError("index.html points at no build files")
-              for path in sorted(extra):
-                  body, __ = get(path)
-                  files[path] = body
           except Exception as exc:
               print(f"::warning::Nothing was imported: {exc}")
               print(f"Nothing was imported: {exc}")
               note("false")
               sys.exit(0)
 
+          # The demo pages. Each is a document of its own, so it is checked
+          # for that: a page that carries the shell's bundle is not a demo. A
+          # demo that does not answer is a warning and keeps its older copy,
+          # like a missing icon.
+          for name in demos:
+              try:
+                  page, kind = get(f"demos/{name}")
+                  if "text/html" not in kind.lower():
+                      raise IOError(f"came back as {kind or 'no content type'}")
+                  if b"/assets/index-" in page:
+                      raise IOError("the host answered with the site shell")
+                  page = tidy(page)
+                  files[f"demos/{name}.html"] = page
+                  wanted |= {m.decode() for m in asset.findall(page)}
+                  extra |= {m.decode() for m in image.findall(page)}
+              except Exception as exc:
+                  print(f"::warning::Skipped demo {name}: {exc}")
+
+          for path in sorted(extra):
+              body, __ = get(path)
+              files[path] = body
+
           # Files the shell names at the root (icons, share picture). A missing
           # one is a warning, not a reason to hold the whole site back.
           for name in sorted(root_names(html)):
+              try:
+                  files[name] = get(name)[0]
+              except Exception as exc:
+                  print(f"::warning::Skipped {name}: {exc}")
+
+          # The installable-app files. The bundle registers sw.js, and sw.js
+          # caches manifest.webmanifest and every file in precache.json, so
+          # those three belong on utiligo.ca.
+          for name in app_files:
               try:
                   files[name] = get(name)[0]
               except Exception as exc:
@@ -159,8 +206,9 @@ jobs:
               target.parent.mkdir(parents=True, exist_ok=True)
               target.write_bytes(body)
 
-          # Remove hashed files from an older build. Only assets/ is pruned, so
-          # .htaccess, README, .github/ and legacy/ are never touched.
+          # Remove hashed files from an older build. Only assets/ is pruned;
+          # demos/, the icons and the app files are replaced in place, so a
+          # demo that fails to download keeps the copy the repo already has.
           keep = {pathlib.Path(p).name for p in done}
           for old in pathlib.Path("assets").iterdir():
               if old.is_file() and old.name not in keep:
@@ -210,13 +258,19 @@ jobs:
           set -euo pipefail
           git config user.name "utiligo-import"
           git config user.email "utiligo-import@users.noreply.github.com"
-          # Only the build is staged: index.html, the root icons, assets/ and
-          # images/. A hand edit to .htaccess, README, .github/ or legacy/ is
-          # never undone here.
+          # Only the build is staged: index.html, the root icons, assets/,
+          # images/, demos/, share/ and the app files. A hand edit to
+          # .htaccess, README, .github/ or legacy/ is never undone here.
           git add -A -- index.html favicon.svg assets images
+          for dir in demos share; do
+            if [ -d "$dir" ]; then git add -A -- "$dir"; fi
+          done
+          for name in manifest.webmanifest sw.js precache.json icon-512.png icon-maskable-512.png; do
+            if [ -f "$name" ]; then git add -- "$name"; fi
+          done
           for name in $(git status --porcelain --untracked-files=all | awk '$1 == "??" { print $2 }'); do
             case "$name" in
-              assets/*|images/*|*.png|*.svg|*.ico|*.webp|*.jpg|*.jpeg|*.gif|*.webmanifest) git add -- "$name" ;;
+              assets/*|images/*|demos/*|share/*|*.png|*.svg|*.ico|*.webp|*.jpg|*.jpeg|*.gif|*.webmanifest) git add -- "$name" ;;
             esac
           done
           if git diff --cached --quiet; then
