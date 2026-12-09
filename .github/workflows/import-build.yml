@@ -2,12 +2,12 @@ name: Import the published Utiligo build
 
 # utiligo.ca follows the published build with no one asking: this workflow
 # runs every 20 minutes, and it can also be started by hand from the Actions
-# tab. It downloads index.html, the hashed files under assets/ and the
-# pictures under images/ from the preview site, compares them with the
-# repository, and only commits and deploys when a file really differs.
+# tab. It downloads index.html, the hashed files under assets/, the pictures
+# under images/ and the icons the shell names at the root, compares them with
+# the repository, and only commits and deploys when a file really differs.
 #
-# It never writes .htaccess, README, .github/ or legacy/, and it never
-# commits when the download fails, so a broken source cannot break the site.
+# It never writes .htaccess, README, .github/ or legacy/, and it never commits
+# when the download fails, so a broken source cannot break the site.
 
 on:
   schedule:
@@ -44,11 +44,13 @@ jobs:
         id: fetch
         env:
           BASE: https://utiligo-r41y7a.freebuff.site
+          LIVE: https://utiligo.ca
         run: |
           python3 - <<'PY'
           import os, re, sys, pathlib, urllib.request
 
           base = os.environ["BASE"].rstrip("/") + "/"
+          live = os.environ["LIVE"].rstrip("/")
           step_output = os.environ.get("GITHUB_OUTPUT")
 
           def note(ok):
@@ -74,21 +76,46 @@ jobs:
 
           asset = re.compile(rb"(?:\./|/)?(assets/[A-Za-z0-9_.@-]+\.(?:js|css|woff2|woff|ttf|png|jpg|jpeg|webp|svg|gif))")
           image = re.compile(rb"(?:\./|/)?(images/[A-Za-z0-9_.@-]+\.(?:webp|png|jpg|jpeg|svg|gif))")
+          beach = re.compile(rb"[ \t]*<script[^>]*static\.cloudflareinsights\.com[^>]*>[^<]*</script>[ \t]*\r?\n?")
+          attr = re.compile(rb"(?:href|src|content)=\"([^\"]+)\"")
+
+          def tidy(page):
+              # The preview host adds its own analytics script; it does not
+              # belong on utiligo.ca. Remove the whole tag, then pin the indent
+              # of </body>: the tag is sometimes injected in a way that eats
+              # those two spaces, and a byte that flips back and forth would
+              # make every run look like a change.
+              page = beach.sub(b"", page)
+              page = page.replace(os.environ["BASE"].rstrip("/").encode(), live.encode())
+              return re.sub(rb"\n[ \t]*</body>", b"\n  </body>", page)
+
+          def root_names(page):
+              names = set()
+              for raw in attr.findall(page):
+                  url = raw.decode("utf-8", "replace").strip()
+                  if url.startswith(live + "/"):
+                      url = url[len(live) + 1:]
+                  elif url.startswith("/"):
+                      url = url[1:]
+                  else:
+                      continue
+                  if not url or "/" in url:
+                      continue
+                  if re.search(r"\.(png|svg|ico|webp|jpg|jpeg|gif|webmanifest|xml|txt|json)$", url):
+                      names.add(url)
+              return names
 
           # Everything is held in memory first. Nothing on disk is touched
           # until the whole build has arrived, so a failed fetch cannot leave a
           # half-copied site behind.
           files = {}
-          assets = set()
           try:
               html, kind = get("")
               if "text/html" not in kind.lower():
                   raise IOError(f"index.html came back as {kind or 'no content type'}")
               if len(html) < 500 or b"/assets/" not in html:
                   raise IOError("index.html is not the build (it has no asset paths)")
-              # The preview host adds its own analytics script; it does not
-              # belong on utiligo.ca.
-              html = b"\n".join(l for l in html.split(b"\n") if b"static.cloudflareinsights.com" not in l)
+              html = tidy(html)
               files["index.html"] = html
 
               wanted = {m.decode() for m in asset.findall(html)}
@@ -110,12 +137,19 @@ jobs:
               for path in sorted(extra):
                   body, __ = get(path)
                   files[path] = body
-              files["favicon.svg"] = get("favicon.svg")[0]
           except Exception as exc:
               print(f"::warning::Nothing was imported: {exc}")
               print(f"Nothing was imported: {exc}")
               note("false")
               sys.exit(0)
+
+          # Files the shell names at the root (icons, share picture). A missing
+          # one is a warning, not a reason to hold the whole site back.
+          for name in sorted(root_names(html)):
+              try:
+                  files[name] = get(name)[0]
+              except Exception as exc:
+                  print(f"::warning::Skipped {name}: {exc}")
 
           changed = []
           for path, body in sorted(files.items()):
@@ -152,7 +186,7 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if [ -z "$(git status --porcelain -- index.html favicon.svg assets images)" ]; then
+          if [ -z "$(git status --porcelain -- . ':!.github' ':!legacy' ':!README.md' ':!.htaccess')" ]; then
             {
               echo "### No change"
               echo ""
@@ -164,7 +198,7 @@ jobs:
               echo "### Change found"
               echo ""
               echo '```'
-              git status --porcelain -- index.html favicon.svg assets images
+              git status --porcelain -- . ':!.github' ':!legacy' ':!README.md' ':!.htaccess'
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -176,9 +210,19 @@ jobs:
           set -euo pipefail
           git config user.name "utiligo-import"
           git config user.email "utiligo-import@users.noreply.github.com"
-          # Only the files the build owns are staged, so a hand edit to
-          # .htaccess, the README, .github/ or legacy/ is never undone here.
+          # Only the build is staged: index.html, the root icons, assets/ and
+          # images/. A hand edit to .htaccess, README, .github/ or legacy/ is
+          # never undone here.
           git add -A -- index.html favicon.svg assets images
+          for name in $(git status --porcelain --untracked-files=all | awk '$1 == "??" { print $2 }'); do
+            case "$name" in
+              assets/*|images/*|*.png|*.svg|*.ico|*.webp|*.jpg|*.jpeg|*.gif|*.webmanifest) git add -- "$name" ;;
+            esac
+          done
+          if git diff --cached --quiet; then
+            echo "Nothing staged after all."
+            exit 0
+          fi
           git commit -m "Import the published Utiligo build"
           for attempt in 1 2 3; do
             if git push; then exit 0; fi
