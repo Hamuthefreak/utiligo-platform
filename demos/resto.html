@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://utiligo.ca/share/demo-resto.png" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <style>
   :root{
     --paper:#fbf6ec; --ink:#1a1512; --accent:#b3352a; --muted:#5b5148; --rule:#ddd0bb; --card:#fffdf7;
@@ -80,6 +80,19 @@
     .menus{grid-template-columns:1fr 1fr;gap:2.6rem}
     .cols{grid-template-columns:1fr 1fr;gap:3rem}
   }
+  .words{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+  .words li{background:var(--card);border:1px solid var(--rule);padding:1rem 1.1rem}
+  .words p{margin:0 0 .45rem;font-family:var(--serif);font-size:16px;line-height:1.5}
+  .words cite{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .qa{display:grid;gap:1.4rem;max-width:62ch}
+  .qa h3{font-family:var(--sans);font-size:16px;letter-spacing:0;text-transform:none;border:0;padding:0;margin:0 0 .2rem;font-weight:600}
+  .qa p{margin:0;font-size:15px;color:var(--muted)}
+  .callbox{display:grid;gap:2rem;border:1px solid var(--rule);border-top:3px solid var(--accent);background:var(--card);padding:1.3rem}
+  .callbox h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:0 0 .4rem}
+  .callbox p{margin:0 0 .9rem;font-size:15px;color:var(--muted)}
+  .callbox table{margin:0}
+  @media(max-width:759px){a{display:inline-flex;align-items:center;min-height:44px}.brand,.mark,.cta{min-height:48px}}
+  @media(min-width:760px){.words{grid-template-columns:1fr 1fr}.callbox{grid-template-columns:1.1fr .9fr;align-items:start;gap:2.5rem;padding:1.8rem 2rem}}
   @media(min-width:900px){
     .hero{grid-template-columns:1.02fr .98fr;column-gap:3rem;padding:3.2rem 0 3.6rem;align-items:start}
     .book{position:absolute;right:0;bottom:-1.6rem;width:19rem}
@@ -89,7 +102,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="strip"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></div>
+<aside class="strip" aria-label="Demo notice"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></aside>
 
 <header class="mast">
   <div class="wrap">
@@ -178,13 +191,61 @@
       </div>
     </div>
   </section>
+
+  <section id="words" class="sec" aria-labelledby="words-h">
+    <div class="wrap">
+      <h2 class="big" id="words-h">What the room says</h2>
+      <ul class="words">
+        <li><p>“The chicken and leek pie at noon is the best lunch in Rosemont.”</p><cite>Camille, Rosemont</cite></li>
+        <li><p>“We came for breakfast and nobody rushed us out when lunch started.”</p><cite>Jonas, La Petite-Patrie</cite></li>
+        <li><p>“The wine list is short and every bottle is good. That is rare.”</p><cite>Sophie, Rosemont</cite></li>
+        <li><p>“I work from the corner table twice a week. The coffee is real.”</p><cite>Thomas, Villeray</cite></li>
+      </ul>
+      <p class="note">Words written for this demo. The people are not real customers.</p>
+    </div>
+  </section>
+
+  <section id="ask" class="sec" aria-labelledby="ask-h">
+    <div class="wrap">
+      <h2 class="big" id="ask-h">Three questions before you come</h2>
+      <div class="qa" style="margin-top:1.2rem">
+        <div><h3>Do I need a reservation?</h3><p>For breakfast and lunch, no. For Thursday, Friday or Saturday evening, call before four and we hold a table.</p></div>
+        <div><h3>Can you seat eight?</h3><p>Yes, at the long table at the back. Call a day ahead and we set it before you arrive.</p></div>
+        <div><h3>Can I work there with a laptop?</h3><p>Before eleven and after two, yes. At lunch we need the tables, so we ask you to pack up by noon.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="call" class="sec" aria-labelledby="call-h">
+    <div class="wrap callbox">
+      <div>
+        <h2 id="call-h">Book a table</h2>
+        <p>Call and we will tell you what is free tonight. For a party over eight, call two days ahead.</p>
+        <a class="cta" href="tel:+15145550182">Call 514-555-0182</a>
+        <p class="note">Example number for this demo. It does not reach a real café.</p>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .4rem;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:0;padding:0">Open this week</h3>
+        <table class="hours">
+          <tbody>
+            <tr><th scope="row">Monday</th><td>Closed</td></tr>
+            <tr><th scope="row">Tuesday to Wednesday</th><td>7:00 – 15:00</td></tr>
+            <tr><th scope="row">Thursday to Friday</th><td>7:00 – 22:00</td></tr>
+            <tr><th scope="row">Saturday</th><td>8:00 – 22:00</td></tr>
+            <tr><th scope="row">Sunday</th><td>8:00 – 15:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <p style="margin:0">Demo site made by Utiligo — <a href="/">utiligo.ca</a> · <span lang="fr">Ce site est une démonstration</span></p>
+    <p style="margin:0">Tue–Wed 7–15 · Thu–Fri 7–22 · Sat 8–22 · Sun 8–15 · Mon closed</p>
     <p style="margin:0"><a href="/contact">Want one like this?</a></p>
   </div>
 </footer>
-  </body>
+</body>
 </html>

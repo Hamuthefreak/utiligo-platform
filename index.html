@@ -7,6 +7,7 @@
     <meta name="theme-color" content="#b8d5ec">
     <title>Website design for Montreal businesses | Utiligo</title>
     <meta name="description" content="Utiligo builds websites for Montreal barbers, clinics, shops and plumbers. One price up front, built by hand, usually live in two weeks.">
+    <link rel="preload" as="image" href="/images/hero.webp" imagesrcset="/images/hero-1280.webp 1280w, /images/hero.webp 1536w" imagesizes="100vw" fetchpriority="high">
     <link rel="canonical" href="https://utiligo.ca/">
     <link rel="alternate" hreflang="en" href="https://utiligo.ca/">
     <link rel="alternate" hreflang="fr" href="https://utiligo.ca/fr">
@@ -34,19 +35,43 @@
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Utiligo">
     <meta name="application-name" content="Utiligo">
+    <!-- With scripts off the Worker writes the whole page below; the boot block would only repeat it. -->
+    <noscript><style>#boot{display:none}</style></noscript>
+    <!-- Only the heading face is preloaded: the body face loads with swap. -->
     <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="/assets/index-CpamJr8c.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Ci-B5kNz.css">
+    <script type="module" crossorigin src="/assets/index--_I_-ixD.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DbZomtsr.css">
   </head>
   <body>
-    <noscript><div id="nojs"></div></noscript>
+    <noscript><div id="nojs"><div style="max-width:680px;margin:0 auto;padding:32px 20px;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#121511;background:#fbf9f2">
+      <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#3b7a1a">Montreal, Quebec</p>
+      <h1 style="font-size:28px;line-height:1.1;margin:8px 0">A website that brings you calls</h1>
+      <p style="margin:0;color:#4b5348">For the barber, the clinic, the dépanneur, the plumber. Usually live in two weeks.</p>
+      <h2 style="font-size:20px;margin:26px 0 8px">The four prices</h2>
+      <ul style="margin:0;padding-left:20px"><li style="margin:4px 0">Landing page — $650 one-off</li><li style="margin:4px 0">New website — from $1,900 one-off</li><li style="margin:4px 0">Redesign — from $1,200 one-off</li><li style="margin:4px 0">Care plan — $70 / month</li></ul>
+      <p style="margin:20px 0 0"><a href="/contact" style="color:#2a5a12;font-weight:600">Book a free 15-minute call</a></p>
+      <p style="margin:8px 0 0">Email : <a href="mailto:hello@utiligo.ca" style="color:#2a5a12">hello@utiligo.ca</a></p>
+      <p style="margin:8px 0 0"><a href="/exemples" style="color:#2a5a12">Work</a> · <a href="/pricing" style="color:#2a5a12">Prices</a> · <a href="/process" style="color:#2a5a12">How it works</a></p>
+    </div></div></noscript>
+    <!--
+      First paint, before the script runs. The Worker fills it in the page's
+      language; main.tsx removes it once React has drawn the real page. Inline
+      styles only, so it still reads when the stylesheet is slow.
+    -->
+    <div id="boot"><div style="max-width:680px;margin:0 auto;padding:40px 20px 64px;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#121511">
+      <p style="margin:0;font-size:21px;font-weight:800;letter-spacing:-.03em">utiligo.</p>
+      <p style="margin:8px 0 0">Websites for small businesses in Montreal. Usually live in two weeks.</p>
+      <p style="margin:16px 0 0"><a href="mailto:hello@utiligo.ca" style="color:#2a5a12;font-weight:600">hello@utiligo.ca</a></p>
+      <p style="margin:6px 0 0"><a href="/contact" style="color:#2a5a12;font-weight:600">Contact</a> · <a href="/pricing" style="color:#2a5a12;font-weight:600">Prices</a> · <a href="/exemples" style="color:#2a5a12;font-weight:600">Work</a></p>
+    </div></div>
     <div id="root"></div>
   </body>
 </html>

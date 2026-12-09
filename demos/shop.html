@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://utiligo.ca/share/demo-shop.png" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <style>
   :root{
     --ink:#1d1a16; --cream:#fbf6ec; --card:#fffdf7; --tomato:#b23a26; --tomato-deep:#8f2c1c;
@@ -73,14 +73,28 @@
   footer.site .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:center}
   footer.site a{color:#fff;text-underline-offset:3px}
   :focus-visible{outline:2px solid var(--tomato);outline-offset:3px}
+  .words{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+  .words li{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:.9rem 1rem}
+  .words p{margin:0 0 .4rem;font-size:15px;line-height:1.55}
+  .words cite{font-family:var(--mono);font-style:normal;font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+  .qa{display:grid;gap:1.3rem;max-width:60ch}
+  .qa h3{font-size:16.5px;margin:0 0 .2rem}
+  .qa p{margin:0;font-size:15px}
+  .call{display:grid;gap:1.8rem;border:2px solid var(--ink);border-radius:16px;background:var(--card);padding:1.3rem}
+  .call p{margin:0 0 .9rem;font-size:15px;color:var(--muted)}
+  .call .cta{margin-bottom:.4rem}
+  .call table{margin:0}
+  @media(max-width:759px){a{display:inline-flex;align-items:center;min-height:44px}.brand,.mark,.cta{min-height:48px}}
   @media(min-width:760px){
     .hero{grid-template-columns:1.05fr .95fr;align-items:center;padding:3.5rem 0 4rem;gap:3rem}
     .cols{grid-template-columns:1fr 1fr;gap:3rem}
+    .words{grid-template-columns:1fr 1fr}
+    .call{grid-template-columns:1.1fr .9fr;align-items:start;gap:2.5rem;padding:1.8rem 2rem}
   }
 </style>
 </head>
 <body>
-<div class="strip"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></div>
+<aside class="strip" aria-label="Demo notice"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></aside>
 
 <header class="site">
   <div class="wrap bar">
@@ -151,13 +165,60 @@
       </div>
     </div>
   </section>
+
+  <section id="words">
+    <div class="wrap">
+      <h2>What the street says</h2>
+      <ul class="words">
+        <li><p>“I call from the corner and the bread is bagged before I get there.”</p><cite>Louis, Rosemont</cite></li>
+        <li><p>“They had the one thing I needed on a Sunday night. Twice.”</p><cite>Bianca, La Petite-Patrie</cite></li>
+        <li><p>“The owner knows which beer I take. That is the whole shop.”</p><cite>Hugo, Rosemont</cite></li>
+        <li><p>“Good eggs, good bread, and nobody runs out on a Friday.”</p><cite>Manon, Villeray</cite></li>
+      </ul>
+      <p class="note">Words written for this demo. The people are not real customers.</p>
+    </div>
+  </section>
+
+  <section id="ask">
+    <div class="wrap">
+      <h2>Three questions before you call</h2>
+      <div class="qa">
+        <div><h3>Can you keep something for me?</h3><p>Yes. Call and we put it behind the counter until closing. Bread sells out first, so call before noon.</p></div>
+        <div><h3>Do you deliver?</h3><p>No. We are two minutes from Rue Saint-Denis and most people walk. For a big order, call and we will say what is in.</p></div>
+        <div><h3>Do you take debit?</h3><p>Debit, credit and cash, no minimum. The machine is at the counter, not at a kiosk.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="call">
+    <div class="wrap call">
+      <div>
+        <h2>Call ahead</h2>
+        <p>One ring, one question, one bag behind the counter. The number goes straight to the shop, not to a call centre.</p>
+        <a class="cta" href="tel:+15145550163">Call 514-555-0163</a>
+        <p class="note">Example number for this demo. It does not reach a real shop.</p>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .4rem;font-size:15px">Open this week</h3>
+        <table>
+          <tbody>
+            <tr><td>Monday to Friday</td><td>7:00 – 23:00</td></tr>
+            <tr><td>Saturday</td><td>8:00 – 23:00</td></tr>
+            <tr><td>Sunday</td><td>8:00 – 21:00</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Bread arrives at 7:30. Last delivery at 18:00.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site">
   <div class="wrap">
     <p style="margin:0">Demo site made by Utiligo — <a href="/">utiligo.ca</a> · <span lang="fr">Ce site est une démonstration</span></p>
+    <p style="margin:0">Mon–Fri 7–23 · Sat 8–23 · Sun 8–21</p>
     <p style="margin:0"><a href="/contact">Want one like this?</a></p>
   </div>
 </footer>
-  </body>
+</body>
 </html>

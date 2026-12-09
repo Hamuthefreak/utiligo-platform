@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://utiligo.ca/share/demo-barber.png" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <style>
   :root{
     --ink:#14110f; --cream:#f6efe4; --paper:#fffdf8; --amber:#8a4a0d; --amber-soft:#f6e3c8;
@@ -70,15 +70,27 @@
   footer.site .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:center}
   footer.site a{color:#fff;text-underline-offset:3px}
   :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  .words{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+  .words li{background:var(--paper);border:1px solid var(--line);padding:1rem 1.1rem}
+  .words p{margin:0 0 .45rem;font-size:15px;line-height:1.55}
+  .words cite{font-style:normal;font-size:12.5px;color:var(--muted)}
+  .qa{display:grid;gap:1.4rem;max-width:60ch}
+  .qa h3{font-family:var(--serif);font-weight:400;font-size:1.15rem;margin:0 0 .2rem}
+  .qa p{margin:0;font-size:15px}
+  .call{display:grid;gap:2rem;background:var(--paper);border:1px solid var(--line);padding:1.4rem}
+  .call .hours{margin:0}
+  @media(max-width:759px){a{display:inline-flex;align-items:center;min-height:44px}.brand,.mark,.cta{min-height:48px}}
   @media(min-width:760px){
     .hero{grid-template-columns:1.05fr .95fr;align-items:center;padding:4rem 0 4.5rem;gap:3rem}
     .cols{grid-template-columns:1fr 1fr;gap:3rem}
     .cols.three{grid-template-columns:repeat(3,1fr)}
+    .words{grid-template-columns:1fr 1fr}
+    .call{grid-template-columns:1.1fr .9fr;align-items:start;padding:2rem 2.2rem}
   }
 </style>
 </head>
 <body>
-<div class="strip"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></div>
+<aside class="strip" aria-label="Demo notice"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></aside>
 
 <header class="site">
   <div class="wrap bar">
@@ -97,7 +109,7 @@
       <p class="kicker">Walk-ins welcome</p>
       <h1>Two chairs, sharp cuts, no appointment needed.</h1>
       <p class="lede">A neighbourhood barbershop on Rue Wellington. Open six days. Coffee while you wait.</p>
-      <a class="cta" href="tel:+15145550142">Book a chair <small>514-555-0142</small></a>
+      <a class="cta" href="tel:+15145550142">Call the shop <small>514-555-0142</small></a>
       <p class="note">Example number for this demo. It does not reach a real shop.</p>
     </div>
     <figure>
@@ -152,13 +164,58 @@
       </div>
     </div>
   </section>
+
+  <section id="words">
+    <div class="wrap">
+      <h2>What people say</h2>
+      <ul class="words">
+        <li><p>“Walked in on a Thursday, waited eight minutes, and got the best fade I have had in Verdun.”</p><cite>Marc-André, Verdun</cite></li>
+        <li><p>“I bring my son here. Same chair, same ten minutes, no fuss.”</p><cite>Sarah, Pointe-Saint-Charles</cite></li>
+        <li><p>“The hot towel shave is worth the five extra minutes before a wedding.”</p><cite>Olivier, LaSalle</cite></li>
+        <li><p>“They remember my number three, and I have never had to explain it twice.”</p><cite>Dominique, Verdun</cite></li>
+      </ul>
+      <p class="note">Words written for this demo. The people are not real clients.</p>
+    </div>
+  </section>
+
+  <section id="ask">
+    <div class="wrap">
+      <h2>Three questions before you book</h2>
+      <div class="qa">
+        <div><h3>Do I need an appointment?</h3><p>No. Two chairs, walk-ins first. Call ahead if you want a set time, and we hold it for ten minutes.</p></div>
+        <div><h3>How long does a cut take?</h3><p>Twenty-five to forty minutes. A cut and a beard, about fifty. A hot towel shave, thirty.</p></div>
+        <div><h3>Do you cut curly hair?</h3><p>Yes. Ask for the chair by the window: that barber works dry, one curl at a time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap call">
+      <div>
+        <h2>Book a chair</h2>
+        <p>Call the shop and we will give you a time, or walk in and take the next chair.</p>
+        <a class="cta" href="tel:+15145550142">Call 514-555-0142</a>
+        <p class="note">Example number for this demo. It does not reach a real shop.</p>
+      </div>
+      <table class="hours">
+        <tbody>
+          <tr><td>Monday</td><td>Closed</td></tr>
+          <tr><td>Tuesday to Thursday</td><td>9:00 – 18:00</td></tr>
+          <tr><td>Friday</td><td>9:00 – 20:00</td></tr>
+          <tr><td>Saturday</td><td>8:30 – 17:00</td></tr>
+          <tr><td>Sunday</td><td>10:00 – 15:00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 </main>
 
 <footer class="site">
   <div class="wrap">
     <p style="margin:0">Demo site made by Utiligo — <a href="/">utiligo.ca</a> · <span lang="fr">Ce site est une démonstration</span></p>
+    <p style="margin:0">Tue–Thu 9–18 · Fri 9–20 · Sat 8:30–17 · Sun 10–15 · Mon closed</p>
     <p style="margin:0"><a href="/contact">Want one like this?</a></p>
   </div>
 </footer>
-  </body>
+</body>
 </html>

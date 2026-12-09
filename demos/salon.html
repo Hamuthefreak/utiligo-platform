@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Studio Mèche — demo site by Utiligo" />
 <meta name="twitter:image" content="https://utiligo.ca/share/demo-salon.png" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <style>
   :root{
     --paper:#fdfbf8; --ink:#241f1d; --body:#544c49; --plum:#6b2f45; --blush:#f3e3dd;
@@ -38,7 +38,7 @@
   .strip a{color:#fff}
   header.site{padding-block:1.4rem}
   .bar{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:baseline;justify-content:space-between}
-  .mark{font-family:var(--serif);font-size:23px;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+  .mark{font-family:var(--serif);font-size:23px;letter-spacing:.02em;text-decoration:none;color:var(--ink);gap:.3em}
   .mark em{font-style:italic}
   .bar p{margin:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
   .hero{display:grid;gap:2rem;padding-block:1rem 3rem}
@@ -80,7 +80,21 @@
   footer.site .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;align-items:baseline}
   footer.site p{margin:0}
   :focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+  .words{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+  .words li{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 0;padding:1.05rem 1.15rem}
+  .words p{margin:0 0 .45rem;font-size:15px;line-height:1.55;color:var(--body)}
+  .words cite{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+  .qa{display:grid;gap:1.4rem;max-width:60ch}
+  .qa h3{font-family:var(--serif);font-size:1.12rem;font-weight:400;font-style:normal;color:var(--ink);margin:0 0 .2rem}
+  .qa p{margin:0;font-size:15px;color:var(--body)}
+  .callblock{display:grid;gap:2rem;background:var(--blush);border-radius:24px 24px 24px 0;padding:1.6rem 1.4rem}
+  .callblock h2{margin-bottom:.3rem}
+  .callblock p{margin:0 0 .9rem;font-size:15px;color:#3d3330}
+  .callblock .hours{margin:0;border-top:1px solid #dfcac2;padding-top:1rem}
+  @media(max-width:759px){a{display:inline-flex;align-items:center;min-height:44px}.brand,.mark,.cta{min-height:48px}}
   @media(min-width:760px){
+    .words{grid-template-columns:1fr 1fr}
+    .callblock{grid-template-columns:1.1fr .9fr;align-items:start;gap:2.5rem;padding:2rem 2.2rem}
     .hero{grid-template-columns:1fr 1.15fr;align-items:center;gap:3.5rem;padding-block:2rem 4.5rem}
     .frame{margin-right:-1.3rem}
     .menu{grid-template-columns:1fr 1fr;gap:2rem 3.5rem}
@@ -92,7 +106,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="strip"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></div>
+<aside class="strip" aria-label="Demo notice"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></aside>
 
 <header class="site">
   <div class="wrap bar">
@@ -199,13 +213,59 @@
       </div>
     </div>
   </section>
+
+  <section aria-labelledby="words-h">
+    <div class="wrap">
+      <p class="label">Clients</p>
+      <h2 id="words-h">What people say</h2>
+      <ul class="words">
+        <li><p>“I asked for two inches off and got two inches off. First time in years.”</p><cite>Anne-Sophie, Plateau</cite></li>
+        <li><p>“My balayage grew out well for four months. That is the real test.”</p><cite>Maya, Mile End</cite></li>
+        <li><p>“Gel nails still perfect after three weeks of dishes.”</p><cite>Léa, Plateau</cite></li>
+        <li><p>“They told me my hair could not do the colour I wanted, and why. I trusted that.”</p><cite>Camille, Rosemont</cite></li>
+      </ul>
+      <p class="fine">Words written for this demo. The people are not real clients.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ask-h">
+    <div class="wrap">
+      <p class="label">Before you book</p>
+      <h2 id="ask-h">Three questions we hear</h2>
+      <div class="qa">
+        <div><h3>Do I need to book?</h3><p>For colour and nails, yes. Two chairs are kept for walk-ins on Saturday morning, and they go fast.</p></div>
+        <div><h3>How long does a colour take?</h3><p>Root colour, ninety minutes. Full colour, two hours. Balayage, three hours. We tell you before we start.</p></div>
+        <div><h3>Can I bring a photo?</h3><p>Yes, bring two. The studio says what your hair can do before a colour starts, and it does not sell you a cut you do not want.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="call-h">
+    <div class="wrap callblock">
+      <div>
+        <p class="label" style="color:#5f5460">Same day</p>
+        <h2 id="call-h">Book a chair</h2>
+        <p>Call the studio and we will find you a chair. The phone rings on the desk, not at a reception service.</p>
+        <a class="cta" href="tel:+15145550164">Call 514-555-0164 <span>Studio Mèche</span></a>
+        <p class="fine">Example number for this demo. It does not reach a real studio.</p>
+      </div>
+      <dl class="hours">
+        <div><dt>Monday</dt><dd>Closed</dd></div>
+        <div><dt>Tuesday, Wednesday</dt><dd>10:00 – 18:00</dd></div>
+        <div><dt>Thursday, Friday</dt><dd>10:00 – 20:00</dd></div>
+        <div><dt>Saturday</dt><dd>9:00 – 17:00</dd></div>
+        <div><dt>Sunday</dt><dd>10:00 – 16:00</dd></div>
+      </dl>
+    </div>
+  </section>
 </main>
 
 <footer class="site">
   <div class="wrap">
     <p>Demo site made by Utiligo — <a href="/">utiligo.ca</a> · <span lang="fr">Ce site est une démonstration</span></p>
+    <p>Tue–Wed 10–18 · Thu–Fri 10–20 · Sat 9–17 · Sun 10–16 · Mon closed</p>
     <p><a href="/contact">Want one like this?</a></p>
   </div>
 </footer>
-  </body>
+</body>
 </html>

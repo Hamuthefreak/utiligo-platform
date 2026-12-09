@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://utiligo.ca/share/demo-dental.png" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <style>
   :root{
     --ink:#0e2028; --body:#33474f; --teal:#0b6b63; --teal-deep:#075049; --mint:#e9f4f2;
@@ -72,17 +72,33 @@
   footer.site .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:center}
   footer.site a{color:var(--teal-deep);text-underline-offset:3px}
   :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+  .words{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+  .words li{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem}
+  .words p{margin:0 0 .45rem;font-size:15px;line-height:1.55}
+  .words cite{font-style:normal;font-size:12.5px;color:var(--body)}
+  .qa{display:grid;gap:1.4rem;max-width:62ch}
+  .qa h3{margin:0 0 .2rem;font-size:16.5px;color:var(--ink)}
+  .qa p{margin:0;font-size:15px}
+  .call{display:grid;gap:2rem;border:1px solid var(--line);border-radius:18px;background:var(--mint);padding:1.5rem 1.3rem}
+  .call h2{margin-bottom:.4rem}
+  .call p{margin:0 0 .9rem;font-size:15px;color:var(--body)}
+  .call .cta{margin-bottom:.6rem}
+  .call table{margin:0}
+  .call .secondary{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:600;color:var(--teal-deep)}
+  @media(max-width:759px){a{display:inline-flex;align-items:center;min-height:44px}.brand,.mark,.cta{min-height:48px}}
   @media(min-width:760px){
     .hero{grid-template-columns:1fr 1fr;align-items:center;padding:4rem 0 4.5rem;gap:3rem}
     .grid.two{grid-template-columns:1fr 1fr}
     .grid.four{grid-template-columns:repeat(2,1fr)}
     .split{grid-template-columns:1fr 1fr;gap:3rem}
+    .words{grid-template-columns:1fr 1fr}
+    .call{grid-template-columns:1.15fr .85fr;align-items:start;padding:2rem 2.2rem;gap:2.5rem}
   }
   @media(min-width:1000px){.grid.four{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<div class="strip"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></div>
+<aside class="strip" aria-label="Demo notice"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></aside>
 
 <header class="site">
   <div class="wrap bar">
@@ -101,7 +117,7 @@
       <p class="tag">New patients welcome</p>
       <h1>Dental care that fits around your work day.</h1>
       <p class="lede">Two dentists, one quiet office, and appointments that start on time. Most insurance plans accepted.</p>
-      <a class="cta" href="#visit">Request an appointment</a>
+      <a class="cta" href="#book">Request an appointment</a>
     </div>
     <figure>
       <img src="/images/sample-clinic.webp" width="560" height="454" alt="A painted dental office with a chair, a window and a plant." />
@@ -160,13 +176,62 @@
       </div>
     </div>
   </section>
+
+  <section id="words">
+    <div class="wrap">
+      <h2>What patients say</h2>
+      <ul class="words">
+        <li><p>“They saw my son at eight, before school, and he was not scared.”</p><cite>Nadia, Villeray</cite></li>
+        <li><p>“My claim went straight to the insurer. I paid thirty dollars at the desk.”</p><cite>Pierre-Luc, Rosemont</cite></li>
+        <li><p>“I called with a broken tooth at nine. They took me at eleven.”</p><cite>Amélie, Jarry</cite></li>
+        <li><p>“The first dentist who told me the bill before the drill came out.”</p><cite>Simon, Villeray</cite></li>
+      </ul>
+      <p class="note">Words written for this demo. The people are not real patients.</p>
+    </div>
+  </section>
+
+  <section id="ask">
+    <div class="wrap">
+      <h2>Three questions before you call</h2>
+      <div class="qa">
+        <div><h3>Are you taking new patients?</h3><p>Yes, adults and children. The first visit is a check-up and a cleaning, and it takes forty-five minutes.</p></div>
+        <div><h3>Do you take my insurance?</h3><p>We send claims to most insurers. Bring your card and we tell you at the desk what is covered, before the work starts.</p></div>
+        <div><h3>What if it hurts at night?</h3><p>Call and leave a message. We keep one morning slot for pain. If the pain is bad, go to the CLSC or the emergency room.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap call">
+      <div>
+        <h2>Request an appointment</h2>
+        <p>Call the clinic. The desk answers during opening hours, and a person calls you back if the line is busy.</p>
+        <a class="cta" href="tel:+15145550188">Call 514-555-0188</a>
+        <p class="note">Example number for this demo. It does not reach a real clinic.</p>
+        <a class="secondary" href="mailto:accueil@cliniquevilleray.example?subject=Appointment%20request">Or send an email</a>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:15px;color:var(--ink)">Open this week</h3>
+        <table>
+          <tbody>
+            <tr><td>Monday, Tuesday</td><td>8:00 – 17:00</td></tr>
+            <tr><td>Wednesday</td><td>8:00 – 20:00</td></tr>
+            <tr><td>Thursday, Friday</td><td>8:00 – 16:00</td></tr>
+            <tr><td>Saturday</td><td>9:00 – 13:00</td></tr>
+            <tr><td>Sunday</td><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site">
   <div class="wrap">
     <p style="margin:0">Demo site made by Utiligo — <a href="/">utiligo.ca</a> · <span lang="fr">Ce site est une démonstration</span></p>
+    <p style="margin:0">Mon–Tue 8–17 · Wed 8–20 · Thu–Fri 8–16 · Sat 9–13</p>
     <p style="margin:0"><a href="/contact">Want one like this?</a></p>
   </div>
 </footer>
-  </body>
+</body>
 </html>
