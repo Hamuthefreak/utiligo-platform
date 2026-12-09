@@ -11,19 +11,23 @@
   Never cached: anything that is not a GET, the contact form's data, /api/*,
   and the host's analytics (the Cloudflare beacon and /cdn-cgi/*).
 */
-const CACHE = 'utiligo-v5'
+const CACHE = 'utiligo-v8'
 
 const PAGES = [
   '/',
   '/pricing',
   '/exemples',
   '/faq',
+  '/check',
   '/contact',
   '/fr',
   '/fr/tarifs',
   '/fr/exemples',
   '/fr/faq',
+  '/fr/verification',
   '/fr/contact',
+  '/one-pager',
+  '/fr/feuillet',
   '/demos/resto',
   '/demos/contractor',
   '/demos/salon',
@@ -32,6 +36,8 @@ const PAGES = [
 const FILES = [
   '/precache.json',
   '/manifest.webmanifest',
+  '/fonts/inter.woff2',
+  '/fonts/plus-jakarta-sans.woff2',
   '/favicon.svg',
   '/favicon-32.png',
   '/icon-192.png',
@@ -44,9 +50,15 @@ const FILES = [
   '/images/meadow-path.webp',
   '/images/lone-tree.webp',
   '/images/street.webp',
+  '/images/sample-barber-sm.webp',
+  '/images/sample-clinic-sm.webp',
+  '/images/sample-shop-sm.webp',
   '/images/sample-barber.webp',
   '/images/sample-clinic.webp',
   '/images/sample-shop.webp',
+  '/images/sample-resto.webp',
+  '/images/sample-contractor.webp',
+  '/images/sample-salon.webp',
   '/images/spot-call.webp',
   '/images/spot-plan.webp',
   '/images/spot-launch.webp',
@@ -54,6 +66,7 @@ const FILES = [
   '/images/ba-after-en.webp',
   '/images/ba-before-fr.webp',
   '/images/ba-after-fr.webp',
+  '/images/grain.webp',
 ]
 
 const OFFLINE_TEXT = {
@@ -82,22 +95,6 @@ async function precacheAssets(cache) {
   }
 }
 
-/* The fonts: two preloads in the HTML, plus the Google stylesheet. */
-async function precacheFonts(cache) {
-  try {
-    const res = await fetch('/', { cache: 'reload' })
-    if (!res.ok) return
-    const html = await res.text()
-    const found = new Set()
-    const re = /(?:src|href)="(https:\/\/fonts\.(?:googleapis|gstatic)\.com\/[^"]+)"/g
-    let m
-    while ((m = re.exec(html))) found.add(m[1])
-    await Promise.all([...found].map((url) => cache.add(url).catch(() => {})))
-  } catch {
-    /* system fonts are fine offline */
-  }
-}
-
 async function precache() {
   const cache = await caches.open(CACHE)
   await Promise.all(
@@ -110,7 +107,6 @@ async function precache() {
     }),
   )
   await precacheAssets(cache)
-  await precacheFonts(cache)
 }
 
 self.addEventListener('install', (event) => {
@@ -174,12 +170,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url)
 
-  if (url.origin !== self.location.origin) {
-    if (/(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
-      event.respondWith(asset(request))
-    }
-    return
-  }
+  if (url.origin !== self.location.origin) return
 
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/cdn-cgi/') || url.pathname === '/sw.js') return
 
