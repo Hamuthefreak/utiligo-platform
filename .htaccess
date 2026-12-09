@@ -72,21 +72,24 @@ DirectoryIndex index.html
   RewriteRule ^demos/([a-z0-9-]+)/?$ demos/$1.html [L]
 
   # -------------------------------------------------------------------------
-  # The build's inner pages. The shell reads the address and renders that
-  # screen, so each address below answers index.html with a 200 and no
-  # redirect. A trailing slash lands on the same page.
+  # The build's own pages. The shell reads the address and draws that screen,
+  # so these answers are index.html with a 200 and no redirect. A trailing
+  # slash lands on the same page.
   #
-  # This is an explicit allow list, not a catch-all: it names every address
-  # the shell can draw. Any other clean address stays a real 404. When a page
-  # is added to the build, add its address here. The condition above the rule
-  # keeps a real file (a demo page, for example) winning over the shell.
+  # This rule takes a section, not a list of names: one to three words, lower
+  # case with hyphens, the way the build writes its addresses. /pricing,
+  # /exemples, /guides, a guide page, a trade page, /fr/tarifs and
+  # /fr/guides/<slug> all match, and a page added to the build works here at
+  # once with no change to this file.
   #
-  # Demo addresses are NOT in this list on purpose. The rule above sends them
-  # to their own file, so a demo page that has not been copied yet is a 404
-  # and not a blank shell screen with a 200.
+  # The cost: an address the build does not draw also answers 200 and shows
+  # the shell's own not-found screen. That is the trade for never having to
+  # edit this file when a page is added. Anything with a dot in it keeps its
+  # real 404, demo addresses go to their own file above, and the retired
+  # paths keep their 410.
   # -------------------------------------------------------------------------
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteRule ^(pricing|contact|faq|exemples|one-pager|fr|fr/(tarifs|contact|faq|exemples|feuillet))/?$ index.html [L]
+  RewriteRule ^[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*){0,2}/?$ index.html [L]
 
   # -------------------------------------------------------------------------
   # No folder is browsable. A folder answers 404 unless it holds its own
@@ -105,10 +108,9 @@ DirectoryIndex index.html
   RewriteRule ^ - [L]
 
   # -------------------------------------------------------------------------
-  # Unknown addresses. The list above is the whole site, so every other clean
-  # address is a real 404. The error document below is the shell, which draws
-  # its own not-found screen. Requests that look like a file keep their own
-  # 404 instead of fetching the shell.
+  # Unknown addresses. Every clean address above is the shell, so this rule
+  # only meets requests that look like a file: they keep their own 404
+  # instead of fetching the shell.
   # -------------------------------------------------------------------------
   RewriteCond %{REQUEST_URI} !\.[A-Za-z0-9]{2,5}$
   RewriteRule ^ - [R=404,L]
