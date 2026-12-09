@@ -978,7 +978,7 @@ export const en = {
     mail: 'Send by email',
     mailSubject: 'Eight questions about your website',
     mailBody:
-      'A one-minute check for a business website: eight yes or no answers, and a score out of 8. Nothing is saved. https://utiligo-r41y7a.freebuff.site/check',
+      'A one-minute check for a business website: eight yes or no answers, and a score out of 8. Nothing is saved. https://utiligo.ca/check',
     privacy: 'Your answers stay on this screen. Nothing is saved and nothing is sent.',
   },
 

@@ -1,23 +1,8 @@
 import { Hono } from 'hono'
 
-import {
-  bootFor,
-  headFor,
-  noScriptCheck,
-  noScriptContact,
-  noScriptExamples,
-  noScriptFaq,
-  noScriptFor,
-  noScriptGuide,
-  noScriptGuides,
-  noScriptHome,
-  noScriptOnePager,
-  noScriptProcess,
-  noScriptTrade,
-  notFound,
-  notFoundFr,
-  pages,
-} from '../lib/seo'
+import { bootFor, headFor, notFound, notFoundFr, pages } from '../lib/seo'
+// The same list the build writes into the HTML files, so the two hosts agree.
+import { plainFor } from '../lib/plain'
 
 /*
   The Worker in front of the static site. It writes the title, description,
@@ -30,7 +15,6 @@ import {
   as they are, at a clean path without the .html.
 */
 type Env = { ASSETS: Fetcher }
-type Lang = 'en' | 'fr'
 
 const demos: Record<string, string> = {
   '/demos/barber': '/demos/barber/index.html',
@@ -40,80 +24,6 @@ const demos: Record<string, string> = {
   '/demos/contractor': '/demos/contractor/index.html',
   '/demos/salon': '/demos/salon/index.html',
   '/demos/plumber': '/demos/plumber/index.html',
-}
-
-/* The plain page for a visitor with JavaScript off, per route. */
-function plainFor(path: string, lang: Lang): string {
-  switch (path) {
-    case '/':
-    case '/fr':
-      return noScriptHome(lang)
-    case '/contact':
-    case '/fr/contact':
-      return noScriptContact(lang)
-    case '/pricing':
-    case '/fr/tarifs':
-      return noScriptFor(lang)
-    case '/faq':
-    case '/fr/faq':
-      return noScriptFaq(lang)
-    case '/exemples':
-    case '/fr/exemples':
-      return noScriptExamples(lang)
-    case '/check':
-    case '/fr/verification':
-      return noScriptCheck(lang)
-    case '/one-pager':
-    case '/fr/feuillet':
-      return noScriptOnePager(lang)
-    case '/process':
-    case '/fr/processus':
-      return noScriptProcess(lang)
-    case '/barbers':
-    case '/fr/barbiers':
-      return noScriptTrade(lang, 'barber')
-    case '/plumbers':
-    case '/fr/plombiers':
-      return noScriptTrade(lang, 'plumber')
-    case '/clinics':
-    case '/fr/cliniques':
-      return noScriptTrade(lang, 'clinic')
-    case '/electricians':
-    case '/fr/electriciens':
-      return noScriptTrade(lang, 'electrician')
-    case '/salons':
-    case '/fr/salons':
-      return noScriptTrade(lang, 'salon')
-    case '/restaurants':
-    case '/fr/restaurants':
-      return noScriptTrade(lang, 'restaurant')
-    case '/depanneurs':
-    case '/fr/depanneurs':
-      return noScriptTrade(lang, 'depanneur')
-    case '/guides':
-    case '/fr/guides':
-      return noScriptGuides(lang)
-    case '/guides/website-for-a-barbershop':
-    case '/fr/guides/site-pour-un-barbier':
-      return noScriptGuide(lang, 'barbershop')
-    case '/guides/getting-more-calls':
-    case '/fr/guides/plus-d-appels':
-      return noScriptGuide(lang, 'calls')
-    case '/guides/website-cost-montreal':
-    case '/fr/guides/prix-site-web-montreal':
-      return noScriptGuide(lang, 'cost')
-    case '/guides/google-maps-for-local-business':
-    case '/fr/guides/google-maps':
-      return noScriptGuide(lang, 'maps')
-    case '/guides/instagram-or-website':
-    case '/fr/guides/instagram-ou-site-web':
-      return noScriptGuide(lang, 'instagram')
-    case '/guides/how-to-ask-for-reviews':
-    case '/fr/guides/comment-demander-un-avis':
-      return noScriptGuide(lang, 'reviews')
-    default:
-      return ''
-  }
 }
 
 const app = new Hono<{ Bindings: Env }>()
@@ -135,7 +45,15 @@ app.all('*', async (c) => {
     )
   }
 
-  const res = await c.env.ASSETS.fetch(c.req.raw)
+  // A request for a real file (script, picture, sitemap) is not a page: hand
+  // it to the asset server as it is, as before.
+  if (/\.[a-z0-9]+$/i.test(path)) return c.env.ASSETS.fetch(c.req.raw)
+
+  // The blank shell, not the page file: the build filled every page file at
+  // build time, and the Worker fills the same markers here. The shell has no
+  // title and no head, so the page gets only the tags written below.
+  const shell = new URL('/shell.html', url)
+  const res = await c.env.ASSETS.fetch(new Request(shell, { headers: c.req.raw.headers }))
   const type = res.headers.get('content-type') ?? ''
   if (!type.includes('text/html')) return res
 
@@ -152,7 +70,7 @@ app.all('*', async (c) => {
     .replace('<!--BOOT-->', bootFor(page.lang))
 
   return new Response(html, {
-    status: known ? res.status : 404,
+    status: known ? 200 : 404,
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' },
   })
 })

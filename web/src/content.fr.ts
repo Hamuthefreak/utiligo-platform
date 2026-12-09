@@ -962,7 +962,7 @@ export const fr: Dict = {
     mail: 'Envoyer par courriel',
     mailSubject: 'Huit questions sur votre site web',
     mailBody:
-      'Une vérification d’une minute pour un site de commerce : huit réponses oui ou non, et un score sur 8. Rien n’est enregistré. https://utiligo-r41y7a.freebuff.site/fr/verification',
+      'Une vérification d’une minute pour un site de commerce : huit réponses oui ou non, et un score sur 8. Rien n’est enregistré. https://utiligo.ca/fr/verification',
     privacy: 'Vos réponses restent sur cet écran. Rien n’est enregistré et rien n’est envoyé.',
   },
 

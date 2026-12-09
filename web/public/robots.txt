@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /shell.html
 
 Sitemap: https://utiligo.ca/sitemap.xml
