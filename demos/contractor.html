@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rivet Electric — demo site by Utiligo</title>
+<meta name="description" content="Demo site: a licensed electrician in Villeray, Montreal. Panels, outlets, EV chargers, emergencies." />
+<link rel="canonical" href="https://utiligo.ca/demos/contractor" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Rivet Electric — demo site by Utiligo" />
+<meta property="og:description" content="A demo electrician site: services, prices, hours, a quote request. Made by Utiligo." />
+<meta property="og:image" content="https://utiligo.ca/share/demo-contractor.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://utiligo.ca/share/demo-contractor.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<style>
+:root{--p:#f2f1ed;--ink:#15171a;--or:#d1521f;--deep:#a83c10;--cta:#b23f11;--steel:#46566b;--line:#c9c7c0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--p);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+img{max-width:100%;display:block}
+a{color:inherit}
+.w{width:min(1100px,100% - 2.25rem);margin-inline:auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:#fff;padding:.6rem 1rem;z-index:20}
+.strip{background:var(--ink);color:#e8e7e2;font-size:12px}
+.strip .w,.head .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
+.strip a{color:#fff}
+.head{border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:10;background:var(--p);padding-block:.7rem}
+.brand{text-decoration:none;font-weight:900;font-size:19px;letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.brand b{display:block;font-weight:600;font-size:10.5px;letter-spacing:.15em;color:var(--steel);margin-top:5px}
+
+nav.top{display:flex;flex-wrap:wrap;gap:.35rem 1rem;font-size:13.5px}
+nav.top a{text-decoration:none;font-weight:700;border-bottom:2px solid transparent;padding-bottom:2px}
+nav.top a:focus-visible{border-color:var(--or)}
+.hero{display:grid;gap:1.75rem;padding:2.25rem 0 2.5rem}
+h1{font-size:clamp(2rem,6.4vw,3.4rem);line-height:.98;letter-spacing:-.045em;font-weight:900;margin:.55rem 0 .9rem}
+h2{font-size:clamp(1.35rem,4.2vw,1.9rem);letter-spacing:-.035em;font-weight:900;margin:0 0 1.25rem;text-transform:uppercase;line-height:1.05}
+h3{margin:0}
+.lede{font-size:1.05rem;color:var(--steel);max-width:46ch;margin:0 0 1.15rem}
+.cta{display:inline-flex;background:var(--cta);color:#fff;text-decoration:none;font-weight:800;padding:.9rem 1.25rem;border-radius:3px;font-size:15px}
+.cta:hover,.cta:focus-visible{background:var(--ink)}
+.fine{font-size:12.5px;color:var(--steel);margin:.8rem 0 0}
+figure{margin:0;border:2px solid var(--ink)}
+figure img{width:100%;aspect-ratio:640/427;object-fit:cover}
+section{padding:2.5rem 0;border-top:2px solid var(--ink)}
+ol.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ol.svc li{display:grid;grid-template-columns:2.4rem 1fr;gap:.1rem .9rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+ol.svc .n{font-weight:900;font-size:1.45rem;line-height:1;color:var(--or)}
+ol.svc h3{font-size:1.02rem;font-weight:800}
+ol.svc p{margin:.15rem 0 0;font-size:14px;color:var(--steel)}
+.pr{font-size:13px;font-weight:800;margin:.35rem 0 0}
+.cols{display:grid;gap:2rem}
+.box{border:2px solid var(--ink);background:#fff;padding:1.25rem}
+.box p{margin:0 0 1rem;font-size:15px;color:var(--steel)}
+.box strong{color:var(--ink)}
+.btn2{display:inline-flex;border:2px solid var(--ink);text-decoration:none;font-weight:800;padding:.7rem 1rem;font-size:14px}
+.btn2:hover,.btn2:focus-visible{background:var(--ink);color:#fff}
+.btn2+.btn2{margin-top:.6rem}
+dl{margin:0;display:grid;gap:.45rem;font-size:14.5px}
+dl div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.45rem}
+dt{color:var(--steel)}
+dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.area{margin:.4rem 0 0;padding-left:1.1rem;font-size:14.5px;color:var(--steel)}
+.contact p{margin:.3rem 0;font-size:15px}
+.contact a{color:var(--deep);font-weight:700;}
+footer{background:var(--ink);color:#e8e7e2;padding:1.6rem 0;font-size:13px}
+footer .w{display:flex;justify-content:space-between;gap:.6rem 1.5rem;flex-wrap:wrap}
+footer a{color:#fff}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media(min-width:640px){ol.svc li{grid-template-columns:3rem 1fr 9.5rem;align-items:baseline}.pr{text-align:right;margin:0}}
+@media(min-width:760px){.hero{grid-template-columns:1.15fr .85fr;align-items:start;padding:3rem 0 3.25rem;gap:2.5rem}.cols{grid-template-columns:1fr 1fr;gap:2.5rem}}
+</style>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="strip"><div class="w"><span>Demo site made by Utiligo · Ce site est une démonstration</span><a href="/">Back to Utiligo</a></div></div><header class="head"><div class="w"><a class="brand" href="#top">Rivet Électrique<b>Licensed electricians · Villeray</b></a><nav class="top" aria-label="Sections"><a href="#work">Work</a><a href="#quote">Quote</a><a href="#hours">Hours</a><a href="#contact">Contact</a></nav></div></header><main id="main"><div class="w hero" id="top"><div><h1>Your panel is old. We change it in a day.</h1><p class="lede">Two licensed electricians and a small crew. Villeray, Rosemont, Ahuntsic. We answer the phone.</p><a class="cta" href="tel:+15145550117">Call for a quote · 514-555-0117</a><p class="fine">Licence RBQ 0000-0000-00, $2M insured — examples.</p></div><figure><img src="/images/sample-contractor.webp" width="640" height="427" alt="A painted work van at the curb in front of a Montreal triplex, its side door open on cable and a toolbox." /></figure></div><section id="work" aria-labelledby="h-work"><div class="w"><h2 id="h-work">What we do</h2><ol class="svc"><li><span class="n">01</span><div><h3>Panel upgrade</h3><p>60 to 200 amps, new breakers, Hydro-Québec forms</p></div><p class="pr">From $1,450</p></li><li><span class="n">02</span><div><h3>Outlets and circuits</h3><p>Kitchen, garage, basement, wall fishing.</p></div><p class="pr">From $185</p></li><li><span class="n">03</span><div><h3>EV charger</h3><p>Level 2, 40 or 48 amps. Permit and inspection.</p></div><p class="pr">From $1,150</p></li><li><span class="n">04</span><div><h3>Kitchen and bathroom rewire</h3><p>Knob-and-tube out, GFCI in, walls closed.</p></div><p class="pr">From $2,600</p></li><li><span class="n">05</span><div><h3>Small commercial</h3><p>Café, shop, office. After hours, you stay open.</p></div><p class="pr">Quoted per job</p></li><li><span class="n">06</span><div><h3>Emergency call</h3><p>No power, burning smell, a tripping main.</p></div><p class="pr">From $220</p></li></ol><p class="fine">Prices are examples for this demo.</p></div></section><section id="quote" aria-labelledby="h-quote"><div class="w cols"><div><h2 id="h-quote">Ask for a price</h2><p class="lede">Three lines: the job, the address, what you want it to do. A written price the same day.</p><p class="lede">Before the first hole: a price in writing, the permit pulled, a clean site. Nothing is sent here; the button opens your email app.</p></div><div class="box"><p><strong>Tell us:</strong> panel or outlet, the borough, and whether the wall is open.</p><a class="btn2" href="mailto:bonjour@rivetelectrique.example?subject=Quote%20request&amp;body=Job%3A%20%0AAddress%3A%20%0AWhen%3A%20">Write the email</a><a class="btn2" href="tel:+15145550117">Or call 514-555-0117</a><p class="fine">Address and numbers are examples.</p></div></div></section><section id="hours" aria-labelledby="h-hours"><div class="w cols"><div><h2 id="h-hours">Hours</h2><dl><div><dt>Monday to Friday</dt><dd>7:00 – 17:00</dd></div><div><dt>Saturday</dt><dd>8:00 – 14:00</dd></div><div><dt>Sunday</dt><dd>Closed</dd></div><div><dt>Emergency line</dt><dd>Seven days</dd></div></dl></div><div><h2>Where we work</h2><p class="area">Villeray, Parc-Extension, Rosemont, Ahuntsic, Le Plateau, Mile End.</p><p class="fine">Emergency: <a href="tel:+15145550108">514-555-0108</a> (example).</p></div></div></section><section id="contact" aria-labelledby="h-contact"><div class="w contact"><div><h2 id="h-contact">Find us</h2><p>7420 Rue Saint-Denis</p><p>Montréal, QC H2R 2E6</p><p><a href="tel:+15145550117">514-555-0117</a></p><p><a href="mailto:bonjour@rivetelectrique.example">bonjour@rivetelectrique.example</a></p><p class="fine">Address and numbers are examples.</p></div></div></section></main><footer><div class="w"><p style="margin:0">Demo site made by Utiligo — <a href="/">utiligo.ca</a> · Ce site est une démonstration</p><p style="margin:0"><a href="/contact">Want one like this?</a></p></div></footer></body>
+</html>
