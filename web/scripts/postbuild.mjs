@@ -25,14 +25,10 @@ const dist = join(webDir, 'dist')
 const client = join(dist, 'client')
 clean(dist)
 
-try {
-  const pages = await prerender(webDir, client)
-  console.log(`prerender: ${pages} HTML files`)
-} catch (error) {
-  // Without the route files the site still loads on the Worker host, so this
-  // is a warning, not a failed build.
-  console.warn('prerender failed:', error)
-}
+// A build without these files does not work on utiligo.ca, so a failure here
+// must stop the build, not ship a site that only works on the Worker host.
+const pages = await prerender(webDir, client)
+console.log(`prerender: ${pages} HTML files`)
 
 try {
   const assetsDir = join(client, 'assets')
