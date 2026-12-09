@@ -201,6 +201,10 @@ h1, h2, h3, h4, .wordmark, .btn, .eyebrow, .plan-name, .num, summary {
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin: 0 0 18px; }
 .fine { margin: 0; font-size: 14px; color: var(--muted); }
 
+/* The pricing and contact pages go straight from the heading into content. */
+body[data-page="pricing"] .hero,
+body[data-page="contact"] .hero { padding-bottom: 28px; }
+
 .hero-frame { margin: 48px 0 0; }
 @media (min-width: 900px) { .hero-frame { margin: 0; } }
 .hero-frame figcaption {
