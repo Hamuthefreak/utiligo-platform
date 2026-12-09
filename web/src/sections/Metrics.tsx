@@ -14,7 +14,7 @@ export function Metrics() {
           <div className="rounded-[28px] bg-night px-6 py-10 text-on-dark ring-1 ring-white/5 sm:px-12 sm:py-14">
             <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
               {metrics.map((m, i) => (
-                <Reveal key={m.label} delay={i * 0.1} className="flex flex-col-reverse gap-2">
+                <Reveal key={m.label} delay={i * 0.08} className="flex flex-col-reverse gap-2">
                   <dt className="text-[14px] leading-snug text-white/75">{m.label}</dt>
                   <dd className="font-display text-[36px] font-bold tracking-[-0.045em] text-lime sm:text-[48px]">
                     <CountUp value={m.value} decimals={m.decimals} prefix={m.prefix} suffix={m.suffix} />
@@ -31,7 +31,7 @@ export function Metrics() {
             {steps.map((s, i) => (
               <li key={s.n}>
                 <Reveal
-                  delay={i * 0.1}
+                  delay={i * 0.08}
                   className="group flex items-center gap-5 rounded-[var(--radius-card)] border border-line bg-card p-6 shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-brand)] hover:-translate-y-0.5 hover:border-line-strong hover:shadow-raised"
                 >
                   <span className="font-display text-[15px] font-bold text-leaf transition-colors group-hover:text-leaf-deep" aria-hidden>

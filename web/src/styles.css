@@ -285,15 +285,15 @@
   /*
     The entrance, measured on the reference: nearly invisible but never 0
     (0.001 keeps the element painted and measured, so the first frame never
-    jumps), a small offset that varies per block, and a spring in about 0.7 s.
+    jumps), a small offset that varies per block, and a spring in about 0.55 s.
     Reveal adds .is-in once, when the block first comes into view.
   */
   .reveal {
     opacity: 0.001;
     transform: translate3d(0, var(--reveal-y, 24px), 0);
     transition:
-      opacity 0.7s var(--ease-spring) var(--reveal-delay, 0s),
-      transform 0.7s var(--ease-spring) var(--reveal-delay, 0s);
+      opacity 0.55s var(--ease-spring) var(--reveal-delay, 0s),
+      transform 0.55s var(--ease-spring) var(--reveal-delay, 0s);
   }
   .reveal.is-in {
     opacity: 1;

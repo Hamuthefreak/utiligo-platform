@@ -19,19 +19,46 @@ const MOUSE = '(hover: hover) and (pointer: fine)'
 /* The top bar is 64 px; an anchor lands 88 px down, clear of it. */
 const ANCHOR_GAP = -88
 
+/* One wheel event moves the page at most this far. A normal notch is about
+   100 px, so the page follows the wheel; a fast flick cannot overshoot. */
+const MAX_WHEEL_STEP = 140
+
 let lenis: Lenis | null = null
 let locked = false
+
+/*
+  A wheel event that asks for more than one step is cut down to the step.
+  Lenis calls this before it handles the event: returning false stops its own
+  handling, so this function moves the page itself, by the capped distance.
+  The event is cancelled here, or the browser would scroll as well.
+*/
+function capWheel(data: { deltaX: number; deltaY: number; event: Event }): boolean {
+  const event = data.event as WheelEvent
+  if (!event.type.includes('wheel') || event.ctrlKey) return true
+  if (!lenis || lenis.isStopped || lenis.isLocked) return true
+  const path = event.composedPath()
+  if (path.some((node) => node instanceof HTMLElement && node.hasAttribute('data-lenis-prevent'))) return true
+  if (Math.abs(data.deltaY) <= MAX_WHEEL_STEP) return true
+  if (event.cancelable) event.preventDefault()
+  const step = Math.sign(data.deltaY) * MAX_WHEEL_STEP
+  lenis.scrollTo(lenis.targetScroll + step, { programmatic: false })
+  return false
+}
 
 function build() {
   if (lenis) return
   lenis = new Lenis({
     autoRaf: true,
-    lerp: 0.085,
+    /* A short glide: the page follows the wheel at once and stops in under a
+       second, on a strong ease-out. */
+    duration: 0.95,
+    easing: (t: number) => 1 - (1 - t) ** 4,
     wheelMultiplier: 1,
     touchMultiplier: 1.5,
     smoothWheel: true,
     syncTouch: false,
     anchors: false,
+    virtualScroll: capWheel,
   })
   if (locked) lenis.stop()
 }

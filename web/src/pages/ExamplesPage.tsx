@@ -55,7 +55,7 @@ export function ExamplesPage() {
         <ul className="mt-6 flex flex-col gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-3">
           {items.map((d, i) => (
             <li key={d.id} className="panel h-full">
-              <Reveal delay={i * 0.1} className="h-full">
+              <Reveal delay={i * 0.08} className="h-full">
               <a
                 href={d.demo}
                 data-glow

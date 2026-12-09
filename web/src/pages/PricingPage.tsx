@@ -33,7 +33,7 @@ export function PricingPage() {
       <Container className="pb-24">
         <div className="flex flex-col gap-5 lg:grid lg:grid-cols-3">
           {plans.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.1} className="panel h-full">
+            <Reveal key={p.id} delay={i * 0.08} className="panel h-full">
               <PlanCard plan={p} />
             </Reveal>
           ))}

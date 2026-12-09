@@ -160,7 +160,7 @@ export function CheckPage() {
               const on = band === b.id
               return (
                 <li key={b.id} className="h-full">
-                  <Reveal delay={i * 0.1} className="h-full">
+                  <Reveal delay={i * 0.08} className="h-full">
                     <Card pad="md" className={cx('flex h-full flex-col gap-3', on ? 'border-leaf ring-2 ring-leaf/35' : 'border-line')}>
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="font-display text-[12px] font-semibold uppercase tracking-[0.12em] text-leaf-deep">{b.range}</p>
