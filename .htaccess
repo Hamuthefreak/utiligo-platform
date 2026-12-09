@@ -53,6 +53,11 @@ DirectoryIndex index.html
   # -------------------------------------------------------------------------
   RewriteRule ^(admin|portal|api|cron|migrations|db|sql|includes|storage|notfound|content|errors|exports|s|blog|leads)(/|$) - [G,L]
 
+  # A stray note file was committed by mistake and then removed. The copy the
+  # deploy left on the server stays there (the deploy never deletes), so it
+  # answers 410 like the retired material.
+  RewriteRule ^tmp-note\.txt$ - [G,L]
+
   # -------------------------------------------------------------------------
   # The build's inner pages. The shell reads the address and renders the
   # pricing or contact screen, so both answer index.html with a 200 and no
@@ -68,13 +73,13 @@ DirectoryIndex index.html
   RewriteRule ^ - [L]
 
   # -------------------------------------------------------------------------
-  # Single-page fallback. Any other clean address gets the shell, which shows
-  # its own not-found screen, and a deep link such as /pricing#compare works.
-  # Anything that looks like a file (an extension at the end) is left alone,
-  # so a missing script or image still answers 404.
+  # Unknown addresses. The build has three screens (/, /pricing and /contact),
+  # so every other clean address is a real 404. The error document below is
+  # the shell, which draws its own not-found screen. Requests that look like a
+  # file keep their own 404 instead of fetching the shell.
   # -------------------------------------------------------------------------
   RewriteCond %{REQUEST_URI} !\.[A-Za-z0-9]{2,5}$
-  RewriteRule ^ index.html [L]
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
 # The build has one document, so a 404 and a 410 both show it. The status code
