@@ -6,7 +6,8 @@ import { Container } from '../components/Container'
 import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
-import { processPage, ui } from '../content'
+import { getLang, processPage, ui } from '../content'
+import { processPicture } from '../lib/pictures'
 
 /*
   The whole job on one page: seven steps in order, each with what the client
@@ -20,7 +21,21 @@ export function ProcessPage() {
       <PageHeader eyebrow={processPage.eyebrow} title={processPage.title} lede={processPage.lede} />
 
       <Container className="pb-24">
-        <ol className="mx-auto flex max-w-[880px] flex-col gap-4">
+        <Reveal y={-24}>
+          <figure className="mx-auto max-w-[880px] overflow-hidden rounded-[28px] border border-line shadow-card">
+            <img
+              src={processPicture.src}
+              alt={processPicture.alt[getLang()]}
+              width={1200}
+              height={648}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[1200/648] w-full object-cover"
+            />
+          </figure>
+        </Reveal>
+
+        <ol className="mx-auto mt-14 flex max-w-[880px] flex-col gap-4">
           {processPage.steps.map((s, i) => (
             <li key={s.title} className="panel">
               <Reveal delay={i * 0.08}>

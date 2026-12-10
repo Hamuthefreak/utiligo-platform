@@ -111,7 +111,7 @@ function MobileSite({ trade }: { trade: DemoTrade }) {
 
 function PhoneSite({ word, kicker, action, image }: { word: string; kicker: string; action: string; image: string }) {
   return (
-    <div className="mx-auto flex h-full w-[158px] flex-col overflow-hidden rounded-[22px] border border-line-strong bg-card shadow-card">
+    <div className="mx-auto flex h-full w-[186px] flex-col overflow-hidden rounded-[22px] border border-line-strong bg-card shadow-card">
       <div className="flex items-center justify-between border-b border-line px-3 py-2">
         <span className="font-display text-[9px] font-extrabold tracking-[-0.04em] text-ink">{word}</span>
         <span className="flex flex-col gap-[3px]" aria-hidden>

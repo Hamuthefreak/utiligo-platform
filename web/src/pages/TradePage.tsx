@@ -10,6 +10,7 @@ import { SectionHeading } from '../components/SectionHeading'
 import { getLang, trades, ui } from '../content'
 import { cx } from '../lib/cx'
 import { money } from '../lib/money'
+import { tradePicture } from '../lib/pictures'
 
 /*
   One template for the three trade pages. The words come from content.en.ts and
@@ -35,7 +36,22 @@ export function TradePage({ trade }: { trade: TradeId }) {
       </PageHeader>
 
       <Container className="pb-24">
-        <section aria-labelledby="trade-needs">
+        {/* One painted picture for this trade, drawn for this site. */}
+        <Reveal y={-24}>
+          <figure className="relative -mt-4 overflow-hidden rounded-[28px] border border-line shadow-card">
+            <img
+              src={tradePicture[trade].src}
+              alt={tradePicture[trade].alt[lang]}
+              width={1200}
+              height={648}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[1200/648] w-full object-cover"
+            />
+          </figure>
+        </Reveal>
+
+        <section aria-labelledby="trade-needs" className="mt-16">
           <SectionHeading id="trade-needs" title={t.needsTitle} lede={t.needsLede} />
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
             {t.needs.map((n, i) => (
