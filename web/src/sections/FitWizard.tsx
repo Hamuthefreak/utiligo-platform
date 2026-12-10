@@ -64,7 +64,8 @@ export function FitWizard() {
           <p className="max-w-[520px] text-[16px] leading-relaxed text-muted">{wizard.lede}</p>
         </div>
 
-        <div className="mt-8 max-w-[620px]">
+        {/* Full width of the card: a narrow column left the right side empty. */}
+        <div className="mt-8">
           {!done ? (
             <>
               <div className="flex items-center justify-between gap-4">
