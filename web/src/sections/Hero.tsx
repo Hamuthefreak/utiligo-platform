@@ -91,6 +91,23 @@ export function Hero() {
             {hero.secondary.label}
           </Button>
         </div>
+        {/*
+          The three prices, on the first screen. A buyer on a phone should not
+          have to scroll to learn what the site costs. The words are the ones
+          already written for the prices page.
+        */}
+        <ul
+          className="rise-in mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[14.5px] font-semibold text-body"
+          style={{ ['--rise' as string]: '8px', ['--rise-delay' as string]: '0.24s' }}
+        >
+          {hero.priceItems.map((item) => (
+            <li key={item} className="whitespace-nowrap">
+              <a href={hero.priceHref} className="rounded underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-leaf">
+                {item}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Stage: the mock, the meadow around it and the logo row */}

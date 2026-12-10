@@ -89,8 +89,14 @@ export function ContactPage() {
   return (
     <>
       <PageHeader eyebrow="Contact" title={contact.title} lede={contact.lede} />
-      <Container className="pb-24">
-        <Reveal className="mb-8">
+      {/*
+        On a phone the form comes first. The street picture and the questions
+        card used to sit above it, so a buyer saw a photograph where the form
+        should be. Nothing is removed: the three blocks change order below the
+        large breakpoint only.
+      */}
+      <Container className="flex flex-col pb-24">
+        <Reveal className="order-2 mb-8 lg:order-1">
           <figure className="relative overflow-hidden rounded-[28px] border border-line shadow-card">
             <img
               src={images.street}
@@ -103,7 +109,7 @@ export function ContactPage() {
             />
           </figure>
         </Reveal>
-        <Card tone="wash" className="mb-8 flex flex-col items-start gap-3 border border-line/70 sm:flex-row sm:items-center sm:justify-between">
+        <Card tone="wash" className="order-3 mb-8 flex flex-col items-start gap-3 border border-line/70 sm:flex-row sm:items-center sm:justify-between lg:order-2">
           <div>
             <p className="font-display text-[15.5px] font-semibold text-ink">{faqPage.contactTitle}</p>
             <p className="mt-1 text-[15.5px] leading-relaxed text-muted">{faqPage.contactBody}</p>
@@ -129,7 +135,7 @@ export function ContactPage() {
             </Link>
           </div>
         </Card>
-        <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+        <div className="order-1 grid gap-8 lg:order-3 lg:grid-cols-[1.25fr_0.75fr]">
           <Card pad="lg">
             <Notice tone="info" className="mb-6">
               {ui.notice}{' '}

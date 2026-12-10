@@ -9,7 +9,7 @@ import { syncHead } from './lib/seo'
 import { match, navigate, prefetch, registerPage, scrollToHash, useLocation } from './lib/router'
 import { startSmoothScroll } from './lib/smoothScroll'
 import { read, write } from './lib/storage'
-import { ActionBar, BAR_PAGES } from './components/ActionBar'
+import { ActionBar, showBar } from './components/ActionBar'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 import { Footer } from './sections/Footer'
@@ -142,7 +142,7 @@ export function App() {
   const lang: Lang = hit ? hit.lang : langOf(path)
   // Set before the page renders, so every component reads the right language.
   setLang(lang)
-  const bar = BAR_PAGES.includes(path)
+  const bar = showBar(path)
   const main = useRef<HTMLElement>(null)
   const lastPath = useRef<string | null>(null)
   /*

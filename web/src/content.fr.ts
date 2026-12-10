@@ -67,7 +67,7 @@ export const fr: Dict = {
   pillars: {
     eyebrow: 'Sites démo',
     title: 'Sept démos, sept métiers',
-    lede: 'Chacun est une démo que j’ai bâtie pour cette page, pas un client. Trois sont ci-dessous, et les sept sont sur la page des exemples.',
+    lede: 'Chacun est une démo que j’ai bâtie, pas un client. Trois sont ci-dessous. Les sept sont sur la page des exemples.',
     items: [
       {
         id: 'new',

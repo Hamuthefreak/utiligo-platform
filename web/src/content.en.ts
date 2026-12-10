@@ -82,7 +82,7 @@ export const en = {
   pillars: {
     eyebrow: 'Demo sites',
     title: 'Seven demos, seven trades',
-    lede: 'Each one is a demo I built for this page, not a client. Three are below, and all seven are on the work page.',
+    lede: 'Each one is a demo I built, not a client. Three are below. All seven are on the work page.',
     items: [
       {
         id: 'new',

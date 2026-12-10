@@ -1,1 +1,0 @@
-function e(e,t){let n=String(Math.round(e)).replace(/\B(?=(\d{3})+(?!\d))/g,t===`fr`?`\xA0`:`,`);return t===`fr`?`${n}\u00a0$`:`$${n}`}export{e as t};

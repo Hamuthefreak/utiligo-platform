@@ -1,12 +1,19 @@
 import { Container } from '../components/Container'
-import { CountUp } from '../components/CountUp'
-import { metrics, process, processPage, steps, ui } from '../content'
+import { getLang, metrics, process, processPage, steps, ui } from '../content'
+import { money } from '../lib/money'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { Link } from '../lib/router'
 
-/* Proof numbers on a dark band, then the three setup steps. */
+/*
+  The four prices on a dark band, then the three setup steps.
+
+  These used to count up from zero when scrolled into view, so a visitor saw
+  "$0 for a new site" until the section reached the screen. A price is a fact:
+  it is on the page at once, at the right value.
+*/
 export function Metrics() {
+  const lang = getLang()
   return (
     <section aria-labelledby="steps-h" className="pb-24 sm:pb-32">
       <Container>
@@ -17,7 +24,7 @@ export function Metrics() {
                 <Reveal key={m.label} delay={i * 0.08} className="flex flex-col-reverse gap-2">
                   <dt className="text-[15px] leading-snug text-white/75">{m.label}</dt>
                   <dd className="font-display text-[36px] font-bold tracking-[-0.045em] text-lime sm:text-[48px]">
-                    <CountUp value={m.value} decimals={m.decimals} prefix={m.prefix} suffix={m.suffix} />
+                    {money(m.value, lang)}
                   </dd>
                 </Reveal>
               ))}

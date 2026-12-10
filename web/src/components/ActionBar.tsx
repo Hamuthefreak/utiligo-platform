@@ -12,42 +12,14 @@ import { cx } from '../lib/cx'
   shows. The bar slides away while a field has focus, so it never sits on the
   keyboard. It is not on the demos, the one-pager or the free check.
 */
-export const BAR_PAGES = [
-  '/',
-  '/pricing',
-  '/contact',
-  '/exemples',
-  '/faq',
-  '/process',
-  '/barbers',
-  '/plumbers',
-  '/clinics',
-  '/electricians',
-  '/salons',
-  '/restaurants',
-  '/depanneurs',
-  '/fr',
-  '/fr/tarifs',
-  '/fr/contact',
-  '/fr/exemples',
-  '/fr/faq',
-  '/fr/processus',
-  '/fr/barbiers',
-  '/fr/plombiers',
-  '/fr/cliniques',
-  '/fr/electriciens',
-  '/fr/salons',
-  '/fr/restaurants',
-  '/fr/depanneurs',
-  '/guides',
-  '/guides/website-for-a-barbershop',
-  '/guides/getting-more-calls',
-  '/guides/website-cost-montreal',
-  '/fr/guides',
-  '/fr/guides/site-pour-un-barbier',
-  '/fr/guides/plus-d-appels',
-  '/fr/guides/prix-site-web-montreal',
-]
+/*
+  Every page a buyer can land on shows the bar, except the one-page sheet: it
+  prints, and a bar would print with it. The list used to be written by hand,
+  so six guide pages had no bar at all. A rule cannot go out of date.
+*/
+export function showBar(path: string) {
+  return !path.startsWith('/one-pager') && !path.startsWith('/fr/feuillet') && !path.startsWith('/demos')
+}
 
 const FIELD = 'input, textarea, select, [contenteditable="true"]'
 
@@ -88,7 +60,7 @@ export function ActionBar({ page }: { page: boolean }) {
           {ui.barPrices}
         </Button>
         <Button href={ui.contactHref} size="md" arrow className="min-w-0 flex-1 px-3">
-          {ui.barStart}
+          {ui.callShort}
         </Button>
       </nav>
     </div>

@@ -34,6 +34,20 @@ export function TradePage({ trade }: { trade: TradeId }) {
             <span className="block whitespace-normal text-center leading-snug">{ui.callLabel}</span>
           </Button>
         </div>
+        {/*
+          The price, on the first screen. It sits far below, past the picture
+          and the three cards, where a buyer on a phone would not look for it.
+          The same three lines, moved up.
+        */}
+        <ul className="mx-auto mt-5 flex max-w-[520px] flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[14.5px] leading-snug text-muted">
+          {t.prices.map((p) => (
+            <li key={p.amount} className="flex items-baseline gap-1.5">
+              {p.lead ? <span className="text-faint">{p.lead}</span> : null}
+              <span className="font-display text-[16px] font-bold tracking-[-0.02em] text-ink">{money(p.amount, lang)}</span>
+              <span>{p.note}</span>
+            </li>
+          ))}
+        </ul>
       </PageHeader>
 
       <Container className="pb-24">
@@ -45,7 +59,10 @@ export function TradePage({ trade }: { trade: TradeId }) {
               alt={tradePicture[trade].alt[lang]}
               width={1200}
               height={648}
-              loading="lazy"
+              /* The picture sits under the header, so on a phone it is the largest thing on
+                 the first screen. Lazy loading it held the biggest paint back by six seconds. */
+              loading="eager"
+              fetchPriority="high"
               decoding="async"
               className="aspect-[1200/648] w-full object-cover"
             />
