@@ -4,268 +4,180 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Studio Mèche — demo site by Utiligo</title>
-<meta name="description" content="Demo site: a hair salon and nail bar on Avenue du Mont-Royal, Montreal. Cut, colour and gel nails, prices, hours and booking. Made by Utiligo." />
+<meta name="description" content="Demo site: a hair salon and nail bar on Avenue du Mont-Royal, Montreal. Prices, hours and booking. Made by Utiligo." />
 <link rel="canonical" href="https://utiligo.ca/demos/salon" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Studio Mèche — demo site by Utiligo" />
-<meta property="og:description" content="A demo hair salon site: cut and colour prices, gel nails, hours and booking. Made by Utiligo, Montreal." />
+<meta property="og:description" content="Demo site: a hair salon and nail bar on Avenue du Mont-Royal, Montreal. Prices, hours and booking. Made by Utiligo." />
 <meta property="og:image" content="https://utiligo.ca/share/demo-salon.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The Studio Mèche demo site, a hair salon and nail bar in Montreal." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Studio Mèche — demo site by Utiligo" />
 <meta name="twitter:image" content="https://utiligo.ca/share/demo-salon.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-<style>
-  :root{
-    --paper:#fdfbf8; --ink:#241f1d; --body:#544c49; --plum:#6b2f45; --blush:#f3e3dd;
-    --sage:#5b6a56; --line:#e6dbd4;
-    --serif:Georgia,'Times New Roman',serif;
-    --sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans)}
-  img{max-width:100%;height:auto;display:block}
-  a{color:var(--plum);text-underline-offset:3px}
-  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:9}
-  .skip:focus{left:.5rem;top:.5rem}
-  .wrap{width:min(1100px,100% - 2.6rem);margin-inline:auto}
-  .label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);margin:0 0 1rem}
-  .strip{background:var(--ink);color:#f3e3dd;font-size:12.5px;line-height:1.5}
-  .strip .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:space-between;align-items:center;min-height:42px;padding-block:.4rem}
-  .strip a{color:#fff}
-  header.site{padding-block:1.4rem}
-  .bar{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:baseline;justify-content:space-between}
-  .mark{font-family:var(--serif);font-size:23px;letter-spacing:.02em;text-decoration:none;color:var(--ink);gap:.3em}
-  .mark em{font-style:italic}
-  .bar p{margin:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
-  .hero{display:grid;gap:2rem;padding-block:1rem 3rem}
-  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,8.5vw,4.4rem);line-height:.98;letter-spacing:-.02em;margin:0 0 1.1rem}
-  h1 em{font-style:italic;color:var(--plum)}
-  .lede{font-size:1.06rem;color:var(--body);max-width:36ch;margin:0 0 1.6rem}
-  .cta{display:inline-flex;align-items:baseline;gap:.6rem;background:var(--plum);color:#fff;text-decoration:none;padding:.95rem 1.5rem;border-radius:999px;font-weight:600;font-size:15px}
-  .cta span{font-weight:400;font-size:13px;opacity:.9}
-  .cta:hover,.cta:focus-visible{background:#55232f}
-  .fine{font-size:12.5px;color:var(--body);margin:.8rem 0 0}
-  .frame{margin:0}
-  .frame img{border-radius:0 0 0 150px;object-fit:cover;width:100%;aspect-ratio:3/2}
-  .frame figcaption{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-top:.8rem}
-  section{padding-block:3rem;border-top:1px solid var(--line)}
-  h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,4.6vw,2.3rem);line-height:1.1;letter-spacing:-.01em;margin:0 0 .5rem}
-  .sub{font-size:14px;color:var(--body);margin:0 0 1.8rem;max-width:52ch}
-  .menu{display:grid;gap:2.2rem}
-  .group h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.15rem;margin:0 0 .8rem;color:var(--plum)}
-  ul.list{list-style:none;margin:0;padding:0}
-  ul.list li{display:flex;align-items:baseline;gap:.6rem;padding-block:.55rem;border-bottom:1px dotted var(--line);font-size:15px}
-  ul.list .n{flex:1 1 auto}
-  ul.list .n small{display:block;font-size:12.5px;color:var(--body);letter-spacing:.02em}
-  ul.list .p{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
-  .book{background:var(--blush);border-radius:24px 24px 24px 0;padding:2rem 1.4rem}
-  .book .label{color:#5f5460}
-  .book p{font-size:15px;color:#3d3330;margin:0 0 1.2rem;max-width:40ch}
-  .btn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.1rem;background:var(--ink);color:#fff;text-decoration:none;padding:.9rem 1.4rem;border-radius:999px;font-weight:600;font-size:15px}
-  .btn small{font-weight:400;font-size:12.5px;opacity:.85}
-  .btn:hover,.btn:focus-visible{background:var(--plum)}
-  .hours{margin:1.6rem 0 0;font-size:14px;border-top:1px solid #dfcac2;padding-top:1rem}
-  .hours div{display:flex;justify-content:space-between;gap:1rem;padding-block:.3rem}
-  .hours dt{color:#4a3f3c}
-  .hours dd{margin:0;font-variant-numeric:tabular-nums}
-  .cols{display:grid;gap:2rem}
-  .visit p{margin:.3rem 0;font-size:15px}
-  .visit .big{font-family:var(--serif);font-size:1.25rem;margin:.1rem 0 .8rem}
-  .quote{font-family:var(--serif);font-size:1.4rem;line-height:1.35;font-style:italic;color:var(--plum);margin:0;max-width:26ch}
-  footer.site{border-top:1px solid var(--line);padding-block:2rem;font-size:13px;color:var(--body)}
-  footer.site .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;align-items:baseline}
-  footer.site p{margin:0}
-  :focus-visible{outline:2px solid var(--plum);outline-offset:3px}
-  .words{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
-  .words li{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 0;padding:1.05rem 1.15rem}
-  .words p{margin:0 0 .45rem;font-size:15px;line-height:1.55;color:var(--body)}
-  .words cite{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
-  .qa{display:grid;gap:1.4rem;max-width:60ch}
-  .qa h3{font-family:var(--serif);font-size:1.12rem;font-weight:400;font-style:normal;color:var(--ink);margin:0 0 .2rem}
-  .qa p{margin:0;font-size:15px;color:var(--body)}
-  .callblock{display:grid;gap:2rem;background:var(--blush);border-radius:24px 24px 24px 0;padding:1.6rem 1.4rem}
-  .callblock h2{margin-bottom:.3rem}
-  .callblock p{margin:0 0 .9rem;font-size:15px;color:#3d3330}
-  .callblock .hours{margin:0;border-top:1px solid #dfcac2;padding-top:1rem}
-  @media(max-width:759px){a{display:inline-flex;align-items:center;min-height:44px}.brand,.mark,.cta{min-height:48px}}
-  @media(min-width:760px){
-    .words{grid-template-columns:1fr 1fr}
-    .callblock{grid-template-columns:1.1fr .9fr;align-items:start;gap:2.5rem;padding:2rem 2.2rem}
-    .hero{grid-template-columns:1fr 1.15fr;align-items:center;gap:3.5rem;padding-block:2rem 4.5rem}
-    .frame{margin-right:-1.3rem}
-    .menu{grid-template-columns:1fr 1fr;gap:2rem 3.5rem}
-    .book{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;padding:2.6rem 2.8rem;align-items:start}
-    .hours{margin-top:0;border-top:0;padding-top:0}
-    .cols{grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:start}
-  }
-</style>
+<link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/demos/demo.css" />
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<aside class="strip" aria-label="Demo notice"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></aside>
 
-<header class="site">
+<aside class="strip" aria-label="Demo notice">
+  <div class="wrap">
+    <span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span>
+    <span class="tools">
+      <button type="button" data-lang-toggle aria-label="Lire ce site en français">FR</button>
+      <a href="/">Back to Utiligo</a>
+    </span>
+  </div>
+</aside>
+
+<header class="site-head">
   <div class="wrap bar">
-    <a class="mark" href="#main">Studio <em>Mèche</em></a>
-    <p>Hair &amp; nails · Plateau, Montreal</p>
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">SM</span>
+      <span>
+        <b>Studio Mèche</b>
+        <small><span data-en="Hair and nails · Mont-Royal" data-fr="Coiffure et ongles · Mont-Royal">Hair and nails · Mont-Royal</span></small>
+      </span>
+    </a>
+    <nav class="top" aria-label="Sections">
+      <a href="#services"><span data-en="Services" data-fr="Services">Services</span></a>
+      <a href="#hours"><span data-en="Hours" data-fr="Heures">Hours</span></a>
+      <a href="#place"><span data-en="Visit" data-fr="Visiter">Visit</span></a>
+    </nav>
+    <a class="head-call" href="tel:+15145550164"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>514-555-0164</a>
   </div>
 </header>
 
-<main id="main">
+<main id="top">
   <div class="wrap hero">
-    <div>
-      <p class="label">Since 2019 · Avenue du Mont-Royal</p>
-      <h1>Hair that looks like <em>you</em>, not the trend.</h1>
-      <p class="lede">A small studio with six chairs. Cut, colour and gel nails, one client at a time, no rush and no upsell.</p>
-      <a class="cta" href="tel:+15145550164">Book a chair <span>514-555-0164</span></a>
-      <p class="fine">Example number for this demo. It does not reach a real salon.</p>
+    <div class="rise">
+      <p class="kicker"><span data-en="Since 2019 · Mont-Royal" data-fr="Depuis 2019 · Mont-Royal">Since 2019 · Mont-Royal</span></p>
+      <h1><span data-en="A chair, an hour, and hair that holds its shape." data-fr="Une chaise, une heure, et des cheveux qui tiennent la forme.">A chair, an hour, and hair that holds its shape.</span></h1>
+      <p class="lede"><span data-en="Four chairs, two sinks and a small team that knows your hair. Colour, cuts and gel nails, by appointment." data-fr="Quatre chaises, deux lavabos et une petite équipe qui connaît vos cheveux. Couleur, coupes et ongles en gel, sur rendez-vous.">Four chairs, two sinks and a small team that knows your hair. Colour, cuts and gel nails, by appointment.</span></p>
+      <a class="btn" href="tel:+15145550164"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span data-en="Book a chair" data-fr="Réserver une chaise">Book a chair</span></a>
+      <ul class="trust"><li><span data-en="Colour specialists" data-fr="Spécialistes de la couleur">Colour specialists</span></li><li><span data-en="Gel nails on site" data-fr="Ongles en gel sur place">Gel nails on site</span></li><li><span data-en="Open Thursday and Friday nights" data-fr="Ouvert jeudi et vendredi soir">Open Thursday and Friday nights</span></li></ul>
     </div>
-    <figure class="frame">
-      <img src="/images/sample-salon.webp" width="640" height="427" alt="A painted salon station with a round mirror, a cream styling chair and a trailing plant." />
-      <figcaption>The studio, painted for this demo.</figcaption>
+    <figure class="hero-art rise" style="--d:80ms">
+      <img src="/demos/salon/hero-1280.webp"
+           srcset="/demos/salon/hero-960.webp 960w, /demos/salon/hero-1280.webp 1280w"
+           sizes="(min-width: 860px) 520px, 92vw"
+           width="1280" height="691" loading="lazy" decoding="async"
+           data-alt-en="A painted hair salon interior: one chair facing a round mirror, a plant, scissors and a comb on a shelf." data-alt-fr="Intérieur de salon de coiffure peint : une chaise devant un miroir rond, une plante, des ciseaux et un peigne sur une tablette." alt="A painted hair salon interior: one chair facing a round mirror, a plant, scissors and a comb on a shelf." />
+      <figcaption><span data-en="The room on Mont-Royal, painted for this demo." data-fr="La salle sur Mont-Royal, peinte pour cette démo.">The room on Mont-Royal, painted for this demo.</span></figcaption>
     </figure>
   </div>
 
-  <section aria-labelledby="prices-h">
-    <div class="wrap">
-      <p class="label">Prices</p>
-      <h2 id="prices-h">What things cost</h2>
-      <p class="sub">Prices include the wash and the finish. Long or thick hair may take more time; the studio tells you before it starts. Taxes extra.</p>
-      <div class="menu">
-        <div class="group">
-          <h3>Cut</h3>
-          <ul class="list">
-            <li><span class="n">Cut and finish<small>45 min · wash and blow-dry</small></span><span class="p">$65</span></li>
-            <li><span class="n">Cut, short hair<small>30 min</small></span><span class="p">$52</span></li>
-            <li><span class="n">Cut for a child, 12 and under<small>30 min</small></span><span class="p">$38</span></li>
-            <li><span class="n">Blow-dry and style<small>40 min</small></span><span class="p">$45</span></li>
-          </ul>
-        </div>
-        <div class="group">
-          <h3>Colour</h3>
-          <ul class="list">
-            <li><span class="n">Root colour<small>90 min · one colour</small></span><span class="p">$110</span></li>
-            <li><span class="n">Full colour<small>2 h</small></span><span class="p">$145</span></li>
-            <li><span class="n">Balayage<small>3 h · includes toner</small></span><span class="p">$210</span></li>
-            <li><span class="n">Gloss, between colours<small>30 min</small></span><span class="p">$55</span></li>
-          </ul>
-        </div>
-        <div class="group">
-          <h3>Nails</h3>
-          <ul class="list">
-            <li><span class="n">Gel manicure<small>45 min · with removal if needed</small></span><span class="p">$58</span></li>
-            <li><span class="n">Classic manicure<small>30 min</small></span><span class="p">$40</span></li>
-            <li><span class="n">Gel removal<small>20 min</small></span><span class="p">$18</span></li>
-            <li><span class="n">Nail repair, one nail<small>10 min</small></span><span class="p">$8</span></li>
-          </ul>
-        </div>
-        <div class="group">
-          <h3>Good to know</h3>
-          <p class="sub" style="margin-bottom:.9rem">Cash, card or Interac. A colour started after 17:00 may need a second visit; the studio tells you when you book.</p>
-          <p class="quote">“Bring a photo. We will tell you what your hair can do.”</p>
-        </div>
+  <section id="services">
+    <div class="wrap rise">
+      <p class="eyebrow"><span data-en="Prices" data-fr="Prix">Prices</span></p>
+      <h2><span data-en="Prices" data-fr="Prix">Prices</span></h2>
+      <p class="sub"><span data-en="Prices depend on hair length and how much colour you need. We confirm before we start." data-fr="Les prix varient selon la longueur et la quantité de couleur. On confirme avant de commencer.">Prices depend on hair length and how much colour you need. We confirm before we start.</span></p>
+      <div class="prices">
+        <ul>
+        <li>
+          <span class="name"><span data-en="Cut and finish" data-fr="Coupe et coiffage">Cut and finish</span></span>
+          <span class="price">55 $</span>
+          <span class="note"><span data-en="Wash, cut, blow-dry." data-fr="Lavage, coupe, brushing.">Wash, cut, blow-dry.</span></span>
+        </li>
+        <li>
+          <span class="name"><span data-en="Colour" data-fr="Coloration">Colour</span></span>
+          <span class="price">140 $</span>
+          <span class="note"><span data-en="Root to end, one colour." data-fr="Racines à pointes, une couleur.">Root to end, one colour.</span></span>
+        </li>
+        <li>
+          <span class="name"><span data-en="Balayage" data-fr="Balayage">Balayage</span></span>
+          <span class="price">210 $</span>
+          <span class="note"><span data-en="Hand-painted, about three hours." data-fr="Peint à la main, environ trois heures.">Hand-painted, about three hours.</span></span>
+        </li>
+        <li>
+          <span class="name"><span data-en="Gel nails" data-fr="Ongles en gel">Gel nails</span></span>
+          <span class="price">65 $</span>
+          <span class="note"><span data-en="Shape, colour, cured under the lamp." data-fr="Forme, couleur, séchés sous la lampe.">Shape, colour, cured under the lamp.</span></span>
+        </li>
+        <li>
+          <span class="name"><span data-en="Blow-dry" data-fr="Brushing">Blow-dry</span></span>
+          <span class="price">40 $</span>
+          <span class="note"><span data-en="Wash and style, no cut." data-fr="Lavage et coiffage, sans coupe.">Wash and style, no cut.</span></span>
+        </li>
+        <li>
+          <span class="name"><span data-en="Bridal" data-fr="Mariage">Bridal</span></span>
+          <span class="price">180 $</span>
+          <span class="note"><span data-en="Trial, then the day, at your place or ours." data-fr="Essai, puis le jour même, chez vous ou chez nous.">Trial, then the day, at your place or ours.</span></span>
+        </li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section aria-labelledby="book-h">
-    <div class="wrap">
-      <div class="book">
+  <section id="hours">
+    <div class="wrap rise">
+      <div class="split">
         <div>
-          <p class="label">Booking</p>
-          <h2 id="book-h">Ask for a chair</h2>
-          <p>Pick a day and a service. The button opens your email with the request written out. The studio answers the same day, Tuesday to Sunday. For a same-day chair, call.</p>
-          <a class="btn" href="mailto:bonjour@studiomeche.example?subject=Chair%20request&amp;body=Hello%20Studio%20M%C3%A8che%2C%0A%0AI%20would%20like%3A%20%0ADay%20and%20time%3A%20%0AMy%20phone%3A%20">Request by email <small>bonjour@studiomeche.example</small></a>
-          <p class="fine">This demo has no form and no booking system. The address is an example.</p>
+          <p class="eyebrow"><span data-en="Hours" data-fr="Heures">Hours</span></p>
+          <h2><span data-en="Opening hours" data-fr="Heures d’ouverture">Opening hours</span></h2>
+          <table class="hours">
+            <tbody>
+        <tr><th scope="row"><span data-en="Monday" data-fr="Lundi">Monday</span></th><td><span data-en="Closed" data-fr="Fermé">Closed</span></td></tr>
+        <tr><th scope="row"><span data-en="Tuesday and Wednesday" data-fr="Mardi et mercredi">Tuesday and Wednesday</span></th><td>10:00 – 18:00</td></tr>
+        <tr><th scope="row"><span data-en="Thursday and Friday" data-fr="Jeudi et vendredi">Thursday and Friday</span></th><td>10:00 – 20:00</td></tr>
+        <tr><th scope="row"><span data-en="Saturday" data-fr="Samedi">Saturday</span></th><td>9:00 – 17:00</td></tr>
+        <tr><th scope="row"><span data-en="Sunday" data-fr="Dimanche">Sunday</span></th><td><span data-en="Closed" data-fr="Fermé">Closed</span></td></tr>
+            </tbody>
+          </table>
+          <p class="fine"><span data-en="Colour and balayage need a longer slot. Call two days ahead." data-fr="La couleur et le balayage demandent plus de temps. Appelez deux jours d’avance.">Colour and balayage need a longer slot. Call two days ahead.</span></p>
         </div>
-        <dl class="hours">
-          <div><dt>Monday</dt><dd>Closed</dd></div>
-          <div><dt>Tuesday, Wednesday</dt><dd>10:00 – 18:00</dd></div>
-          <div><dt>Thursday, Friday</dt><dd>10:00 – 20:00</dd></div>
-          <div><dt>Saturday</dt><dd>9:00 – 17:00</dd></div>
-          <div><dt>Sunday</dt><dd>10:00 – 16:00</dd></div>
-          <div><dt>Last appointment</dt><dd>45 min before closing</dd></div>
-        </dl>
+        <div class="place" id="place">
+          <p class="eyebrow"><span data-en="Visit" data-fr="Visiter">Visit</span></p>
+          <h2><span data-en="Find the studio" data-fr="Trouver le studio">Find the studio</span></h2>
+          <p class="addr" style="margin-top:1rem">1245 Avenue du Mont-Royal Est</p>
+          <p>Montréal, QC H2J 1Y4</p>
+          <p><a href="tel:+15145550164">514-555-0164</a></p>
+          <p><span data-en="Le Plateau, Mile End and Rosemont." data-fr="Le Plateau, Mile End et Rosemont.">Le Plateau, Mile End and Rosemont.</span></p>
+          <p><span data-en="Metro Mont-Royal, then three minutes east on foot." data-fr="Métro Mont-Royal, puis trois minutes à pied vers l’est.">Metro Mont-Royal, then three minutes east on foot.</span></p>
+          <div class="map" role="img" aria-label="1245 Avenue du Mont-Royal Est"><span>1245 Avenue du Mont-Royal Est</span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section aria-labelledby="visit-h">
-    <div class="wrap cols">
-      <div class="visit">
-        <p class="label">Visit</p>
-        <h2 id="visit-h">Find the studio</h2>
-        <p class="big">1245 Avenue du Mont-Royal East</p>
-        <p>Montreal, QC H2J 1Y4</p>
-        <p>Phone: <a href="tel:+15145550164">514-555-0164</a></p>
-        <p>Email: <a href="mailto:bonjour@studiomeche.example">bonjour@studiomeche.example</a></p>
-        <p>Metro Mont-Royal, then four minutes on foot. Buses 11 and 97 stop at the corner.</p>
-        <p class="fine">The address, the number and the email are examples for this demo.</p>
-      </div>
+  <section class="quote">
+    <div class="wrap rise">
+      <blockquote>
+        <span class="mark-q" aria-hidden="true">“</span>
+        <p><span data-en="I came in with a photo and left with hair that actually looked like the photo." data-fr="Je suis arrivée avec une photo et je suis repartie avec des cheveux qui ressemblaient vraiment à la photo.">I came in with a photo and left with hair that actually looked like the photo.</span></p>
+        <cite><span data-en="Élise, Le Plateau" data-fr="Élise, Le Plateau">Élise, Le Plateau</span></cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="call-block" id="call">
+    <div class="wrap rise">
       <div>
-        <h2>Before you come</h2>
-        <p class="sub">Come with dry hair for a cut, and clean nails for a manicure. The studio is on the second floor; there is a bell at the door and a small lift at the back.</p>
-        <p class="sub" style="margin-bottom:0">Two chairs are kept for walk-ins on Saturday morning. The rest of the week, book first: a colour needs the time.</p>
+        <h2><span data-en="Book a chair" data-fr="Réservez une chaise">Book a chair</span></h2>
+        <p><span data-en="Tell us what you want and how much time you have. We find the slot." data-fr="Dites-nous ce que vous voulez et le temps dont vous disposez. On trouve la plage.">Tell us what you want and how much time you have. We find the slot.</span></p>
+        <a class="btn" href="tel:+15145550164"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span data-en="Book a chair" data-fr="Réserver une chaise">Book a chair</span></a>
+        <p class="fine"><span data-en="Example number for this demo. It does not reach a real salon." data-fr="Numéro d’exemple pour cette démo. Il ne joint pas un vrai salon.">Example number for this demo. It does not reach a real salon.</span></p>
       </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="words-h">
-    <div class="wrap">
-      <p class="label">Clients</p>
-      <h2 id="words-h">What people say</h2>
-      <ul class="words">
-        <li><p>“I asked for two inches off and got two inches off. First time in years.”</p><cite>Anne-Sophie, Plateau</cite></li>
-        <li><p>“My balayage grew out well for four months. That is the real test.”</p><cite>Maya, Mile End</cite></li>
-        <li><p>“Gel nails still perfect after three weeks of dishes.”</p><cite>Léa, Plateau</cite></li>
-        <li><p>“They told me my hair could not do the colour I wanted, and why. I trusted that.”</p><cite>Camille, Rosemont</cite></li>
-      </ul>
-      <p class="fine">Words written for this demo. The people are not real clients.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="ask-h">
-    <div class="wrap">
-      <p class="label">Before you book</p>
-      <h2 id="ask-h">Three questions we hear</h2>
-      <div class="qa">
-        <div><h3>Do I need to book?</h3><p>For colour and nails, yes. Two chairs are kept for walk-ins on Saturday morning, and they go fast.</p></div>
-        <div><h3>How long does a colour take?</h3><p>Root colour, ninety minutes. Full colour, two hours. Balayage, three hours. We tell you before we start.</p></div>
-        <div><h3>Can I bring a photo?</h3><p>Yes, bring two. The studio says what your hair can do before a colour starts, and it does not sell you a cut you do not want.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="call-h">
-    <div class="wrap callblock">
-      <div>
-        <p class="label" style="color:#5f5460">Same day</p>
-        <h2 id="call-h">Book a chair</h2>
-        <p>Call the studio and we will find you a chair. The phone rings on the desk, not at a reception service.</p>
-        <a class="cta" href="tel:+15145550164">Call 514-555-0164 <span>Studio Mèche</span></a>
-        <p class="fine">Example number for this demo. It does not reach a real studio.</p>
-      </div>
-      <dl class="hours">
-        <div><dt>Monday</dt><dd>Closed</dd></div>
-        <div><dt>Tuesday, Wednesday</dt><dd>10:00 – 18:00</dd></div>
-        <div><dt>Thursday, Friday</dt><dd>10:00 – 20:00</dd></div>
-        <div><dt>Saturday</dt><dd>9:00 – 17:00</dd></div>
-        <div><dt>Sunday</dt><dd>10:00 – 16:00</dd></div>
-      </dl>
+      <table class="hours">
+        <tbody>
+        <tr><th scope="row"><span data-en="Monday" data-fr="Lundi">Monday</span></th><td><span data-en="Closed" data-fr="Fermé">Closed</span></td></tr>
+        <tr><th scope="row"><span data-en="Tuesday and Wednesday" data-fr="Mardi et mercredi">Tuesday and Wednesday</span></th><td>10:00 – 18:00</td></tr>
+        <tr><th scope="row"><span data-en="Thursday and Friday" data-fr="Jeudi et vendredi">Thursday and Friday</span></th><td>10:00 – 20:00</td></tr>
+        <tr><th scope="row"><span data-en="Saturday" data-fr="Samedi">Saturday</span></th><td>9:00 – 17:00</td></tr>
+        <tr><th scope="row"><span data-en="Sunday" data-fr="Dimanche">Sunday</span></th><td><span data-en="Closed" data-fr="Fermé">Closed</span></td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <p>Demo site made by Utiligo — <a href="/">utiligo.ca</a> · <span lang="fr">Ce site est une démonstration</span></p>
-    <p>Tue–Wed 10–18 · Thu–Fri 10–20 · Sat 9–17 · Sun 10–16 · Mon closed</p>
-    <p><a href="/contact">Want one like this?</a></p>
+    <p>Demo site made by Utiligo — <a href="/">utiligo.ca</a></p>
+    <p><a href="/contact"><span data-en="Want one like this?" data-fr="Vous en voulez un comme ça?">Want one like this?</span></a></p>
   </div>
 </footer>
+
+<script src="/demos/demo.js" defer></script>
 </body>
 </html>

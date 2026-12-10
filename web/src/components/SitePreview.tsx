@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { getLang, images, ui } from '../content'
 import { cx } from '../lib/cx'
 import { demoFor } from '../lib/demo'
+import { useNarrow } from '../lib/useNarrow'
 import type { Demo, DemoTrade, DemoView } from '../lib/demo'
 
 /*
@@ -16,7 +17,22 @@ import type { Demo, DemoTrade, DemoView } from '../lib/demo'
   cards use the phone layout. The browser layout is a small working site: its
   links change the view inside the same frame, with no page load and no
   scroll. Every trade has its own words, prices and hours (src/lib/demo.ts).
+
+  On a phone the 1200 px browser frame would scale to about 30%, too small to
+  read or tap, so below 700 px the same demo is drawn once at phone size, at
+  100%, with a real call button and a link to the full demo site.
 */
+
+/* The in-frame trade names are not the demo folder names. */
+const slug: Record<DemoTrade, string> = {
+  plumber: 'plumber',
+  barber: 'barber',
+  clinic: 'dental',
+  depanneur: 'shop',
+  electrician: 'contractor',
+  restaurant: 'resto',
+  salon: 'salon',
+}
 export function SitePreview({
   variant = 'browser',
   trade = 'plumber',
@@ -32,7 +48,65 @@ export function SitePreview({
   action?: string
   image?: string
 }) {
-  return variant === 'phone' ? <PhoneSite word={word} kicker={kicker} action={action} image={image} /> : <BrowserSite trade={trade} />
+  const narrow = useNarrow()
+  if (variant === 'phone') return <PhoneSite word={word} kicker={kicker} action={action} image={image} />
+  return narrow ? <MobileSite trade={trade} /> : <BrowserSite trade={trade} />
+}
+
+/* One demo, drawn at phone size and left tappable. */
+function MobileSite({ trade }: { trade: DemoTrade }) {
+  const d = demoFor(trade, getLang())
+  const s = slug[trade]
+  const tel = `tel:${d.phone.replace(/\s/g, '')}`
+  return (
+    <div className="mx-auto w-full max-w-[340px]">
+      <div className="overflow-hidden rounded-[28px] border-[5px] border-night bg-card shadow-raised">
+        <div className="flex justify-center bg-night py-1.5">
+          <span className="h-1 w-14 rounded-full bg-white/25" aria-hidden />
+        </div>
+        <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
+          <span className="flex items-center gap-2 font-display text-[15px] font-extrabold tracking-[-0.03em] text-ink">
+            <span className="grid size-6 place-items-center rounded-[7px] bg-lime font-display text-[10px] font-extrabold text-on-lime">{d.brand.slice(0, 1)}</span>
+            {d.brand}
+          </span>
+          <a href={tel} className="grid size-9 place-items-center rounded-full bg-wash text-ink" aria-label={d.phone}>
+            <Phone className="size-4" aria-hidden />
+          </a>
+        </div>
+        <img
+          src={`/demos/${s}/hero-960.webp`}
+          alt={`${d.brand} — ${ui.altPhoneSite}`}
+          width="960"
+          height="519"
+          className="aspect-[4/3] w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="flex flex-col gap-2.5 px-4 pb-4 pt-3 text-left">
+          <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.09em] text-leaf">
+            <span className="round size-1.5 rounded-full bg-lime" aria-hidden />
+            {d.badge}
+          </p>
+          <p className="font-display text-[20px] font-extrabold leading-[1.06] tracking-[-0.04em] text-ink">{d.title}</p>
+          <ul className="mt-0.5 divide-y divide-line/70 border-y border-line/70">
+            {d.services.slice(0, 3).map((r) => (
+              <li key={r.name} className="flex items-baseline justify-between gap-3 py-1.5">
+                <span className="text-[12.5px] font-medium text-ink">{r.name}</span>
+                <span className="text-[12px] tabular-nums text-body">{r.price}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={tel} className="round mt-1 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-lime font-display text-[14px] font-bold text-on-lime">
+            <Phone className="size-4" aria-hidden /> {d.phone}
+          </a>
+          <a href={`/demos/${s}`} className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-night font-display text-[13px] font-semibold text-on-dark">
+            {ui.openDemo}
+            <ArrowRight className="size-4" aria-hidden />
+          </a>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 function PhoneSite({ word, kicker, action, image }: { word: string; kicker: string; action: string; image: string }) {

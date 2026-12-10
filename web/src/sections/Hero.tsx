@@ -5,6 +5,7 @@ import { LazySitePreview } from '../components/LazySitePreview'
 import { Reveal } from '../components/Reveal'
 import { ScaledFrame } from '../components/ScaledFrame'
 import { clients, hero, images, ui } from '../content'
+import { useNarrow } from '../lib/useNarrow'
 
 /*
   The demo window is its own small chunk. It mounts just after the first paint
@@ -32,6 +33,9 @@ const RIDGE_AT = 612 / 1536 // ridge height in the illustration, as a fraction o
 export function Hero() {
   const stage = useRef<HTMLDivElement>(null)
   const [showMock, setShowMock] = useState(false)
+  /* On a phone the 1200 px frame would scale to ~30%, so the demo is drawn
+     once at phone size, at 100%, and stays tappable. */
+  const narrow = useNarrow()
   useEffect(() => {
     const el = stage.current
     if (!el) return
@@ -109,17 +113,29 @@ export function Hero() {
           style={{ top: `calc(var(--ridge) - var(--scene-w) * ${RIDGE_AT} - 2px)`, height: `calc(var(--scene-w) * ${RIDGE_AT})`, background: 'linear-gradient(to bottom, var(--color-sky), color-mix(in oklab, var(--color-sky) 50%, transparent) 22%, color-mix(in oklab, var(--color-paper) 16%, transparent) 75%, transparent)' }}
         />
 
-        <div ref={stage} className="relative z-10 mx-auto" style={{ width: 'var(--mock-w)' }}>
-          <div className="rise-in rounded-[14px] shadow-mock ring-1 ring-black/5" style={{ ['--rise' as string]: '60px', ['--rise-delay' as string]: '0.25s', ['--rise-dur' as string]: '1.1s' }}>
-            <ScaledFrame width={1200} height={720} label="Wireframe of a small business website" interactiveFrom={0}>
-              {showMock ? (
-                <Suspense fallback={<div className="h-full w-full bg-card" />}>
-                  <LazySitePreview />
-                </Suspense>
-              ) : (
-                <div className="h-full w-full bg-card" />
-              )}
-            </ScaledFrame>
+        <div ref={stage} className="relative z-10 mx-auto" style={{ width: narrow ? '100%' : 'var(--mock-w)' }}>
+          <div className={'rise-in ' + (narrow ? '' : 'rounded-[14px] shadow-mock ring-1 ring-black/5')} style={{ ['--rise' as string]: '60px', ['--rise-delay' as string]: '0.25s', ['--rise-dur' as string]: '1.1s' }}>
+            {narrow ? (
+              <div className="px-1 pb-2">
+                {showMock ? (
+                  <Suspense fallback={<div className="mx-auto h-[560px] w-[340px] rounded-[28px] border-[5px] border-night bg-card" />}>
+                    <LazySitePreview />
+                  </Suspense>
+                ) : (
+                  <div className="mx-auto h-[560px] w-[340px] rounded-[28px] border-[5px] border-night bg-card" />
+                )}
+              </div>
+            ) : (
+              <ScaledFrame width={1200} height={720} label="Wireframe of a small business website" interactiveFrom={0}>
+                {showMock ? (
+                  <Suspense fallback={<div className="h-full w-full bg-card" />}>
+                    <LazySitePreview />
+                  </Suspense>
+                ) : (
+                  <div className="h-full w-full bg-card" />
+                )}
+              </ScaledFrame>
+            )}
           </div>
         </div>
 
