@@ -16,9 +16,18 @@ export function Pillars() {
     <section id="services" aria-labelledby="pillars-h" className="scroll-mt-20 py-24 sm:py-32">
       <Container>
         <SectionHeading id="pillars-h" eyebrow={pillars.eyebrow} title={pillars.title} lede={pillars.lede} />
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+        {/*
+          On a phone the three demos are one strip you swipe sideways, one
+          card at a time: each card snaps to the middle and the page never
+          moves with the finger. From 768 px up they sit in three columns.
+          The scrollbar is hidden, so the strip reads as cards, not a table.
+        */}
+        <div
+          data-lenis-prevent
+          className="-mx-5 mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-5 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0"
+        >
           {pillars.items.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.08} className="h-full">
+            <Reveal key={p.id} delay={i * 0.08} className="h-full w-[calc(100vw-40px)] shrink-0 snap-center sm:w-[62vw] md:w-auto md:shrink">
               <Card
                 pad="none"
                 className="group flex h-full flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-brand)] hover:-translate-y-1 hover:border-line-strong hover:shadow-raised"
