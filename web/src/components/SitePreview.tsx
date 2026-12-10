@@ -1,28 +1,38 @@
 import { ArrowRight, Phone } from 'lucide-react'
+import { useState } from 'react'
 
-import { images, ui } from '../content'
+import { getLang, images, ui } from '../content'
+import { cx } from '../lib/cx'
+import { demoFor } from '../lib/demo'
+import type { Demo, DemoTrade, DemoView } from '../lib/demo'
 
 /*
-  Placeholder shown where the template had its product screenshot: a wireframe
-  of a small business website with one of the painted scenes as its photo. Not
-  a real client site: no made-up names or logos beyond a generic one-word trade.
+  Placeholder shown where the template had its product screenshot: a small
+  business website with one of the painted scenes as its photo. Not a real
+  client site: no made-up names or logos beyond a generic one-word trade, and
+  the phone numbers use the 555 range, which cannot ring anyone.
+
   The hero uses the browser layout at 1200x720 (scaled by <ScaledFrame>); the
-  cards use the phone layout.
+  cards use the phone layout. The browser layout is a small working site: its
+  links change the view inside the same frame, with no page load and no
+  scroll. Every trade has its own words, prices and hours (src/lib/demo.ts).
 */
 export function SitePreview({
   variant = 'browser',
+  trade = 'plumber',
   word = 'Barber',
   kicker = 'Walk-ins and bookings',
   action = 'Book a chair',
   image = images.sampleBarber,
 }: {
   variant?: 'browser' | 'phone'
+  trade?: DemoTrade
   word?: string
   kicker?: string
   action?: string
   image?: string
 }) {
-  return variant === 'phone' ? <PhoneSite word={word} kicker={kicker} action={action} image={image} /> : <BrowserSite />
+  return variant === 'phone' ? <PhoneSite word={word} kicker={kicker} action={action} image={image} /> : <BrowserSite trade={trade} />
 }
 
 function PhoneSite({ word, kicker, action, image }: { word: string; kicker: string; action: string; image: string }) {
@@ -52,7 +62,14 @@ function PhoneSite({ word, kicker, action, image }: { word: string; kicker: stri
   )
 }
 
-function BrowserSite() {
+function BrowserSite({ trade }: { trade: DemoTrade }) {
+  const d = demoFor(trade, getLang())
+  const [view, setView] = useState<DemoView>('home')
+  const tabs: { key: DemoView; label: string }[] = [
+    { key: 'services', label: d.nav.services },
+    { key: 'about', label: d.nav.about },
+    { key: 'hours', label: d.nav.hours },
+  ]
   return (
     <div className="flex h-[720px] w-[1200px] flex-col overflow-hidden rounded-[18px] bg-card text-left text-[13px] text-body">
       {/* Browser chrome */}
@@ -60,7 +77,7 @@ function BrowserSite() {
         <span className="round size-2.5 rounded-full bg-[#d9dcd6]" aria-hidden />
         <span className="round size-2.5 rounded-full bg-[#d9dcd6]" aria-hidden />
         <span className="round size-2.5 rounded-full bg-[#d9dcd6]" aria-hidden />
-        <span className="ml-4 flex h-6 flex-1 items-center rounded-[6px] bg-card px-3 text-[11px] text-faint ring-1 ring-inset ring-line">{ui.mockUrl}</span>
+        <span className="ml-4 flex h-6 flex-1 items-center rounded-[6px] bg-card px-3 text-[11px] text-faint ring-1 ring-inset ring-line">{d.url}</span>
       </div>
 
       {/* Nav over the painted scene, so the mock still reads at every crop */}
@@ -69,35 +86,111 @@ function BrowserSite() {
         <div aria-hidden className="absolute inset-x-0 top-0 h-[96px] bg-[linear-gradient(180deg,rgb(252_250_244/0.94),rgb(252_250_244/0.6)_58%,transparent)]" />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-10 pt-5">
           <span className="flex items-center gap-2 font-display text-[16px] font-extrabold tracking-[-0.04em] text-ink">
-            <span className="grid size-6 place-items-center rounded-[7px] bg-lime font-display text-[10px] font-extrabold text-ink">P</span>
-            {ui.mockBrand}
+            <span className="grid size-6 place-items-center rounded-[7px] bg-lime font-display text-[10px] font-extrabold text-ink">{d.brand.slice(0, 1)}</span>
+            {d.brand}
           </span>
           <div className="flex items-center gap-5 text-[11.5px] text-ink/70">
-            {ui.mockNav.map((n) => (
-              <span key={n}>{n}</span>
+            {tabs.map((t) => (
+              <button
+                key={t.key}
+                type="button"
+                onClick={() => setView(t.key)}
+                aria-pressed={view === t.key}
+                className={cx('round rounded-full px-2 py-1 transition-colors duration-150 hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf', view === t.key && 'bg-ink/5 text-ink')}
+              >
+                {t.label}
+              </button>
             ))}
-            <span className="round inline-flex h-7 items-center rounded-full bg-night px-3.5 font-display text-[11px] font-semibold text-on-dark">{ui.mockCall}</span>
+            <button
+              type="button"
+              onClick={() => setView('call')}
+              aria-pressed={view === 'call'}
+              className="round inline-flex h-7 items-center rounded-full bg-night px-3.5 font-display text-[11px] font-semibold text-on-dark transition-colors duration-150 hover:bg-night-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+            >
+              {d.call}
+            </button>
           </div>
         </div>
-        <div className="absolute left-10 top-[70px] max-w-[470px] rounded-[16px] bg-[#fdfbf4]/94 p-5 shadow-[0_20px_44px_-22px_rgb(18_21_17/0.4)] ring-1 ring-white/70 backdrop-blur-sm">
-          <p className="inline-flex items-center gap-2 rounded-full bg-lime-soft px-3 py-1 font-display text-[11px] font-semibold text-leaf">
-            <span className="round size-1.5 rounded-full bg-lime" aria-hidden />
-            {ui.mockBadge}
-          </p>
-          {/* A picture of a site, not a heading: the mock must not break the page outline. */}
-          <p className="mt-1.5 font-display text-[31px] font-bold leading-[1.02] tracking-[-0.045em] text-ink">{ui.mockTitle}</p>
-          <div className="mt-3 flex items-center gap-2">
-            <span className="round inline-flex h-8 items-center gap-1.5 rounded-full bg-lime px-4 font-display text-[11.5px] font-semibold text-ink">
-              <Phone className="size-3" aria-hidden /> {ui.mockPrimary}
-            </span>
-            <span className="round inline-flex h-8 items-center rounded-full bg-card px-4 font-display text-[11.5px] font-semibold text-ink ring-1 ring-inset ring-line-strong">{ui.mockSecondary}</span>
-            <span className="round inline-flex items-center gap-1.5 px-1 text-[10.5px] font-medium text-ink/70">
-              <span className="round size-1.5 rounded-full bg-leaf" aria-hidden /> {ui.mockMeta}
-            </span>
+
+        {/* One card, five views. The card keeps its height so a tap never
+            moves the page under the pointer. */}
+        <div className="absolute left-10 top-[70px] min-h-[212px] w-[470px] rounded-[16px] bg-[#fdfbf4]/94 p-5 shadow-[0_20px_44px_-22px_rgb(18_21_17/0.4)] ring-1 ring-white/70 backdrop-blur-sm">
+          <div key={view} className="demo-view" aria-live="polite">
+            {view === 'home' ? <HomeView d={d} onCall={() => setView('call')} onServices={() => setView('services')} /> : null}
+            {view === 'services' ? <ListView title={d.nav.services} rows={d.services} /> : null}
+            {view === 'about' ? <AboutView d={d} /> : null}
+            {view === 'hours' ? <ListView title={d.nav.hours} rows={d.hours} /> : null}
+            {view === 'call' ? <CallView d={d} /> : null}
           </div>
         </div>
       </div>
-
     </div>
+  )
+}
+
+function HomeView({ d, onCall, onServices }: { d: Demo; onCall: () => void; onServices: () => void }) {
+  return (
+    <>
+      <p className="inline-flex items-center gap-2 rounded-full bg-lime-soft px-3 py-1 font-display text-[11px] font-semibold text-leaf">
+        <span className="round size-1.5 rounded-full bg-lime" aria-hidden />
+        {d.badge}
+      </p>
+      {/* A picture of a site, not a heading: the mock must not break the page outline. */}
+      <p className="mt-1.5 font-display text-[31px] font-bold leading-[1.02] tracking-[-0.045em] text-ink">{d.title}</p>
+      <div className="mt-3 flex items-center gap-2">
+        <button type="button" onClick={onCall} className="round inline-flex h-8 items-center gap-1.5 rounded-full bg-lime px-4 font-display text-[11.5px] font-semibold text-ink transition-colors duration-150 hover:bg-lime-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf">
+          <Phone className="size-3" aria-hidden /> {d.primary}
+        </button>
+        <button type="button" onClick={onServices} className="round inline-flex h-8 items-center rounded-full bg-card px-4 font-display text-[11.5px] font-semibold text-ink ring-1 ring-inset ring-line-strong transition-colors duration-150 hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf">
+          {d.secondary}
+        </button>
+        <span className="round inline-flex items-center gap-1.5 px-1 text-[10.5px] font-medium text-ink/70">
+          <span className="round size-1.5 rounded-full bg-leaf" aria-hidden /> {d.meta}
+        </span>
+      </div>
+    </>
+  )
+}
+
+type Row = { name?: string; price?: string; day?: string; time?: string }
+
+function ListView({ title, rows }: { title: string; rows: Row[] }) {
+  return (
+    <>
+      <p className="font-display text-[11px] font-semibold uppercase tracking-[0.1em] text-leaf">{title}</p>
+      <ul className="mt-2 divide-y divide-line/70">
+        {rows.map((r) => (
+          <li key={r.name ?? r.day} className="flex items-baseline justify-between gap-4 py-2">
+            <span className="font-display text-[13px] font-semibold text-ink">{r.name ?? r.day}</span>
+            <span className="text-[12px] tabular-nums text-body">{r.price ?? r.time}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+function AboutView({ d }: { d: Demo }) {
+  return (
+    <>
+      <p className="font-display text-[11px] font-semibold uppercase tracking-[0.1em] text-leaf">{d.nav.about}</p>
+      <p className="mt-2 max-w-[380px] text-[13.5px] leading-[1.5] text-body">{d.about}</p>
+      <p className="mt-3 inline-flex items-center gap-1.5 text-[10.5px] font-medium text-ink/70">
+        <span className="round size-1.5 rounded-full bg-leaf" aria-hidden /> {d.meta}
+      </p>
+    </>
+  )
+}
+
+function CallView({ d }: { d: Demo }) {
+  return (
+    <>
+      <p className="font-display text-[11px] font-semibold uppercase tracking-[0.1em] text-leaf">{d.call}</p>
+      <p className="mt-1 font-display text-[30px] font-bold leading-[1.05] tracking-[-0.04em] tabular-nums text-ink">{d.phone}</p>
+      <p className="mt-1 text-[12px] text-body">{d.phoneNote}</p>
+      <a href={`tel:${d.phone.replace(/\s/g, '')}`} className="round mt-3 inline-flex h-8 items-center gap-1.5 rounded-full bg-lime px-4 font-display text-[11.5px] font-semibold text-ink transition-colors duration-150 hover:bg-lime-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf">
+        <Phone className="size-3" aria-hidden /> {d.primary}
+      </a>
+    </>
   )
 }
