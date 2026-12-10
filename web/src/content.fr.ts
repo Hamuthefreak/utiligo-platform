@@ -11,7 +11,7 @@ import type { Dict, Plan } from './content.en'
 export const fr: Dict = {
   brand: {
     name: 'Utiligo',
-    tagline: 'Un site web qui vous apporte des appels.',
+    tagline: 'Un site bâti pour qu’on vous appelle.',
     email: 'hello@utiligo.ca',
     city: 'Montréal, Québec',
   },
@@ -46,13 +46,13 @@ export const fr: Dict = {
   ],
 
   hero: {
-    title: ['Un site web qui', 'vous apporte des appels'],
-    lede: 'Pour le barbier, la clinique, le dépanneur, le plombier. Le plus souvent, on est en ligne en deux semaines.',
+    title: ['Un site bâti pour', 'qu’on vous appelle'],
+    lede: 'Pour le barbier, la clinique, le dépanneur, le plombier. Les heures, les prix et un bouton pour appeler. En ligne en deux semaines.',
     primary: { label: 'Réservez un appel gratuit de 15 minutes', href: '/fr/contact' },
     secondary: { label: 'Voir les tarifs', href: '/fr/tarifs' },
     priceItems: ['Nouveau site à partir de 1 900 $', 'Refonte à partir de 1 200 $', 'Page unique 650 $'],
     priceHref: '/fr/tarifs',
-    clientsLabel: 'Des sites pour les commerces de votre rue',
+    clientsLabel: 'Pour qui je travaille',
   },
 
   clients: [
@@ -113,7 +113,7 @@ export const fr: Dict = {
   exemples: {
     eyebrow: 'Exemples',
     title: 'Sept sites de démonstration à parcourir.',
-    lede: 'Sept petits commerces, sept designs différents. Ouvrez-en un et cliquez partout sur votre téléphone. Rien ne s’envoie, et les chiffres sont des exemples.',
+    lede: 'Sept démos, une par métier. Ouvrez-en une et cliquez partout sur votre téléphone. Rien ne s’envoie, et les chiffres sont des exemples.',
     href: '/fr/exemples',
     homeLine: 'Sept sites de démonstration à parcourir',
     filterLabel: 'Filtrer les démos par métier',
@@ -214,32 +214,32 @@ export const fr: Dict = {
     href: '/fr/processus',
     eyebrow: 'Démarche',
     title: 'Du premier appel au lancement',
-    lede: 'Sept étapes, dans l’ordre. Vous savez ce qui s’en vient, et ce que vous avez entre les mains à la fin de chaque étape.',
+    lede: 'Sept étapes, dans l’ordre. Vous savez ce qui s’en vient et ce que vous avez à la fin de chaque étape.',
     getLabel: 'Vous avez\u00a0:',
     steps: [
       {
         title: 'Le premier appel',
-        body: 'Une quinzaine de minutes au téléphone ou en personne. Je demande ce que fait votre commerce, qui vous appelle et ce que vous voulez que le site fasse. Vous n’avez rien à préparer.',
+        body: 'Quinze minutes au téléphone, et je demande ce que vous faites, qui vous appelle et ce que le site doit faire.',
         get: 'Rien à préparer. Juste l’appel.',
       },
       {
         title: 'Un prix par écrit',
-        body: 'Une page, un montant fixe, convenu avant le début du travail. Pas de facturation à l’heure et pas de ligne qui grossit après. Si le travail change, on s’entend sur un nouveau prix avant que j’y touche.',
+        body: 'Une page, un montant fixe, convenu avant le début du travail. Si le travail change, on s’entend sur un nouveau prix d’abord.',
         get: 'La soumission, à garder.',
       },
       {
-        title: 'Les textes',
-        body: 'J’écris le texte de chaque page à partir de l’appel et de ce que vous avez déjà\u00a0: votre Instagram, votre menu, votre vieux site. Vous lisez et vous corrigez ce qui est faux, dans vos mots.',
+        title: 'Les textes de chaque page',
+        body: 'J’écris chaque page à partir de l’appel et de ce que vous avez déjà\u00a0: votre Instagram, votre menu, votre vieux site. Vous marquez ce qui est faux.',
         get: 'Le brouillon dans un document partagé.',
       },
       {
-        title: 'La construction',
-        body: 'Je construis les pages, la version téléphone et le côté français ou anglais si vous avez besoin des deux. Le site se monte sur un lien privé\u00a0: vous le voyez se faire au lieu d’attendre la fin.',
+        title: 'Les pages se montent',
+        body: 'Je construis les pages et la version téléphone, et le côté français ou anglais si vous avez besoin des deux. Vous le voyez sur un lien privé.',
         get: 'Un lien privé pour voir le site pendant qu’il se construit.',
       },
       {
-        title: 'La révision',
-        body: 'Une ronde de changements sur les textes et les photos. Vous dites ce qu’il faut changer\u00a0; je le change. C’est l’étape où le site arrête de sonner comme moi et commence à sonner comme votre commerce.',
+        title: 'Une ronde de changements',
+        body: 'Une ronde de changements sur les textes et les photos. Vous dites ce qu’il faut changer\u00a0; je le change.',
         get: 'Les changements faits, avant la mise en ligne.',
       },
       {
@@ -738,7 +738,7 @@ export const fr: Dict = {
       unit: 'une fois',
       cta: 'Réservez un appel',
       href: '/fr/contact',
-      features: ['Textes retouchés pour vous', 'Fait pour un téléphone', 'Un clic pour appeler ou un formulaire', 'En ligne en une semaine environ'],
+      features: ['Vos textes, corrigés', 'Une page qui charge vite', 'Un bouton pour appeler, ou un formulaire', 'En ligne en une semaine environ'],
     },
     {
       id: 'new',
@@ -750,7 +750,7 @@ export const fr: Dict = {
       cta: 'Réservez un appel',
       href: '/fr/contact',
       featured: true,
-      features: ['Structure et textes, bâtis avec vous', 'Conseils pour les photos', 'Domaine, hébergement et SSL', 'Fichiers et notes à la fin'],
+      features: ['Pages et textes écrits après un appel', 'Conseils pour les photos', 'Domaine, hébergement et SSL', 'Fichiers et notes à la fin'],
     },
     {
       id: 'redesign',
@@ -761,7 +761,7 @@ export const fr: Dict = {
       from: true,
       cta: 'Réservez un appel',
       href: '/fr/contact',
-      features: ['Vitesse et version téléphone d’abord', 'Anciens liens redirigés vers les nouvelles pages', 'Contenu vérifié, pas réécrit'],
+      features: ['Rapide sur un téléphone, même avec un mauvais signal', 'Anciens liens redirigés vers les nouvelles pages', 'Votre contenu gardé, vérifié page par page'],
     },
   ] as Plan[],
 
@@ -779,8 +779,8 @@ export const fr: Dict = {
       {
         name: 'Textes et design',
         rows: [
-          { label: 'Structure et textes, bâtis avec vous', values: [false, true, true] },
-          { label: 'Textes retouchés pour vous', values: [true, true, true] },
+          { label: 'Pages et textes écrits après un appel', values: [false, true, true] },
+          { label: 'Vos textes, corrigés', values: [true, true, true] },
           { label: 'Conseils pour les photos', values: [false, true, false] },
           { label: 'Anciens liens redirigés', values: [false, true, true] },
         ],
@@ -800,7 +800,7 @@ export const fr: Dict = {
   pricing: {
     eyebrow: 'Tarifs',
     title: 'Combien ça coûte',
-    lede: 'Ce sont les prix de départ. La soumission est fixe pour le travail qu’on a convenu. Elle ne bouge pas en cours de route.',
+    lede: 'Ce sont des prix de départ. La soumission est fixe pour le travail convenu, et elle ne bouge pas en cours de route.',
     note: 'Le forfait entretien est de 70 $ par mois. Annulez quand vous voulez.',
         care: { name: 'Forfait entretien', amount: '70 $', per: '/ mois', blurb: 'Hébergement, petits changements et une vérification de temps en temps.' },
     carePlan: {

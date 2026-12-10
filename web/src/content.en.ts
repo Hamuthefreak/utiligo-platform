@@ -23,7 +23,7 @@ export type Plan = {
 export const en = {
   brand: {
     name: 'Utiligo',
-    tagline: 'A website that brings you calls.',
+    tagline: 'A site built so people call you.',
     email: 'hello@utiligo.ca',
     city: 'Montreal, Quebec',
   },
@@ -60,13 +60,13 @@ export const en = {
   ],
 
   hero: {
-    title: ['A website that', 'brings you calls'],
-    lede: 'For the barber, the clinic, the dépanneur, the plumber. Usually live in two weeks.',
+    title: ['A site built so', 'people call you'],
+    lede: 'For the barber, the clinic, the dépanneur, the plumber. Hours, prices and a call button, live in about two weeks.',
     primary: { label: 'Book a free 15-minute call', href: '/contact' },
     secondary: { label: 'See the prices', href: '/pricing' },
     priceItems: ['New site from $1,900', 'Redesign from $1,200', 'Landing page $650'],
     priceHref: '/pricing',
-    clientsLabel: 'Sites for the shops on your street',
+    clientsLabel: 'Who I build for',
   },
 
   /* Trade words on the grass. Types of business, not client names. */
@@ -129,7 +129,7 @@ export const en = {
   exemples: {
     eyebrow: 'Work',
     title: 'Seven demo sites to look through.',
-    lede: 'Seven small businesses, seven different designs. Open one and tap around on your phone. Nothing is sent anywhere, and the numbers are examples.',
+    lede: 'Seven demos, one for each trade I build for. Open one and tap around on your phone. Nothing is sent anywhere, and the numbers are examples.',
     href: '/exemples',
     homeLine: 'Seven demo sites to look through',
     filterLabel: 'Filter the demos by trade',
@@ -230,32 +230,32 @@ export const en = {
     href: '/process',
     eyebrow: 'How a job runs',
     title: 'From the first call to launch',
-    lede: 'Seven steps, in order. You know what comes next, and what you have in hand at the end of each one.',
+    lede: 'Seven steps, in order. You know what comes next, and what you have at the end of each one.',
     getLabel: 'You get:',
     steps: [
       {
         title: 'The first call',
-        body: 'About fifteen minutes on the phone or in person. I ask what the business does, who calls you, and what you want the site to do. You do not have to prepare anything.',
+        body: 'Fifteen minutes on the phone, and I ask what you do, who calls you and what the site should do.',
         get: 'Nothing to prepare. Just the call.',
       },
       {
         title: 'A price in writing',
-        body: 'One page, one fixed amount, agreed before any work starts. No hourly billing and no line that grows later. If the job changes, we agree on a new price before I touch it.',
+        body: 'One page, one fixed amount, agreed before any work starts. If the job changes, we agree a new price first.',
         get: 'The quote, to keep.',
       },
       {
-        title: 'The words',
-        body: 'I write the text for each page from the call and the material you already have: your Instagram, your menu, your old site. You read it and mark what is wrong, in your own words.',
+        title: 'The words for each page',
+        body: 'I write each page from the call and from what you already have: your Instagram, your menu, your old site. You mark what is wrong.',
         get: 'The draft in a shared document.',
       },
       {
-        title: 'The build',
-        body: 'I build the pages, the phone layout, and the French or English side if you need both. The site goes up on a private link, so you watch it come together instead of waiting for a big reveal.',
+        title: 'The pages go up',
+        body: 'I build the pages and the phone layout, and the French or English side if you need both. You watch it on a private link.',
         get: 'A private link to the site while it is built.',
       },
       {
-        title: 'The review',
-        body: 'One round of changes on the text and the pictures. You say what to change and I change it. This is the step where the site stops sounding like me and starts sounding like your business.',
+        title: 'One round of changes',
+        body: 'One round of changes on the words and the pictures. You say what to change and I change it.',
         get: 'The changes, done, before launch.',
       },
       {
@@ -749,7 +749,7 @@ export const en = {
       unit: 'one-off',
       cta: 'Book a free call',
       href: '/contact',
-      features: ['Words edited for you', 'Built for a phone', 'Click to call or a form', 'Live in about a week'],
+      features: ['Your words, edited', 'One page that loads fast', 'A button to call, or a form', 'Live in about a week'],
     },
     {
       id: 'new',
@@ -761,7 +761,7 @@ export const en = {
       cta: 'Book a free call',
       href: '/contact',
       featured: true,
-      features: ['Structure and words, made with you', 'Photo advice', 'Domain, hosting and SSL', 'Files and notes at the end'],
+      features: ['Pages and words, written from one call', 'Photo advice', 'Domain, hosting and SSL', 'Files and notes at the end'],
     },
     {
       id: 'redesign',
@@ -772,7 +772,7 @@ export const en = {
       from: true,
       cta: 'Book a free call',
       href: '/contact',
-      features: ['Speed and phone layout first', 'Old links sent to the new pages', 'Content checked, not rewritten'],
+      features: ['Fast on a phone, even with bad signal', 'Old links sent to the new pages', 'Your content kept, checked page by page'],
     },
   ] as Plan[],
 
@@ -790,8 +790,8 @@ export const en = {
       {
         name: 'Words and design',
         rows: [
-          { label: 'Structure and words, made with you', values: [false, true, true] },
-          { label: 'Words edited for you', values: [true, true, true] },
+          { label: 'Pages and words, written from one call', values: [false, true, true] },
+          { label: 'Your words, edited', values: [true, true, true] },
           { label: 'Photo advice', values: [false, true, false] },
           { label: 'Old links sent to the new pages', values: [false, true, true] },
         ],
@@ -811,7 +811,7 @@ export const en = {
   pricing: {
     eyebrow: 'Prices',
     title: 'What it costs',
-    lede: 'These are the starting prices. The quote you get is fixed for the work we agree. It does not grow halfway.',
+    lede: 'These are starting prices. The quote is fixed for the work we agree on, and it does not change halfway.',
     note: 'The care plan is $70 a month. Cancel any time.',
     care: { name: 'Care plan', amount: '$70', per: '/ month', blurb: 'Hosting, small changes and a check now and then.' },
     carePlan: {
