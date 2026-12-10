@@ -132,6 +132,7 @@ h1 {
 /* Sections */
 section { padding: 3.2rem 0; border-top: 1px solid var(--line); }
 .eyebrow {
+  display: inline-flex; align-items: center; width: fit-content;
   font-family: var(--display); font-size: 12px; font-weight: 700;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime-deep);
   margin-bottom: 0.6rem;
@@ -265,6 +266,13 @@ body[data-trade='plumber'] {
 }
 body[data-trade='plumber'] .kicker,
 body[data-trade='plumber'] .eyebrow { color: var(--accent-deep); background: var(--accent-soft); }
+body[data-trade='dental'] .eyebrow,
+body[data-trade='plumber'] .eyebrow,
+body[data-trade='shop'] .eyebrow { padding: 0.3rem 0.7rem; border-radius: 6px; }
+/* Prices as a work order: an accent top edge, dashed rows, blue figures. */
+body[data-trade='plumber'] .prices { border-top: 3px solid var(--accent); }
+body[data-trade='plumber'] .prices li { border-bottom-style: dashed; }
+body[data-trade='plumber'] .prices .price { color: var(--accent-deep); }
 body[data-trade='plumber'] .kicker::before,
 body[data-trade='plumber'] .trust li::before { background: var(--accent); }
 body[data-trade='plumber'] .btn,
