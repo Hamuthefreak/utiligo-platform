@@ -242,3 +242,251 @@ footer.site a { color: var(--ink); text-underline-offset: 3px; }
   section { padding: 2.6rem 0; }
   .strip .wrap { font-size: 12px; }
 }
+
+/* ==========================================================================
+   Seven trades, seven looks.
+
+   The shared rules above are the frame: paper, ink, one accent, pills, one
+   gentle rise. Each trade below changes the accent, the type pairing, the
+   shape of the hero and the way the prices are set, so a barber shop does not
+   read like a dentist and a dépanneur does not read like an electrician.
+   Nothing here adds a request: the two faces are the ones already loaded.
+   ========================================================================== */
+
+/* --- Plumber: steel blue, tight and practical ---------------------------- */
+body[data-trade='plumber'] {
+  --accent: #2f6f9e;
+  --accent-deep: #1d4f74;
+  --accent-soft: #e4eef6;
+  --paper: #f4f6f7;
+  --card: #ffffff;
+  --line: #dbe3e8;
+  --line-strong: #c2cfd7;
+}
+body[data-trade='plumber'] .kicker,
+body[data-trade='plumber'] .eyebrow { color: var(--accent-deep); background: var(--accent-soft); }
+body[data-trade='plumber'] .kicker::before,
+body[data-trade='plumber'] .trust li::before { background: var(--accent); }
+body[data-trade='plumber'] .btn,
+body[data-trade='plumber'] .strip button { background: var(--accent); color: #fff; }
+body[data-trade='plumber'] .btn:hover { background: var(--accent-deep); }
+body[data-trade='plumber'] .mark { background: var(--accent); color: #fff; }
+body[data-trade='plumber'] .quote .mark-q { color: var(--accent); }
+body[data-trade='plumber'] .place a { color: var(--accent-deep); }
+
+/* --- Barber: oxblood and cream, condensed caps, serif quotes ------------- */
+body[data-trade='barber'] {
+  --accent: #7c2f2a;
+  --accent-deep: #5c1f1b;
+  --accent-soft: #f6e7e2;
+  --paper: #f6efe3;
+  --card: #fffaf1;
+  --ink: #17120f;
+  --line: #e4d7c4;
+  --line-strong: #cdbca3;
+  --display: 'Georgia', 'Times New Roman', serif;
+  --text: 'Inter', system-ui, sans-serif;
+}
+body[data-trade='barber'] h1 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.06; }
+body[data-trade='barber'] h2 { font-weight: 700; letter-spacing: -0.015em; }
+body[data-trade='barber'] .brand b { font-family: 'Georgia', serif; letter-spacing: -0.01em; }
+body[data-trade='barber'] .brand small,
+body[data-trade='barber'] .kicker,
+body[data-trade='barber'] .eyebrow { text-transform: uppercase; letter-spacing: 0.2em; font-family: 'Inter', sans-serif; font-size: 11px; }
+body[data-trade='barber'] .kicker { background: transparent; padding: 0; color: var(--accent); }
+body[data-trade='barber'] .kicker::before { background: var(--accent); }
+body[data-trade='barber'] .btn,
+body[data-trade='barber'] .strip button { background: var(--accent); color: #fff8ef; border-radius: 6px; }
+body[data-trade='barber'] .btn:hover { background: var(--accent-deep); }
+body[data-trade='barber'] .head-call { border-radius: 6px; background: var(--ink); }
+body[data-trade='barber'] .mark { background: var(--accent); color: #fff8ef; border-radius: 50%; font-family: 'Georgia', serif; }
+body[data-trade='barber'] .hero-art img { border-radius: 4px; }
+body[data-trade='barber'] .prices { border-radius: 4px; background: transparent; border: 0; box-shadow: none; padding: 0; }
+body[data-trade='barber'] .prices li { border-bottom: 1px dotted var(--line-strong); }
+body[data-trade='barber'] .prices .name { font-family: 'Georgia', serif; font-weight: 700; }
+body[data-trade='barber'] .quote p { font-family: 'Georgia', serif; font-style: italic; font-weight: 400; }
+body[data-trade='barber'] .quote .mark-q { color: var(--accent); }
+body[data-trade='barber'] .place a { color: var(--accent-deep); }
+body[data-trade='barber'] .trust li::before { background: var(--accent); }
+body[data-trade='barber'] .call-block { background: #241a16; }
+
+/* --- Dental: pale mint, light and airy, wide tracking -------------------- */
+body[data-trade='dental'] {
+  --accent: #2f7f74;
+  --accent-deep: #1f5d55;
+  --accent-soft: #e6f3f0;
+  --paper: #f5faf8;
+  --card: #ffffff;
+  --ink: #10201d;
+  --body: #3a4a46;
+  --muted: #6b7c77;
+  --line: #dcebe6;
+  --line-strong: #c3dcd5;
+}
+body[data-trade='dental'] h1 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+body[data-trade='dental'] h2 { font-weight: 600; }
+body[data-trade='dental'] .kicker,
+body[data-trade='dental'] .eyebrow { color: var(--accent-deep); background: var(--accent-soft); letter-spacing: 0.18em; }
+body[data-trade='dental'] .kicker::before,
+body[data-trade='dental'] .trust li::before { background: var(--accent); }
+body[data-trade='dental'] .btn,
+body[data-trade='dental'] .strip button { background: var(--accent); color: #fff; }
+body[data-trade='dental'] .btn:hover { background: var(--accent-deep); }
+body[data-trade='dental'] .mark { background: var(--accent-soft); color: var(--accent-deep); border-radius: 50%; }
+body[data-trade='dental'] .hero-art img { border-radius: 28px; }
+body[data-trade='dental'] .prices { border-radius: 28px; box-shadow: none; border-color: var(--line); }
+body[data-trade='dental'] .prices .name { font-weight: 600; }
+body[data-trade='dental'] .quote { background: var(--accent-soft); }
+body[data-trade='dental'] .quote .mark-q { color: var(--accent); }
+body[data-trade='dental'] .place a { color: var(--accent-deep); }
+body[data-trade='dental'] .call-block { background: var(--accent-deep); }
+body[data-trade='dental'] .hero { padding-top: 4rem; }
+
+/* --- Dépanneur: warm red, chunky, price tags ----------------------------- */
+body[data-trade='shop'] {
+  --accent: #c8452c;
+  --accent-deep: #9c2f1b;
+  --accent-soft: #fbe8df;
+  --paper: #fbf3e6;
+  --card: #fffdf6;
+  --ink: #1b1410;
+  --line: #ecdcc6;
+  --line-strong: #d8c2a4;
+}
+body[data-trade='shop'] h1 { font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
+body[data-trade='shop'] .kicker,
+body[data-trade='shop'] .eyebrow { color: #fff; background: var(--accent); letter-spacing: 0.1em; }
+body[data-trade='shop'] .kicker::before { background: #fff; }
+body[data-trade='shop'] .trust li::before { background: var(--accent); }
+body[data-trade='shop'] .btn,
+body[data-trade='shop'] .strip button { background: var(--accent); color: #fff; }
+body[data-trade='shop'] .btn:hover { background: var(--accent-deep); }
+body[data-trade='shop'] .mark { background: var(--accent); color: #fff; border-radius: 10px; }
+body[data-trade='shop'] .prices { background: transparent; border: 0; box-shadow: none; padding: 0; }
+body[data-trade='shop'] .prices ul { display: grid; gap: 0.7rem; }
+body[data-trade='shop'] .prices li {
+  grid-template-columns: 1fr auto; padding: 0.9rem 1rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+}
+body[data-trade='shop'] .prices .price { color: var(--accent); font-size: 19px; }
+body[data-trade='shop'] .quote { background: var(--accent-soft); }
+body[data-trade='shop'] .quote .mark-q { color: var(--accent); }
+body[data-trade='shop'] .place a { color: var(--accent-deep); }
+body[data-trade='shop'] .call-block { background: var(--accent-deep); }
+
+/* --- Electrician: charcoal and safety yellow, mono labels ---------------- */
+body[data-trade='contractor'] {
+  --accent: #e0a516;
+  --accent-deep: #8a6408;
+  --accent-soft: #fdf1d2;
+  --paper: #f2f1ec;
+  --card: #fbfaf6;
+  --ink: #16181a;
+  --line: #dcdad2;
+  --line-strong: #c4c1b6;
+}
+body[data-trade='contractor'] h1 { font-weight: 800; letter-spacing: -0.05em; line-height: 0.98; text-transform: uppercase; }
+body[data-trade='contractor'] h2 { text-transform: uppercase; letter-spacing: -0.02em; }
+body[data-trade='contractor'] .kicker,
+body[data-trade='contractor'] .eyebrow,
+body[data-trade='contractor'] .brand small {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+body[data-trade='contractor'] .kicker { background: var(--ink); color: var(--accent); }
+body[data-trade='contractor'] .kicker::before { background: var(--accent); }
+body[data-trade='contractor'] .eyebrow { color: var(--accent-deep); }
+body[data-trade='contractor'] .trust li::before { background: var(--accent); }
+body[data-trade='contractor'] .btn,
+body[data-trade='contractor'] .strip button { background: var(--accent); color: var(--ink); border-radius: 8px; }
+body[data-trade='contractor'] .btn:hover { background: #f0b62a; }
+body[data-trade='contractor'] .head-call { border-radius: 8px; }
+body[data-trade='contractor'] .mark { background: var(--ink); color: var(--accent); border-radius: 8px; }
+body[data-trade='contractor'] .hero-art img { border-radius: 8px; }
+body[data-trade='contractor'] .prices { border-radius: 8px; }
+body[data-trade='contractor'] .prices .price { color: var(--accent-deep); }
+body[data-trade='contractor'] .quote .mark-q { color: var(--accent); }
+body[data-trade='contractor'] .place a { color: var(--accent-deep); }
+body[data-trade='contractor'] .call-block { background: var(--ink); }
+body[data-trade='contractor'] .call-block .btn { color: var(--ink); }
+
+/* --- Salon: sand and rose, light serif, generous space ------------------- */
+body[data-trade='salon'] {
+  --accent: #a86b6f;
+  --accent-deep: #7d4a4e;
+  --accent-soft: #f7e9e7;
+  --paper: #faf5f1;
+  --card: #fffdfb;
+  --ink: #1d1719;
+  --body: #4a4043;
+  --muted: #7d7073;
+  --line: #ecdfd9;
+  --line-strong: #d8c6bf;
+  --display: 'Georgia', 'Times New Roman', serif;
+}
+body[data-trade='salon'] h1 { font-weight: 400; letter-spacing: -0.015em; line-height: 1.08; }
+body[data-trade='salon'] h2 { font-weight: 400; letter-spacing: -0.01em; }
+body[data-trade='salon'] .brand b { font-family: 'Georgia', serif; font-weight: 400; letter-spacing: 0.01em; }
+body[data-trade='salon'] .kicker,
+body[data-trade='salon'] .eyebrow { color: var(--accent-deep); background: transparent; padding: 0; letter-spacing: 0.24em; font-size: 10.5px; }
+body[data-trade='salon'] .kicker::before { display: none; }
+body[data-trade='salon'] .trust li::before { background: var(--accent); }
+body[data-trade='salon'] .btn,
+body[data-trade='salon'] .strip button { background: var(--accent); color: #fff; }
+body[data-trade='salon'] .btn:hover { background: var(--accent-deep); }
+body[data-trade='salon'] .mark { background: var(--accent-soft); color: var(--accent-deep); border-radius: 50%; font-family: 'Georgia', serif; }
+body[data-trade='salon'] .hero-art img { border-radius: 50% 50% 24px 24px; }
+body[data-trade='salon'] .prices { background: transparent; border: 0; box-shadow: none; padding: 0; }
+body[data-trade='salon'] .prices li { border-bottom: 1px solid var(--line); padding: 1.2rem 0; }
+body[data-trade='salon'] .prices .name { font-family: 'Georgia', serif; font-weight: 400; font-size: 17px; }
+body[data-trade='salon'] .quote { background: var(--accent-soft); }
+body[data-trade='salon'] .quote p { font-family: 'Georgia', serif; font-style: italic; font-weight: 400; }
+body[data-trade='salon'] .quote .mark-q { color: var(--accent); }
+body[data-trade='salon'] .place a { color: var(--accent-deep); }
+body[data-trade='salon'] .call-block { background: #2a2023; }
+
+/* --- Restaurant: terracotta, serif, menu leaders ------------------------- */
+body[data-trade='resto'] {
+  --accent: #b4552c;
+  --accent-deep: #8a3d1c;
+  --accent-soft: #f8e9dd;
+  --paper: #fbf4e8;
+  --card: #fffcf5;
+  --ink: #1c1512;
+  --line: #ead9c4;
+  --line-strong: #d5bfa3;
+  --display: 'Georgia', 'Times New Roman', serif;
+}
+body[data-trade='resto'] h1 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.04; }
+body[data-trade='resto'] h2 { font-weight: 700; letter-spacing: -0.01em; }
+body[data-trade='resto'] .brand b { font-family: 'Georgia', serif; }
+body[data-trade='resto'] .kicker,
+body[data-trade='resto'] .eyebrow { color: var(--accent-deep); background: transparent; padding: 0; letter-spacing: 0.2em; font-size: 11px; }
+body[data-trade='resto'] .kicker::before { background: var(--accent); }
+body[data-trade='resto'] .trust li::before { background: var(--accent); }
+body[data-trade='resto'] .btn,
+body[data-trade='resto'] .strip button { background: var(--accent); color: #fff8ef; }
+body[data-trade='resto'] .btn:hover { background: var(--accent-deep); }
+body[data-trade='resto'] .mark { background: var(--accent); color: #fff8ef; border-radius: 50%; font-family: 'Georgia', serif; }
+body[data-trade='resto'] .hero-art img { border-radius: 22px 22px 6px 6px; }
+body[data-trade='resto'] .prices { background: transparent; border: 0; box-shadow: none; padding: 0; }
+body[data-trade='resto'] .prices li { border-bottom: 0; padding: 0.75rem 0; }
+body[data-trade='resto'] .prices .name { font-family: 'Georgia', serif; font-weight: 700; font-size: 17px; }
+body[data-trade='resto'] .prices .price { font-family: 'Georgia', serif; }
+body[data-trade='resto'] .quote { background: var(--accent-soft); }
+body[data-trade='resto'] .quote p { font-family: 'Georgia', serif; font-style: italic; font-weight: 400; }
+body[data-trade='resto'] .quote .mark-q { color: var(--accent); }
+body[data-trade='resto'] .place a { color: var(--accent-deep); }
+body[data-trade='resto'] .call-block { background: #2a1a13; }
+
+/* The dépanneur and the electrician put the picture first on a wide screen,
+   the clinic centres its words: three different openings, one frame. */
+@media (min-width: 860px) {
+  body[data-trade='shop'] .hero { grid-template-columns: 0.95fr 1.05fr; }
+  body[data-trade='shop'] .hero-art { order: -1; }
+  body[data-trade='dental'] .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  body[data-trade='dental'] .lede { margin-inline: auto; }
+  body[data-trade='dental'] .trust { justify-content: center; }
+  body[data-trade='dental'] .hero-art { width: min(880px, 100%); }
+  body[data-trade='contractor'] .hero { grid-template-columns: 1.1fr 0.9fr; }
+}

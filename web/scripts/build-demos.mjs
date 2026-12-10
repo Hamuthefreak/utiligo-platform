@@ -395,7 +395,7 @@ function page(d) {
 <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/demos/demo.css" />
 </head>
-<body>
+<body data-trade="${d.slug}">
 ${phoneSprite}
 
 <aside class="strip" aria-label="Démo / Demo">
