@@ -272,7 +272,7 @@ export const fr: Dict = {
     ],
     closingTitle: 'Ça commence par l’appel.',
     closingBody: 'Quinze minutes suffisent pour savoir si un nouveau site est la bonne dépense cette année.',
-    closingCta: 'Réservez un appel gratuit de 15 minutes',
+    closingCta: 'Réservez un appel',
   },
 
   /*
@@ -329,7 +329,7 @@ export const fr: Dict = {
       ],
       closingTitle: 'Envoyez-moi l’adresse de votre salon.',
       closingBody: 'Je regarde votre Instagram, votre fiche Google et votre site. Ensuite, vous avez un prix par écrit.',
-      closingCta: 'Réservez un appel gratuit de 15 minutes',
+      closingCta: 'Réservez un appel',
     },
     plumber: {
       label: 'Plombiers',
@@ -380,7 +380,7 @@ export const fr: Dict = {
       ],
       closingTitle: 'Dites-moi ce que vous réparez et où vous vous rendez.',
       closingBody: 'Une courte liste suffit. Je réponds avec un prix et une date, et vous décidez après.',
-      closingCta: 'Réservez un appel gratuit de 15 minutes',
+      closingCta: 'Réservez un appel',
     },
     depanneur: {
       label: 'Dépanneurs',
@@ -431,7 +431,7 @@ export const fr: Dict = {
       ],
       closingTitle: 'Envoyez-moi vos heures.',
       closingBody: 'C’est la première chose à corriger. Ensuite la liste de marchandise, le téléphone et les deux langues.',
-      closingCta: 'Réservez un appel gratuit de 15 minutes',
+      closingCta: 'Réservez un appel',
     },
     clinic: {
       label: 'Cliniques',
@@ -482,7 +482,7 @@ export const fr: Dict = {
       ],
       closingTitle: 'Dites-moi qui sont vos patients.',
       closingBody: 'Une clinique qui reçoit des familles et une qui reçoit des sportifs n’ont pas les mêmes mots. Quinze minutes suffisent pour trouver les vôtres.',
-      closingCta: 'Réservez un appel gratuit de 15 minutes',
+      closingCta: 'Réservez un appel',
     },
     electrician: {
       label: 'Électriciens',
@@ -533,7 +533,7 @@ export const fr: Dict = {
       ],
       closingTitle: 'Dites-moi ce que vous branchez et où vous travaillez.',
       closingBody: 'Une courte liste de travaux et les quartiers suffisent. Vous avez un prix et une date par écrit.',
-      closingCta: 'Réservez un appel gratuit de 15 minutes',
+      closingCta: 'Réservez un appel',
     },
     salon: {
       label: 'Salons',
@@ -584,7 +584,7 @@ export const fr: Dict = {
       ],
       closingTitle: 'Envoyez-moi votre Instagram et votre liste de prix.',
       closingBody: 'Je regarde le travail que vous publiez et les prix que vous chargez. Ensuite, vous avez un prix par écrit, avec une date.',
-      closingCta: 'Réservez un appel gratuit de 15 minutes',
+      closingCta: 'Réservez un appel',
     },
     restaurant: {
       label: 'Restaurants',
@@ -635,7 +635,7 @@ export const fr: Dict = {
       ],
       closingTitle: 'Envoyez-moi le menu et les heures que vous faites.',
       closingBody: 'Je lis les deux, et le site dit ce que vous servez aujourd’hui, pas ce que vous serviez en 2023.',
-      closingCta: 'Réservez un appel gratuit de 15 minutes',
+      closingCta: 'Réservez un appel',
     },
   },
 
@@ -1668,7 +1668,7 @@ export const fr: Dict = {
     errForm: 'Vérifiez les champs en surbrillance.',
     nfEyebrow: 'Erreur 404',
     nfTitle: 'Cette page s’est égarée',
-    nfBody: 'Rien ne vit à',
+    nfBody: 'Aucune page à',
     nfBody2: 'Elle a peut-être déménagé, ou le lien a une faute de frappe.',
     backHome: 'Retour à l’accueil',
     nfPrices: 'Voir les tarifs',

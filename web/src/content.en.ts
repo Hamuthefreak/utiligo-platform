@@ -288,7 +288,7 @@ export const en = {
     ],
     closingTitle: 'It starts with the call.',
     closingBody: 'Fifteen minutes is enough to know if a new site is the right spend this year.',
-    closingCta: 'Book a free 15-minute call',
+    closingCta: 'Book a free call',
   },
 
   /*
@@ -346,7 +346,7 @@ export const en = {
       ],
       closingTitle: 'Send me your shop address.',
       closingBody: 'I look at your Instagram, your Google listing and your site. Then you get a price in writing.',
-      closingCta: 'Book a free 15-minute call',
+      closingCta: 'Book a free call',
     },
     plumber: {
       label: 'Plumbers',
@@ -397,7 +397,7 @@ export const en = {
       ],
       closingTitle: 'Tell me what you fix and where you drive.',
       closingBody: 'A short list is enough. I answer with a price and a date, and you decide after that.',
-      closingCta: 'Book a free 15-minute call',
+      closingCta: 'Book a free call',
     },
     depanneur: {
       label: 'Corner shops',
@@ -448,7 +448,7 @@ export const en = {
       ],
       closingTitle: 'Send me your hours.',
       closingBody: 'That is the first thing to fix. Then the stock list, the phone number and the two languages.',
-      closingCta: 'Book a free 15-minute call',
+      closingCta: 'Book a free call',
     },
     clinic: {
       label: 'Clinics',
@@ -499,7 +499,7 @@ export const en = {
       ],
       closingTitle: 'Tell me who your patients are.',
       closingBody: 'A clinic that sees families and one that sees athletes need different words. Fifteen minutes is enough to find yours.',
-      closingCta: 'Book a free 15-minute call',
+      closingCta: 'Book a free call',
     },
     electrician: {
       label: 'Electricians',
@@ -550,7 +550,7 @@ export const en = {
       ],
       closingTitle: 'Tell me what you wire and where you work.',
       closingBody: 'A short list of jobs and the boroughs is enough. You get a price and a date in writing.',
-      closingCta: 'Book a free 15-minute call',
+      closingCta: 'Book a free call',
     },
     salon: {
       label: 'Salons',
@@ -601,7 +601,7 @@ export const en = {
       ],
       closingTitle: 'Send me your Instagram and your price list.',
       closingBody: 'I look at the work you post and the prices you charge. Then you get a price in writing, with a date.',
-      closingCta: 'Book a free 15-minute call',
+      closingCta: 'Book a free call',
     },
     restaurant: {
       label: 'Restaurants',
@@ -652,7 +652,7 @@ export const en = {
       ],
       closingTitle: 'Send me the menu and the hours you keep.',
       closingBody: 'I read both, and the site says what you serve today, not what you served in 2023.',
-      closingCta: 'Book a free 15-minute call',
+      closingCta: 'Book a free call',
     },
   },
 
