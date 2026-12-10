@@ -697,7 +697,7 @@ export function headFor(page: PageSeo): string {
   // before the script and the stylesheet ask for it.
   const heroPreload =
     page.path === '/' || page.path === '/fr'
-      ? `\n    <link rel="preload" as="image" href="/images/hero.webp?v=2" imagesrcset="/images/hero-1280.webp?v=2 1280w, /images/hero.webp?v=2 1536w" imagesizes="100vw" fetchpriority="high">`
+      ? `\n    <link rel="preload" as="image" href="/img/meadow-1280.webp" imagesrcset="/img/meadow-1280.webp 1280w, /images/hero.webp?v=2 1536w" imagesizes="100vw" fetchpriority="high">`
       : ''
 
   const locale = page.lang === 'fr' ? 'fr_CA' : 'en_CA'

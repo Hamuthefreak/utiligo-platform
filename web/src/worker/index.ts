@@ -64,7 +64,7 @@ app.all('*', async (c) => {
   // The language of the document, so a crawler and a visitor with JavaScript
   // off get the right one before React runs.
   const html = (await res.text())
-    .replace('<html lang="en">', `<html lang="${page.lang}">`)
+    .replace('<html lang="en">', `<html lang="${page.lang === 'fr' ? 'fr-CA' : 'en'}">`)
     .replace('<!--SEO-->', headFor(page))
     .replace('<!--NOSCRIPT-->', known ? plainFor(path, page.lang) : '')
     .replace('<!--BOOT-->', bootFor(page.lang))

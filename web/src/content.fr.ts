@@ -19,10 +19,11 @@ export const fr: Dict = {
   images: {
     /* ?v=2 is the sharp set. A new address is a new cache entry everywhere. */
     hero: '/images/hero.webp?v=2',
-    heroSmall: '/images/hero-1280.webp?v=2',
+    heroSmall: '/img/meadow-1280.webp',
     heroFront: '/images/hero-front.webp?v=2',
-    heroFrontSmall: '/images/hero-front-1280.webp?v=2',
+    heroFrontSmall: '/img/front-1280.webp',
     heroWork: '/images/hero-work.webp',
+    heroWorkSmall: '/img/work-640.webp',
     meadowPath: '/images/meadow-path.webp',
     loneTree: '/images/lone-tree.webp',
     street: '/images/street.webp',

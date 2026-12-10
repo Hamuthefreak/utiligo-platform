@@ -5,7 +5,7 @@
   var KEY = 'utiligo-demo-lang';
 
   function apply(lang) {
-    root.lang = lang;
+    root.lang = lang === 'fr' ? 'fr-CA' : 'en';
     var nodes = document.querySelectorAll('[data-en]');
     for (var i = 0; i < nodes.length; i++) {
       var v = nodes[i].getAttribute('data-' + lang);

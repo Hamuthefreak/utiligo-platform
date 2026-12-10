@@ -9,7 +9,7 @@ import { plainFor } from '../src/lib/plain'
 
 export function fill(template: string, page: PageSeo, plain: string): string {
   return template
-    .replace('<html lang="en">', `<html lang="${page.lang}">`)
+    .replace('<html lang="en">', `<html lang="${page.lang === 'fr' ? 'fr-CA' : 'en'}">`)
     .replace('<!--SEO-->', headFor(page))
     .replace('<!--NOSCRIPT-->', plain)
     .replace('<!--BOOT-->', bootFor(page.lang))

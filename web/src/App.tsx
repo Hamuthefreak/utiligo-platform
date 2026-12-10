@@ -157,7 +157,7 @@ export function App() {
   const title = hit ? hit.title : ui.nfTitle
 
   useEffect(() => {
-    document.documentElement.lang = lang
+    document.documentElement.lang = lang === 'fr' ? 'fr-CA' : 'en'
     document.title = title === brand.name ? `${brand.name}: ${brand.tagline}` : `${title} · ${brand.name}`
     write('lang', lang)
   }, [title, lang])

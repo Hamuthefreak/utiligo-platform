@@ -137,17 +137,23 @@ export function Hero() {
                     <span className="ml-4 flex h-6 flex-1 items-center rounded-[6px] bg-card px-3 text-[11px] text-faint ring-1 ring-inset ring-line">utiligo.ca/demos/plumber</span>
                   </div>
                   {/* A real page, not a mock: the Plomberie Bélanger demo, captured at 2x. */}
-                  <img
-                    src="/demos/plumber/hero-shot-1684.webp"
-                    srcSet="/demos/plumber/hero-shot-842.webp 842w, /demos/plumber/hero-shot-1684.webp 1684w"
-                    sizes="842px"
-                    width={1684}
-                    height={948}
-                    alt="The Plomberie Bélanger demo site: a plumber in Villeray, with prices, hours and a call button."
-                    className="block w-full"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  {/* A phone swaps this frame for the live demo, so it never
+                      needs the 1684 px capture: the media source keeps it out
+                      of the phone's download. */}
+                  <picture>
+                    <source media="(max-width: 700px)" srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+                    <img
+                      src="/demos/plumber/hero-shot-1684.webp"
+                      srcSet="/demos/plumber/hero-shot-842.webp 842w, /demos/plumber/hero-shot-1684.webp 1684w"
+                      sizes="842px"
+                      width={1684}
+                      height={948}
+                      alt="The Plomberie Bélanger demo site: a plumber in Villeray, with prices, hours and a call button."
+                      className="block w-full"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                 </div>
               </ScaledFrame>
             )}

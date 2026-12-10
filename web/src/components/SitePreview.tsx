@@ -156,7 +156,16 @@ function BrowserSite({ trade }: { trade: DemoTrade }) {
 
       {/* Nav over the painted scene, so the mock still reads at every crop */}
       <div className="relative min-h-0 flex-1 overflow-hidden">
-        <img src={images.heroWork} alt={ui.altWork} width={800} height={455} className="ambient absolute inset-0 size-full object-cover object-[52%_38%]" decoding="async" />
+        <img
+          src={images.heroWork}
+          srcSet={`${images.heroWorkSmall} 640w, ${images.heroWork} 800w`}
+          sizes="(max-width: 700px) 320px, 1200px"
+          alt={ui.altWork}
+          width={800}
+          height={455}
+          className="ambient absolute inset-0 size-full object-cover object-[52%_38%]"
+          decoding="async"
+        />
         <div aria-hidden className="absolute inset-x-0 top-0 h-[96px] bg-[linear-gradient(180deg,color-mix(in_oklab,var(--color-card)_94%,transparent),color-mix(in_oklab,var(--color-card)_60%,transparent)_58%,transparent)]" />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-10 pt-5">
           <span className="flex items-center gap-2 font-display text-[16px] font-extrabold tracking-[-0.04em] text-ink">
