@@ -82,12 +82,8 @@ const FILES = [
   '/icon-512.png',
   '/icon-maskable-512.png',
   '/apple-touch-icon.png',
-  '/images/hero.webp?v=2',
-  '/img/meadow-1280.webp',
-  '/images/hero-front.webp?v=2',
-  '/img/front-1280.webp',
-  '/images/hero-work.webp',
-  '/img/work-640.webp',
+  /* The hero scene is not precached: it is 500 KB the visitor may never draw,
+     and the hero handler below saves whichever size the screen asks for. */
   '/images/meadow-path.webp',
   '/images/lone-tree.webp',
   '/images/street.webp',
@@ -127,9 +123,13 @@ const OFFLINE_HTML = `<!doctype html>
 /* The sharp hero set. These four are always asked for from the network. */
 const HERO = new Set([
   '/images/hero.webp?v=2',
+  '/images/hero-1280.webp?v=2',
   '/img/meadow-1280.webp',
   '/images/hero-front.webp?v=2',
+  '/images/hero-front-1280.webp?v=2',
   '/img/front-1280.webp',
+  '/images/hero-work.webp',
+  '/img/work-640.webp',
 ])
 
 /* Delete every older Utiligo cache, so old files are removed, not renamed. */
