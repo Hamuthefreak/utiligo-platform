@@ -1,11 +1,11 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import type { ComponentType, ReactNode } from 'react'
 
 import { brand, setLang, ui } from './content'
 import type { Lang } from './content'
 import { langOf } from './lib/lang'
 import { startPointerGlow } from './lib/pointerGlow'
-import { match, navigate, scrollToHash, useLocation } from './lib/router'
+import { match, navigate, registerPage, scrollToHash, useLocation } from './lib/router'
 import { startSmoothScroll } from './lib/smoothScroll'
 import { read, write } from './lib/storage'
 import { ActionBar, BAR_PAGES } from './components/ActionBar'
@@ -14,20 +14,39 @@ import { NotFound } from './pages/NotFound'
 import { Footer } from './sections/Footer'
 import { Nav } from './sections/Nav'
 
-// Inner pages load on demand so the landing page ships alone.
-const page = <K extends string>(load: () => Promise<Record<K, ComponentType<{ slug?: string }>>>, name: K) => lazy(() => load().then((m) => ({ default: m[name] })))
-const PricingPage = page(() => import('./pages/PricingPage'), 'PricingPage')
-const ContactPage = page(() => import('./pages/ContactPage'), 'ContactPage')
-const ExamplesPage = page(() => import('./pages/ExamplesPage'), 'ExamplesPage')
-const FaqPage = page(() => import('./pages/FaqPage'), 'FaqPage')
-const CheckPage = page(() => import('./pages/CheckPage'), 'CheckPage')
-const OnePager = page(() => import('./pages/OnePager'), 'OnePager')
-const ProcessPage = page(() => import('./pages/ProcessPage'), 'ProcessPage')
-const GuidesPage = page(() => import('./pages/GuidesPage'), 'GuidesPage')
+/*
+  Inner pages load on demand so the landing page ships alone. A page that is
+  already in memory renders at once, with no Suspense and no retry pause: a
+  link warms its page on hover, focus or touch-start, so the click usually
+  lands on a page that is ready.
+*/
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type AnyPage = ComponentType<any>
+const cache = new Map<string, AnyPage>()
+const warmers = new Map<string, () => Promise<void>>()
+
+function page(id: string, load: () => Promise<Record<string, any>>, name: string) {
+  const warm = () => load().then((m) => void cache.set(id, m[name] as AnyPage))
+  warmers.set(id, warm)
+  return function Page(props: Record<string, unknown>) {
+    const C = cache.get(id)
+    if (!C) throw warm()
+    return <C {...props} />
+  }
+}
+
+const PricingPage = page('pricing', () => import('./pages/PricingPage'), 'PricingPage')
+const ContactPage = page('contact', () => import('./pages/ContactPage'), 'ContactPage')
+const ExamplesPage = page('examples', () => import('./pages/ExamplesPage'), 'ExamplesPage')
+const FaqPage = page('faq', () => import('./pages/FaqPage'), 'FaqPage')
+const CheckPage = page('check', () => import('./pages/CheckPage'), 'CheckPage')
+const OnePager = page('one-pager', () => import('./pages/OnePager'), 'OnePager')
+const ProcessPage = page('process', () => import('./pages/ProcessPage'), 'ProcessPage')
+const GuidesPage = page('guides', () => import('./pages/GuidesPage'), 'GuidesPage')
 // One article template; the guide id picks the words in both languages.
-const GuidePage = lazy(() => import('./pages/GuidePage').then((m) => ({ default: m.GuidePage })))
-// The three trade pages share one template but take their trade as a prop.
-const TradePage = lazy(() => import('./pages/TradePage').then((m) => ({ default: m.TradePage })))
+const GuidePage = page('guide', () => import('./pages/GuidePage'), 'GuidePage')
+// The trade pages share one template but take their trade as a prop.
+const TradePage = page('trade', () => import('./pages/TradePage'), 'TradePage')
 
 /*
   The route table. Each page exists twice: English at the root, French under
@@ -83,6 +102,29 @@ const routes: Route[] = [
   { path: '/fr/guides/comment-demander-un-avis', title: 'Demander un avis', lang: 'fr', render: () => <GuidePage id="reviews" /> },
 ]
 
+/*
+  One loader per page, so a link can warm its chunk on hover, focus or
+  touch-start. The import is cached, so asking twice costs nothing.
+*/
+const TRADE_PATH = /^\/(fr\/)?(barbers|barbiers|plumbers|plombiers|clinics|cliniques|electricians|electriciens|salons|restaurants|depanneurs)$/
+const CHUNKS: [RegExp, string][] = [
+  [TRADE_PATH, 'trade'],
+  [/^\/(fr\/)?guides\/.+$/, 'guide'],
+  [/^\/(fr\/)?guides$/, 'guides'],
+  [/^\/pricing$|^\/fr\/tarifs$/, 'pricing'],
+  [/^\/contact$|^\/fr\/contact$/, 'contact'],
+  [/^\/exemples$|^\/fr\/exemples$/, 'examples'],
+  [/^\/faq$|^\/fr\/faq$/, 'faq'],
+  [/^\/check$|^\/fr\/verification$/, 'check'],
+  [/^\/one-pager$|^\/fr\/feuillet$/, 'one-pager'],
+  [/^\/process$|^\/fr\/processus$/, 'process'],
+]
+for (const r of routes) {
+  const id = CHUNKS.find(([re]) => re.test(r.path))?.[1]
+  const warm = id ? warmers.get(id) : undefined
+  if (warm) registerPage(r.path, warm)
+}
+
 /* Read once, before any effect can write the language of the current page. */
 const storedLang = read<Lang | null>('lang', null)
 
@@ -102,6 +144,16 @@ export function App() {
   const bar = BAR_PAGES.includes(path)
   const main = useRef<HTMLElement>(null)
   const lastPath = useRef<string | null>(null)
+  /*
+    The page on screen right now. While a new page's chunk loads, this stays
+    in the frame instead of a blank box, so a slow link never looks like a
+    loading screen. The new page then fades in over 220 ms.
+  */
+  const shown = useRef<ReactNode>(null)
+  const page = hit ? hit.render() : <NotFound />
+  useEffect(() => {
+    shown.current = page
+  })
   const title = hit ? hit.title : ui.nfTitle
 
   useEffect(() => {
@@ -160,7 +212,11 @@ export function App() {
       {/* The phone action bar needs room under the footer where it shows. */}
       <div className={bar ? 'action-bar-space' : undefined}>
         <main id="main" ref={main} tabIndex={-1} className="outline-none">
-          <Suspense fallback={<div className="min-h-dvh" />}>{hit ? hit.render() : <NotFound />}</Suspense>
+          <Suspense fallback={shown.current ?? <div className="min-h-dvh" />}>
+            <div key={path} className="page-fade">
+              {page}
+            </div>
+          </Suspense>
         </main>
         <Footer />
       </div>

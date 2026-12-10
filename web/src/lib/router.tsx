@@ -13,6 +13,22 @@ import { scrollToBlock, scrollToTop } from './smoothScroll'
 
 const EVENT = 'utiligo:navigate'
 
+/*
+  Page chunks, registered once by App. A link asks for its page on hover, on
+  focus or on touch-start, so the chunk is usually in memory before the click
+  and the new page can draw at once.
+*/
+const loaders = new Map<string, () => Promise<unknown>>()
+
+export function registerPage(path: string, load: () => Promise<unknown>) {
+  loaders.set(normalise(path), load)
+}
+
+export function prefetch(href: string) {
+  const path = normalise(href.split('#')[0].split('?')[0] || '/')
+  void loaders.get(path)?.()
+}
+
 export type Location = { path: string; hash: string; search: string }
 
 function normalise(path: string) {
@@ -86,8 +102,11 @@ export function isCurrent(href: string, path: string, { exact = false } = {}) {
 
 export type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
 
-export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ href, onClick, target, ...rest }, ref) {
+export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ href, onClick, onMouseEnter, onFocus, onTouchStart, target, ...rest }, ref) {
   const internal = href.startsWith('/') || href.startsWith('#')
+  const warm = () => {
+    if (internal && target !== '_blank') prefetch(href.startsWith('#') ? window.location.pathname + href : href)
+  }
   const handle = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e)
     if (e.defaultPrevented || !internal || target === '_blank') return
@@ -95,5 +114,25 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ hre
     e.preventDefault()
     navigate(href.startsWith('#') ? window.location.pathname + href : href)
   }
-  return <a ref={ref} href={href} target={target} onClick={handle} {...rest} />
+  return (
+    <a
+      ref={ref}
+      href={href}
+      target={target}
+      onClick={handle}
+      onMouseEnter={(e) => {
+        onMouseEnter?.(e)
+        warm()
+      }}
+      onFocus={(e) => {
+        onFocus?.(e)
+        warm()
+      }}
+      onTouchStart={(e) => {
+        onTouchStart?.(e)
+        warm()
+      }}
+      {...rest}
+    />
+  )
 })

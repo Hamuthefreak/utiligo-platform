@@ -243,6 +243,27 @@
 /* Entrance and slide animations, in plain CSS. One curve, the brand one, so
    everything moves the same way it did before. */
 /*
+  A page change: the new page fades in over the paper canvas, with no white
+  flash and no overlay. The old page stays in place until the new one is
+  ready, so nothing looks like a loading screen.
+*/
+.page-fade {
+  animation: page-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-fade {
+    animation: none;
+  }
+}
+
+/*
   A view change inside the hero demo: a short fade and a 4 px rise, so the
   card reads as one surface that changed, not a new page. Under 200 ms.
 */
