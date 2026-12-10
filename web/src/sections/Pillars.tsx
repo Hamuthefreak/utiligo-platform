@@ -13,7 +13,17 @@ import { Link, withSlash } from '../lib/router'
    the build does. No result numbers: a demo cannot claim one. */
 export function Pillars() {
   return (
-    <section id="services" aria-labelledby="pillars-h" className="scroll-mt-20 py-24 sm:py-32">
+    /*
+      The hero ends in solid paper. This section starts in the same paper and
+      lets it go over 340 px, so the two meet on one colour and the page's own
+      background arrives without a line. Without this, the paper of the hero
+      met the tinted page under it on a straight edge.
+    */
+    <section
+      id="services"
+      aria-labelledby="pillars-h"
+      className="scroll-mt-20 bg-[linear-gradient(to_bottom,var(--color-paper)_0,var(--color-paper)_40px,transparent_340px)] py-24 sm:py-32"
+    >
       <Container>
         <SectionHeading id="pillars-h" eyebrow={pillars.eyebrow} title={pillars.title} lede={pillars.lede} />
         {/*
