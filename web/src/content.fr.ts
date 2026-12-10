@@ -224,7 +224,7 @@ export const fr: Dict = {
       },
       {
         title: 'Un prix par écrit',
-        body: 'Une page, un montant fixe, convenu avant le début du travail. Si le travail change, on s’entend sur un nouveau prix d’abord.',
+        body: 'Une page, un montant fixe, convenu avant le début du travail. Rien n’est facturé à l’heure. Si le travail change, on s’entend sur un nouveau prix d’abord.',
         get: 'La soumission, à garder.',
       },
       {

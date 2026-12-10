@@ -240,7 +240,7 @@ export const en = {
       },
       {
         title: 'A price in writing',
-        body: 'One page, one fixed amount, agreed before any work starts. If the job changes, we agree a new price first.',
+        body: 'One page, one fixed amount, agreed before any work starts. Nothing is billed by the hour. If the job changes, we agree a new price first.',
         get: 'The quote, to keep.',
       },
       {
