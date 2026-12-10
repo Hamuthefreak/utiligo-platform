@@ -758,12 +758,13 @@ export function bootFor(lang: 'en' | 'fr'): string {
   const prices = lang === 'fr' ? '/fr/tarifs/' : '/pricing/'
   const work = lang === 'fr' ? '/fr/exemples/' : '/exemples/'
   const labels = lang === 'fr' ? ['Contact', 'Tarifs', 'Exemples'] : ['Contact', 'Prices', 'Work']
-  const a = 'color:#2a5a12;font-weight:600'
-  return `<div style="max-width:680px;margin:0 auto;padding:40px 20px 64px;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#121511">
-      <p style="margin:0;font-size:21px;font-weight:800;letter-spacing:-.03em">utiligo.</p>
-      <p style="margin:8px 0 0">${esc(line)}</p>
-      <p style="margin:16px 0 0"><a href="mailto:hello@utiligo.ca" style="${a}">hello@utiligo.ca</a></p>
-      <p style="margin:6px 0 0"><a href="${contact}" style="${a}">${labels[0]}</a> · <a href="${prices}" style="${a}">${labels[1]}</a> · <a href="${work}" style="${a}">${labels[2]}</a></p>
+  /* Classes, not inline styles: the page's policy allows its own stylesheet
+     and refuses a style attribute, so an inline block would paint unstyled. */
+  return `<div class="boot">
+      <p class="boot-mark">utiligo.</p>
+      <p>${esc(line)}</p>
+      <p class="boot-gap"><a href="mailto:hello@utiligo.ca">hello@utiligo.ca</a></p>
+      <p class="boot-links"><a href="${contact}">${labels[0]}</a> · <a href="${prices}">${labels[1]}</a> · <a href="${work}">${labels[2]}</a></p>
     </div>`
 }
 

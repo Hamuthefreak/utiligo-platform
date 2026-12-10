@@ -2,16 +2,16 @@
 <html lang="fr-CA">
   <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" crossorigin href="/assets/index-BhFDuBsM.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CeyAkA-O.css">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#f7f3e9" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#121511" media="(prefers-color-scheme: dark)">
     <!--
-      The boot screen is inline so it paints before the stylesheet. In dark
-      mode it needs its own colours, or the first frame flashes light.
+      The boot screen is styled by .boot in styles.css, not by a style
+      attribute or a style block: the page's policy allows its own stylesheet
+      and refuses both of those, so either one would paint unstyled.
     -->
-    <style>@media (prefers-color-scheme:dark){html,body{background:#121511}#boot,#boot *{color:#f4f2ea!important;background-color:#0000!important;border-color:#2c312b!important}}</style>
     <title>Des sites web pour les barbiers de Montréal | Utiligo</title>
     <meta name="description" content="Rendez-vous qui marchent sur un téléphone, photos de vos coupes et une fiche Google qui concorde. Des sites pour les barbiers de Montréal, à partir de 1 900 $, en ligne en deux semaines.">
     <link rel="canonical" href="https://utiligo.ca/fr/barbiers/">
@@ -54,7 +54,7 @@
     <noscript><style>#boot{display:none}</style></noscript>
     <!-- Only the heading face is preloaded: the body face loads with swap. -->
     <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="/assets/index-m0N0ijmq.js"></script>
+    <script type="module" crossorigin src="/assets/index-DEBMw4Eq.js"></script>
     
   </head>
   <body>
@@ -79,11 +79,11 @@
       language; main.tsx removes it once React has drawn the real page. Inline
       styles only, so it still reads when the stylesheet is slow.
     -->
-    <div id="boot"><div style="max-width:680px;margin:0 auto;padding:40px 20px 64px;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#121511">
-      <p style="margin:0;font-size:21px;font-weight:800;letter-spacing:-.03em">utiligo.</p>
-      <p style="margin:8px 0 0">Des sites web pour les commerces de Montréal. Le plus souvent en ligne en deux semaines.</p>
-      <p style="margin:16px 0 0"><a href="mailto:hello@utiligo.ca" style="color:#2a5a12;font-weight:600">hello@utiligo.ca</a></p>
-      <p style="margin:6px 0 0"><a href="/fr/contact/" style="color:#2a5a12;font-weight:600">Contact</a> · <a href="/fr/tarifs/" style="color:#2a5a12;font-weight:600">Tarifs</a> · <a href="/fr/exemples/" style="color:#2a5a12;font-weight:600">Exemples</a></p>
+    <div id="boot"><div class="boot">
+      <p class="boot-mark">utiligo.</p>
+      <p>Des sites web pour les commerces de Montréal. Le plus souvent en ligne en deux semaines.</p>
+      <p class="boot-gap"><a href="mailto:hello@utiligo.ca">hello@utiligo.ca</a></p>
+      <p class="boot-links"><a href="/fr/contact/">Contact</a> · <a href="/fr/tarifs/">Tarifs</a> · <a href="/fr/exemples/">Exemples</a></p>
     </div></div>
     <div id="root"></div>
   </body>

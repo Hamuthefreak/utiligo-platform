@@ -486,6 +486,39 @@
   }
 
   /*
+    The first paint, before React draws: real words in the page's own type and
+    colours, so the first frame is the site and not raw text. It is a class,
+    not a style attribute, because the page's policy refuses those.
+  */
+  .boot {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 64px;
+    font: 16px/1.6 var(--font-sans);
+    color: var(--color-ink);
+  }
+  .boot p {
+    margin: 8px 0 0;
+  }
+  .boot .boot-mark {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .boot .boot-gap {
+    margin-top: 16px;
+  }
+  .boot .boot-links {
+    margin-top: 6px;
+  }
+  .boot a {
+    color: var(--color-leaf-deep);
+    font-weight: 600;
+  }
+
+  /*
     A soft light under the pointer, and a lit 1 px edge that fades in as the
     pointer enters. Both follow the pointer through --mx/--my, set by
     lib/pointerGlow.ts. Only a mouse sees them, and never with less motion.

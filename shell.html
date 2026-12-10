@@ -7,10 +7,10 @@
     <meta name="theme-color" content="#f7f3e9" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#121511" media="(prefers-color-scheme: dark)">
     <!--
-      The boot screen is inline so it paints before the stylesheet. In dark
-      mode it needs its own colours, or the first frame flashes light.
+      The boot screen is styled by .boot in styles.css, not by a style
+      attribute or a style block: the page's policy allows its own stylesheet
+      and refuses both of those, so either one would paint unstyled.
     -->
-    <style>@media (prefers-color-scheme:dark){html,body{background:#121511}#boot,#boot *{color:#f4f2ea!important;background-color:#0000!important;border-color:#2c312b!important}}</style>
     <!--SEO-->
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,8 +27,8 @@
     <noscript><style>#boot{display:none}</style></noscript>
     <!-- Only the heading face is preloaded: the body face loads with swap. -->
     <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="/assets/index-m0N0ijmq.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BhFDuBsM.css">
+    <script type="module" crossorigin src="/assets/index-DEBMw4Eq.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CeyAkA-O.css">
   </head>
   <body>
     <noscript><div id="nojs"><!--NOSCRIPT--></div></noscript>
