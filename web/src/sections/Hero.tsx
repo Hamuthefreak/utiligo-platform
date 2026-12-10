@@ -176,7 +176,9 @@ export function Hero() {
           fetchPriority="low"
           decoding="async"
         />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[170px] z-20 h-[260px] bg-[linear-gradient(to_top,rgb(26_48_10/0.62),rgb(26_48_10/0.2)_55%,transparent)]" />
+        {/* A soft band under the words. It fades at both ends: a band that ends
+            on a solid stop draws the straight line it was meant to hide. */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[170px] z-20 h-[260px] bg-[linear-gradient(to_bottom,rgb(26_48_10/0)_0%,rgb(26_48_10/0.5)_34%,rgb(26_48_10/0.62)_62%,rgb(26_48_10/0.24)_86%,rgb(26_48_10/0)_100%)]" />
         {/*
           The meadow passes into the paper. The picture itself is feathered by
           .hero-meadow's mask, and this gradient lays the section's own colour
@@ -185,7 +187,7 @@ export function Hero() {
         */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[240px] bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,color-mix(in_oklab,var(--color-paper)_30%,transparent)_32%,color-mix(in_oklab,var(--color-paper)_64%,transparent)_60%,color-mix(in_oklab,var(--color-paper)_92%,transparent)_76%,var(--color-paper)_84%,var(--color-paper)_100%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[240px] bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,color-mix(in_oklab,var(--color-paper)_30%,transparent)_32%,color-mix(in_oklab,var(--color-paper)_64%,transparent)_58%,color-mix(in_oklab,var(--color-paper)_94%,transparent)_74%,var(--color-paper)_84%,rgb(18_21_17/0)_100%)]"
         />
 
         {/* Logos on the grass */}
