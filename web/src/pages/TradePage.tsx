@@ -10,6 +10,7 @@ import { SectionHeading } from '../components/SectionHeading'
 import { getLang, trades, ui } from '../content'
 import { cx } from '../lib/cx'
 import { money } from '../lib/money'
+import { withSlash } from '../lib/router'
 import { tradePicture } from '../lib/pictures'
 
 /*
@@ -76,7 +77,7 @@ export function TradePage({ trade }: { trade: TradeId }) {
         {/* The one demo built for this trade. A full page load: it is its own site. */}
         <Reveal className="mt-6">
           <a
-            href={t.demo}
+            href={withSlash(t.demo)}
             className="group flex min-h-11 items-center gap-4 rounded-[var(--radius-card)] border border-line bg-wash px-6 py-5 transition-colors hover:border-line-strong hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
           >
             <span className="min-w-0 flex-1">

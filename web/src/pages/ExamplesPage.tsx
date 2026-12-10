@@ -8,7 +8,7 @@ import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
 import { exemples, trades, ui } from '../content'
 import { cx } from '../lib/cx'
-import { Link } from '../lib/router'
+import { Link, withSlash } from '../lib/router'
 
 /*
   All six demo sites in one place. The filter row is a group of pressed
@@ -57,7 +57,7 @@ export function ExamplesPage() {
             <li key={d.id} className="panel h-full">
               <Reveal delay={i * 0.08} className="h-full">
               <a
-                href={d.demo}
+                href={withSlash(d.demo)}
                 data-glow
                 className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-card shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-brand)] hover:-translate-y-1 hover:border-line-strong hover:shadow-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
               >
