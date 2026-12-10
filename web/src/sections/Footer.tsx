@@ -6,7 +6,13 @@ import { Link } from '../lib/router'
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-transparent pb-10 pt-16">
+    <footer className="relative bg-transparent pb-10 pt-16">
+      {/* A rule that fades at both ends: it marks the start of the footer
+          without drawing a straight edge from side to side. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--color-line-strong)_16%,var(--color-line-strong)_84%,transparent)]"
+      />
       <Container>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,0.65fr)] lg:gap-8">
           <div className="max-w-[340px]">
@@ -37,7 +43,11 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <div className="mt-14 flex flex-col justify-between gap-1 border-t border-line pt-6 sm:items-center text-[15px] text-faint sm:flex-row">
+        <div className="relative mt-14 flex flex-col justify-between gap-1 pt-6 sm:items-center text-[15px] text-faint sm:flex-row">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--color-line)_22%,var(--color-line)_78%,transparent)]"
+          />
           <p>{footer.legal}</p>
           <a href={`mailto:${brand.email}`} className="inline-flex min-h-11 min-w-11 items-center self-start rounded-[6px] transition-colors hover:text-leaf focus-visible:outline-2 focus-visible:outline-leaf">
             {brand.email}

@@ -211,14 +211,15 @@
     background-attachment: fixed, fixed, fixed, fixed, scroll;
   }
 
-  /* The inner-page sky, in its dusk colours. */
+  /* The inner-page sky, in its dusk colours. It gives way to the paper of
+     the page through mixed tints, so no straight edge shows where it ends. */
   .page-header-sky {
     background-image: linear-gradient(
       180deg,
       #0d1216 0%,
-      #101614 calc(100% - 240px),
-      rgb(16 22 20 / 0.55) calc(100% - 96px),
-      rgb(16 22 20 / 0) 100%
+      color-mix(in oklab, #0d1216 76%, var(--color-paper)) calc(100% - 340px),
+      color-mix(in oklab, #0d1216 34%, var(--color-paper)) calc(100% - 130px),
+      rgb(18 21 17 / 0) 100%
     );
   }
 
@@ -469,17 +470,18 @@
   }
 
   /*
-    The inner-page sky. It thins out over the last 160 px instead of ending on
-    a flat line, so the paper of the page below reads as the same surface.
-    Nothing is painted at the very bottom: the page shows through.
+    The inner-page sky. It does not stop: it walks down through tints mixed
+    with the page's own paper, then lets the page show through, so the join
+    carries colour and grain and no straight edge appears anywhere.
   */
   .page-header-sky {
     background-image: linear-gradient(
       180deg,
       #b8d5ec 0%,
-      #d9e7ef calc(100% - 240px),
-      rgb(217 231 239 / 0.55) calc(100% - 96px),
-      rgb(217 231 239 / 0) 100%
+      color-mix(in oklab, #b8d5ec 74%, var(--color-paper)) calc(100% - 360px),
+      color-mix(in oklab, #b8d5ec 36%, var(--color-paper)) calc(100% - 160px),
+      color-mix(in oklab, #b8d5ec 12%, var(--color-paper)) calc(100% - 48px),
+      rgb(247 243 233 / 0) 100%
     );
   }
 
