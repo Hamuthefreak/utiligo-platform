@@ -1,71 +1,58 @@
 /*
   Utiligo service worker.
 
-  One versioned cache. Bump CACHE when the shell changes: every older Utiligo
-  cache is deleted, first on install and again on activate, so a phone never
-  keeps an old picture next to the new one.
+  One versioned cache. Bump CACHE when the shell changes: the old cache is
+  deleted on activate, so a phone never keeps a stale copy for long.
 
   Pages are network first: while the phone has signal the visitor always gets
-  the fresh page, and the cache is only a fallback. The four hero pictures are
-  network first too, and asked for with `cache: "reload"`, so the sharp set
-  wins even while the worker is replacing the old cache. Other files are
+  the fresh page, and the cache is only a fallback. Images and other files are
   cached first and refreshed in the background.
 
   Never cached: anything that is not a GET, the contact form's data, /api/*,
   and the host's analytics (the Cloudflare beacon and /cdn-cgi/*).
 */
-const CACHE = 'utiligo-v20'
-const PREFIX = 'utiligo-'
+const CACHE = 'utiligo-v16'
 
 const PAGES = [
   '/',
-  '/pricing/',
-  '/exemples/',
-  '/faq/',
-  '/check/',
-  '/contact/',
-  '/fr/',
-  '/fr/tarifs/',
-  '/fr/exemples/',
-  '/fr/faq/',
-  '/fr/verification/',
-  '/fr/contact/',
-  '/one-pager/',
-  '/fr/feuillet/',
-  '/process/',
-  '/barbers/',
-  '/plumbers/',
-  '/clinics/',
-  '/electricians/',
-  '/salons/',
-  '/restaurants/',
-  '/depanneurs/',
-  '/fr/electriciens/',
-  '/fr/salons/',
-  '/fr/restaurants/',
-  '/fr/depanneurs/',
-  '/fr/processus/',
-  '/fr/barbiers/',
-  '/fr/plombiers/',
-  '/fr/cliniques/',
-  '/guides/',
-  '/guides/website-for-a-barbershop/',
-  '/guides/getting-more-calls/',
-  '/guides/website-cost-montreal/',
-  '/guides/google-maps-for-local-business/',
-  '/guides/instagram-or-website/',
-  '/guides/how-to-ask-for-reviews/',
-  '/fr/guides/',
-  '/fr/guides/site-pour-un-barbier/',
-  '/fr/guides/plus-d-appels/',
-  '/fr/guides/prix-site-web-montreal/',
-  '/fr/guides/google-maps/',
-  '/fr/guides/instagram-ou-site-web/',
-  '/fr/guides/comment-demander-un-avis/',
-  '/demos/resto/',
-  '/demos/contractor/',
-  '/demos/salon/',
-  '/demos/plumber/',
+  '/pricing',
+  '/exemples',
+  '/faq',
+  '/check',
+  '/contact',
+  '/fr',
+  '/fr/tarifs',
+  '/fr/exemples',
+  '/fr/faq',
+  '/fr/verification',
+  '/fr/contact',
+  '/one-pager',
+  '/fr/feuillet',
+  '/process',
+  '/barbers',
+  '/plumbers',
+  '/clinics',
+  '/electricians',
+  '/salons',
+  '/restaurants',
+  '/fr/electriciens',
+  '/fr/salons',
+  '/fr/restaurants',
+  '/fr/processus',
+  '/fr/barbiers',
+  '/fr/plombiers',
+  '/fr/cliniques',
+  '/guides',
+  '/guides/website-for-a-barbershop',
+  '/guides/getting-more-calls',
+  '/guides/website-cost-montreal',
+  '/fr/guides',
+  '/fr/guides/site-pour-un-barbier',
+  '/fr/guides/plus-d-appels',
+  '/fr/guides/prix-site-web-montreal',
+  '/demos/resto',
+  '/demos/contractor',
+  '/demos/salon',
 ]
 
 const FILES = [
@@ -77,13 +64,16 @@ const FILES = [
   '/favicon-32.png',
   '/icon-16.png',
   '/icon-48.png',
-  '/brand/mark-96.png',
+  '/brand/mark-512.png',
   '/icon-192.png',
   '/icon-512.png',
   '/icon-maskable-512.png',
   '/apple-touch-icon.png',
-  /* The hero scene is not precached: it is 500 KB the visitor may never draw,
-     and the hero handler below saves whichever size the screen asks for. */
+  '/images/hero.webp',
+  '/images/hero-1280.webp',
+  '/images/hero-front.webp',
+  '/images/hero-front-1280.webp',
+  '/images/hero-work.webp',
   '/images/meadow-path.webp',
   '/images/lone-tree.webp',
   '/images/street.webp',
@@ -120,24 +110,6 @@ const OFFLINE_HTML = `<!doctype html>
 <p class="fr" lang="fr">${OFFLINE_TEXT.fr} Revenez au site quand le réseau revient.</p>
 <p><a href="/">utiligo.ca</a></p></main></body></html>`
 
-/* The sharp hero set. These four are always asked for from the network. */
-const HERO = new Set([
-  '/images/hero.webp?v=2',
-  '/images/hero-1280.webp?v=2',
-  '/img/meadow-1280.webp',
-  '/images/hero-front.webp?v=2',
-  '/images/hero-front-1280.webp?v=2',
-  '/img/front-1280.webp',
-  '/images/hero-work.webp',
-  '/img/work-640.webp',
-])
-
-/* Delete every older Utiligo cache, so old files are removed, not renamed. */
-async function dropOldCaches() {
-  const keys = await caches.keys()
-  await Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k)))
-}
-
 /* The hashed JS and CSS files, listed by scripts/postbuild.mjs. */
 async function precacheAssets(cache) {
   try {
@@ -165,13 +137,7 @@ async function precache() {
 }
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    (async () => {
-      await dropOldCaches()
-      await precache()
-      await self.skipWaiting()
-    })(),
-  )
+  event.waitUntil(precache().then(() => self.skipWaiting()))
 })
 
 self.addEventListener('activate', (event) => {
@@ -211,22 +177,6 @@ async function page(request, url) {
   }
 }
 
-/*
-  A hero picture: the network first, with the HTTP cache skipped, so a new
-  file always wins. The saved copy is only for a visitor with no signal.
-*/
-async function heroAsset(request) {
-  const cache = await caches.open(CACHE)
-  try {
-    const fresh = await fetch(request, { cache: 'reload' })
-    if (fresh && fresh.ok) cache.put(request, fresh.clone())
-    return fresh
-  } catch {
-    const cached = await cache.match(request)
-    return cached || new Response('', { status: 504, statusText: 'Offline' })
-  }
-}
-
 async function asset(request) {
   const cache = await caches.open(CACHE)
   const cached = await cache.match(request)
@@ -253,11 +203,6 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(page(request, url))
-    return
-  }
-
-  if (HERO.has(url.pathname + url.search)) {
-    event.respondWith(heroAsset(request))
     return
   }
 
