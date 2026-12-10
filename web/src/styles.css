@@ -653,6 +653,16 @@
     mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), rgb(0 0 0 / 0) 100%);
   }
 
+  /*
+    The near hills stand in front of the demo window. They feather only at the
+    very bottom: a longer fade would turn them see-through over the window and
+    ghost its buttons.
+  */
+  .hero-front {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), rgb(0 0 0 / 0) 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), rgb(0 0 0 / 0) 100%);
+  }
+
   /* Slow breathing on the painted scenes. Nothing jumps; nothing blocks a tap. */
   .ambient {
     animation: ambient-drift 28s ease-in-out infinite alternate;

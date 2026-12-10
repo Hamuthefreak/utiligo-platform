@@ -171,7 +171,7 @@ export function Hero() {
           aria-hidden
           width={1536}
           height={1024}
-          className="hero-meadow pointer-events-none absolute left-1/2 z-20 max-w-none -translate-x-1/2 select-none"
+          className="hero-meadow hero-front pointer-events-none absolute left-1/2 z-20 max-w-none -translate-x-1/2 select-none"
           style={{ width: 'var(--scene-w)', top: `calc(var(--ridge) - var(--scene-w) * ${RIDGE_AT})` }}
           fetchPriority="low"
           decoding="async"
