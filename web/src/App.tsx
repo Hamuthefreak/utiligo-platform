@@ -6,7 +6,7 @@ import type { Lang } from './content'
 import { langOf } from './lib/lang'
 import { startPointerGlow } from './lib/pointerGlow'
 import { syncHead } from './lib/seo'
-import { match, navigate, registerPage, scrollToHash, useLocation } from './lib/router'
+import { match, navigate, prefetch, registerPage, scrollToHash, useLocation } from './lib/router'
 import { startSmoothScroll } from './lib/smoothScroll'
 import { read, write } from './lib/storage'
 import { ActionBar, BAR_PAGES } from './components/ActionBar'
@@ -164,6 +164,19 @@ export function App() {
     syncHead(path)
     write('lang', lang)
   }, [title, lang, path])
+
+  /*
+    Fetch the pages in the menu while the browser is idle, so a tap lands on a
+    page that is already in memory. A ready page is what lets the router fade
+    from one page to the next; the first menu page of a visit fades too.
+  */
+  useEffect(() => {
+    const warm = () =>
+      document.querySelectorAll<HTMLAnchorElement>('header a[href^="/"], nav a[href^="/"]').forEach((a) => prefetch(a.getAttribute('href') ?? ''))
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
+    if (idle) idle(warm, { timeout: 2500 })
+    else setTimeout(warm, 1500)
+  }, [])
 
   // Smooth scroll (mouse only, never with less motion) and the pointer light
   // on cards. Both are one setup for the whole page.
