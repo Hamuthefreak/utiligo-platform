@@ -72,9 +72,11 @@ export function ActionBar({ path }: { path: string | null }) {
             {ui.barPrices}
           </Button>
         )}
-        <Button href={ui.contactHref} size="md" arrow className="min-w-0 flex-1 px-3">
-          {ui.callShort}
-        </Button>
+        {onContact ? null : (
+          <Button href={ui.contactHref} size="md" arrow className="min-w-0 flex-1 px-3">
+            {ui.callShort}
+          </Button>
+        )}
       </nav>
     </div>
   )
