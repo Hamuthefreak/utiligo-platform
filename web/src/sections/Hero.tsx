@@ -14,9 +14,10 @@ import { clients, hero, images, ui } from '../content'
     --mock-w   mock width          --scene-w  illustration width
     --ridge    where the hills cut the mock, from its top edge
 
-  The window is real: it scrolls inside its own frame (see .window-scroll in
-  styles.css) and its controls take clicks. The hill band in front of it and
-  the fade below it pass clicks through, so nothing hides the window.
+  The window is real: its controls take clicks, and its links change the view
+  inside the frame. It never scrolls itself, so the wheel and the finger over
+  it always move the page. The hill band in front of it and the fade below it
+  pass clicks through, so nothing hides the window.
 */
 const RIDGE_AT = 612 / 1536 // ridge height in the illustration, as a fraction of its width
 
@@ -85,7 +86,7 @@ export function Hero() {
 
         <div className="relative z-10 mx-auto" style={{ width: 'var(--mock-w)' }}>
           <div className="rise-in rounded-[14px] shadow-mock ring-1 ring-black/5" style={{ ['--rise' as string]: '60px', ['--rise-delay' as string]: '0.25s', ['--rise-dur' as string]: '1.1s' }}>
-            <ScaledFrame width={1200} height={720} label="Wireframe of a small business website" interactiveFrom={0} scrollable>
+            <ScaledFrame width={1200} height={720} label="Wireframe of a small business website" interactiveFrom={0}>
               <SitePreview />
             </ScaledFrame>
           </div>

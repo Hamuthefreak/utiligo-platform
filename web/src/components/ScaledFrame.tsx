@@ -9,9 +9,8 @@ import { cx } from '../lib/cx'
   width. Below `interactiveFrom` px the content is inert (a picture of the
   product), because scaled controls would be too small to tap.
 
-  `scrollable` is for the hero window: the content keeps its own scroll
-  inside the frame (see .window-scroll in styles.css) and stays usable at
-  every width, phones included.
+  The frame never scrolls. Its content is laid out to fit the frame exactly,
+  so the wheel and the finger over it always move the real page.
 */
 export function ScaledFrame({
   width,
@@ -19,7 +18,6 @@ export function ScaledFrame({
   children,
   className,
   interactiveFrom = 640,
-  scrollable = false,
   label,
 }: {
   width: number
@@ -27,7 +25,6 @@ export function ScaledFrame({
   children: ReactNode
   className?: string
   interactiveFrom?: number
-  scrollable?: boolean
   label: string
 }) {
   const box = useRef<HTMLDivElement>(null)
@@ -44,13 +41,11 @@ export function ScaledFrame({
     ro.observe(el)
     return () => ro.disconnect()
   }, [width])
-  const inert = !scrollable && w < interactiveFrom
+  const inert = w < interactiveFrom
   return (
     <div ref={box} className={cx('relative w-full', className)} style={{ height: height * scale }} role="group" aria-label={label}>
       <div className="absolute left-0 top-0 origin-top-left" style={{ width, height, transform: `scale(${scale})` }} inert={inert} aria-hidden={inert || undefined}>
-        {/* The smooth scroller keeps its hands off this window: the wheel
-            scrolls the frame first, then the page (see .window-scroll). */}
-        {scrollable ? <div className="window-scroll h-full" data-lenis-prevent>{children}</div> : children}
+        {children}
       </div>
     </div>
   )

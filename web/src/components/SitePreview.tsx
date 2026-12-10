@@ -1,8 +1,6 @@
 import { ArrowRight, Phone } from 'lucide-react'
-import { useState } from 'react'
 
 import { images, ui } from '../content'
-import { cx } from '../lib/cx'
 
 /*
   Placeholder shown where the template had its product screenshot: a wireframe
@@ -55,10 +53,8 @@ function PhoneSite({ word, kicker, action, image }: { word: string; kicker: stri
 }
 
 function BrowserSite() {
-  const [picked, setPicked] = useState(0)
-  const chosen = ui.mockSection.items[picked]
   return (
-    <div className="flex w-[1200px] flex-col rounded-[18px] bg-card text-left text-[13px] text-body">
+    <div className="flex h-[720px] w-[1200px] flex-col overflow-hidden rounded-[18px] bg-card text-left text-[13px] text-body">
       {/* Browser chrome */}
       <div className="flex h-11 shrink-0 items-center gap-2 border-b border-line bg-wash px-4">
         <span className="round size-2.5 rounded-full bg-[#d9dcd6]" aria-hidden />
@@ -68,7 +64,7 @@ function BrowserSite() {
       </div>
 
       {/* Nav over the painted scene, so the mock still reads at every crop */}
-      <div className="relative h-[676px] shrink-0 overflow-hidden">
+      <div className="relative min-h-0 flex-1 overflow-hidden">
         <img src={images.heroWork} alt={ui.altWork} width={800} height={455} className="ambient absolute inset-0 size-full object-cover object-[52%_38%]" decoding="async" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-[96px] bg-[linear-gradient(180deg,rgb(252_250_244/0.94),rgb(252_250_244/0.6)_58%,transparent)]" />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-10 pt-5">
@@ -102,33 +98,6 @@ function BrowserSite() {
         </div>
       </div>
 
-      {/* Below the fold of the frame. Real buttons: a click does its work
-          inside the window and nowhere else on the page. */}
-      <div className="shrink-0 border-t border-line bg-wash px-10 py-8">
-        <p className="font-display text-[20px] font-bold tracking-[-0.04em] text-ink">{ui.mockSection.title}</p>
-        <p className="mt-1 text-[12px] text-body">{ui.mockSection.hint}</p>
-        <div className="mt-4 flex gap-3">
-          {ui.mockSection.items.map((s, i) => (
-            <button
-              key={s.name}
-              type="button"
-              onClick={() => setPicked(i)}
-              aria-pressed={picked === i}
-              className={cx(
-                'round flex-1 rounded-[12px] border px-4 py-3 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf',
-                picked === i ? 'border-leaf bg-lime-soft' : 'border-line bg-card hover:bg-wash active:bg-wash-2',
-              )}
-            >
-              <span className="block font-display text-[13px] font-semibold text-ink">{s.name}</span>
-              <span className="block text-[11.5px] text-body">{s.price}</span>
-            </button>
-          ))}
-        </div>
-        <p className="mt-4 inline-flex items-center gap-2 text-[11.5px] font-medium text-ink" aria-live="polite">
-          <span className="round size-1.5 rounded-full bg-leaf" aria-hidden />
-          {chosen.name} — {chosen.price}
-        </p>
-      </div>
     </div>
   )
 }

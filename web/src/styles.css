@@ -242,30 +242,6 @@
 
 /* Entrance and slide animations, in plain CSS. One curve, the brand one, so
    everything moves the same way it did before. */
-/*
-  The hero window scrolls inside its own frame. With a mouse, the page must
-  not move while the pointer is over the window, so the scroll stops at the
-  frame's end (contain). On touch, the page takes the gesture back once the
-  window reaches its end, which gives a short scroll of the window first.
-*/
-.window-scroll {
-  overflow-y: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.window-scroll::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .window-scroll {
-    overscroll-behavior-y: contain;
-  }
-}
-
 @keyframes rise-in {
   from { opacity: 0; transform: translate3d(0, var(--rise, 16px), 0); }
   to { opacity: 1; transform: none; }
