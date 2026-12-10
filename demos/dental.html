@@ -1,172 +1,187 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-title-en="Clinique Dentaire Villeray — demo site by Utiligo" data-title-fr="Clinique Dentaire Villeray — site de démonstration par Utiligo" data-desc-en="Demo site: a dental clinic in Villeray, Montreal. Services, prices, hours and how to book. Made by Utiligo." data-desc-fr="Site démo : une clinique dentaire à Villeray, Montréal. Services, prix, heures et rendez-vous. Fait par Utiligo.">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Clinique Dentaire Villeray — demo site by Utiligo</title>
-<meta name="description" content="Demo site: a dental clinic in Villeray, Montreal. Services, hours and how to request an appointment. Made by Utiligo." />
-<link rel="canonical" href="https://utiligo.ca/demos/dental" />
+<title>Clinique Dentaire Villeray — démo Utiligo</title>
+<meta name="description" content="Site démo : une clinique dentaire à Villeray, Montréal. Services, prix, heures et rendez-vous. Fait par Utiligo." />
+<link rel="canonical" href="https://utiligo.ca/demos/dental/" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#f7f3e9" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121511" media="(prefers-color-scheme: dark)" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Clinique Dentaire Villeray — demo site by Utiligo" />
-<meta property="og:description" content="A demo dental clinic site: services, hours and appointment requests. Made by Utiligo, Montreal." />
-<meta property="og:image" content="https://utiligo.ca/share/demo-dental.png" />
+<meta property="og:site_name" content="Utiligo" />
+<meta property="og:locale" content="en_CA" />
+<meta property="og:locale:alternate" content="fr_CA" />
+<meta property="og:url" content="https://utiligo.ca/demos/dental/" />
+<meta property="og:title" content="Clinique Dentaire Villeray — démo Utiligo" />
+<meta property="og:description" content="Site démo : une clinique dentaire à Villeray, Montréal. Services, prix, heures et rendez-vous. Fait par Utiligo." />
+<meta property="og:image" content="https://utiligo.ca/share/demo-dental.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Clinique Dentaire Villeray — Dentistry · Villeray" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://utiligo.ca/share/demo-dental.png" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<style>
-  :root{
-    --ink:#0e2028; --body:#33474f; --teal:#0b6b63; --teal-deep:#075049; --mint:#e9f4f2;
-    --line:#d7e3e1; --white:#ffffff; --soft:#f5faf9;
-    --sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-    --serif:'Iowan Old Style',Georgia,serif;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--white);color:var(--body);font:16px/1.65 var(--sans)}
-  img{max-width:100%;display:block}
-  .wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
-  .strip{background:var(--mint);color:var(--teal-deep);font-size:12.5px;border-bottom:1px solid var(--line)}
-  .strip .wrap{display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:40px;flex-wrap:wrap}
-  .strip a{color:var(--teal-deep);text-underline-offset:3px}
-  header.site{background:var(--white);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:76px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink)}
-  .brand b{font-size:17px;letter-spacing:-.01em;line-height:1.15;display:block}
-  .brand small{display:block;font-size:11.5px;color:var(--body);letter-spacing:.04em}
-  .dot{width:34px;height:34px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;flex:none}
-  nav.top{display:flex;gap:1.25rem;font-size:14px}
-  nav.top a{color:var(--body);text-decoration:none;padding:.25rem 0;border-bottom:2px solid transparent}
-  nav.top a:hover,nav.top a:focus-visible{color:var(--teal);border-color:var(--teal)}
-  .hero{display:grid;gap:2rem;padding:2.5rem 0 3rem}
-  .tag{display:inline-block;background:var(--mint);color:var(--teal-deep);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .7rem;border-radius:999px;margin-bottom:1rem}
-  h1{font-size:clamp(2rem,6.4vw,3.2rem);line-height:1.08;letter-spacing:-.03em;color:var(--ink);margin:0 0 1rem;font-weight:700}
-  .lede{font-family:var(--serif);font-size:1.15rem;line-height:1.55;max-width:36ch;margin:0 0 1.5rem;color:var(--body)}
-  .cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:.95rem 1.5rem;border-radius:999px}
-  .cta:hover,.cta:focus-visible{background:var(--teal-deep)}
-  .hero figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
-  .hero figure img{width:100%;height:auto;aspect-ratio:560/454;object-fit:cover}
-  .hero figcaption{font-size:12px;color:var(--body);padding:.6rem .9rem;background:var(--soft)}
-  section{padding:2.75rem 0;border-top:1px solid var(--line)}
-  h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.02em;color:var(--ink);margin:0 0 1.25rem}
-  .grid{display:grid;gap:1rem}
-  .split{display:grid;gap:2rem}
-  .card{border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.2rem;background:var(--white)}
-  .card h3{margin:0 0 .35rem;font-size:16px;color:var(--ink)}
-  .card p{margin:0;font-size:14.5px}
-  .card .price{display:inline-block;margin-top:.6rem;font-size:13px;font-weight:600;color:var(--teal-deep);background:var(--mint);padding:.2rem .55rem;border-radius:6px}
-  table{width:100%;border-collapse:collapse;font-size:15px}
-  th,td{text-align:left;padding:.6rem 0;border-bottom:1px solid var(--line)}
-  td:last-child{text-align:right;white-space:nowrap}
-  .note{font-size:13px;color:var(--body);margin-top:.8rem}
-  .map{border:1px solid var(--line);border-radius:14px;min-height:190px;background:
-    linear-gradient(90deg,transparent 49.6%,#cfe0dd 49.6% 50.4%,transparent 50.4%),
-    linear-gradient(0deg,transparent 49.6%,#cfe0dd 49.6% 50.4%,transparent 50.4%),
-    var(--soft);
-    background-size:64px 64px,64px 64px,auto;
-    display:grid;place-items:center;padding:1rem;text-align:center}
-  .map p{margin:0;font-size:13px;background:#fff;border:1px solid var(--line);padding:.45rem .75rem;border-radius:8px}
-  .visit p{margin:.3rem 0}
-  .visit a{color:var(--teal-deep);text-underline-offset:3px}
-  footer.site{background:var(--soft);border-top:1px solid var(--line);padding:2rem 0;font-size:13.5px}
-  footer.site .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:center}
-  footer.site a{color:var(--teal-deep);text-underline-offset:3px}
-  :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-  @media(min-width:760px){
-    .hero{grid-template-columns:1fr 1fr;align-items:center;padding:4rem 0 4.5rem;gap:3rem}
-    .grid.two{grid-template-columns:1fr 1fr}
-    .grid.four{grid-template-columns:repeat(2,1fr)}
-    .split{grid-template-columns:1fr 1fr;gap:3rem}
-  }
-  @media(min-width:1000px){.grid.four{grid-template-columns:repeat(4,1fr)}}
-</style>
+<meta name="twitter:image" content="https://utiligo.ca/share/demo-dental.jpg" />
+<meta name="twitter:image:alt" content="Clinique Dentaire Villeray — Dentistry · Villeray" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/demos/demo.css" />
 </head>
 <body>
-<div class="strip"><div class="wrap"><span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span><a href="/">Back to Utiligo</a></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ph" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol></svg>
 
-<header class="site">
+<aside class="strip" aria-label="Démo / Demo">
+  <div class="wrap">
+    <span><span data-en="Demo site made by Utiligo" data-fr="Site de démonstration fait par Utiligo">Demo site made by Utiligo</span></span>
+    <span class="tools">
+      <button type="button" data-lang-toggle aria-label="Lire ce site en français">FR</button>
+      <a href="/" data-home><span data-en="Back to Utiligo" data-fr="Retour à Utiligo">Back to Utiligo</span></a>
+    </span>
+  </div>
+</aside>
+
+<header class="site-head">
   <div class="wrap bar">
-    <a class="brand" href="#top"><span class="dot" aria-hidden="true">V</span><span><b>Clinique Dentaire Villeray</b><small>Dentistry on Rue Jean-Talon Est</small></span></a>
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">DV</span>
+      <span>
+        <b>Clinique Dentaire Villeray</b>
+        <small><span data-en="Dentistry · Villeray" data-fr="Dentisterie · Villeray">Dentistry · Villeray</span></small>
+      </span>
+    </a>
     <nav class="top" aria-label="Sections">
-      <a href="#services">Services</a>
-      <a href="#hours">Hours</a>
-      <a href="#visit">Visit</a>
+      <a href="#services"><span data-en="Services" data-fr="Services">Services</span></a>
+      <a href="#hours"><span data-en="Hours" data-fr="Heures">Hours</span></a>
+      <a href="#place"><span data-en="Visit" data-fr="Visiter">Visit</span></a>
     </nav>
+    <a class="head-call" href="tel:+15145550188"><svg class="ico" aria-hidden="true"><use href="#ph" /></svg>514-555-0188</a>
   </div>
 </header>
 
 <main id="top">
   <div class="wrap hero">
-    <div>
-      <p class="tag">New patients welcome</p>
-      <h1>Dental care that fits around your work day.</h1>
-      <p class="lede">Two dentists, one quiet office, and appointments that start on time. Most insurance plans accepted.</p>
-      <a class="cta" href="#visit">Request an appointment</a>
+    <div class="rise">
+      <p class="kicker"><span data-en="New patients welcome" data-fr="Nouveaux patients bienvenus">New patients welcome</span></p>
+      <h1><span data-en="Dental care that fits around your work day." data-fr="Des soins dentaires qui s’adaptent à votre journée.">Dental care that fits around your work day.</span></h1>
+      <p class="lede"><span data-en="Two dentists, one quiet office, and appointments that start on time. Most insurance plans accepted, and the cost is explained before the work starts." data-fr="Deux dentistes, un cabinet calme, et des rendez-vous qui commencent à l’heure. La plupart des assurances sont acceptées, et le coût est expliqué avant les soins.">Two dentists, one quiet office, and appointments that start on time. Most insurance plans accepted, and the cost is explained before the work starts.</span></p>
+      <a class="btn" href="tel:+15145550188"><svg class="ico" aria-hidden="true"><use href="#ph" /></svg><span data-en="Call the clinic" data-fr="Appeler la clinique">Call the clinic</span></a>
+      <ul class="trust"><li><span data-en="Evening hours on Wednesday" data-fr="Heures du soir le mercredi">Evening hours on Wednesday</span></li><li><span data-en="Claims sent for you" data-fr="Réclamations envoyées pour vous">Claims sent for you</span></li><li><span data-en="Emergency slots each morning" data-fr="Plages d’urgence chaque matin">Emergency slots each morning</span></li></ul>
     </div>
-    <figure>
-      <img src="/images/sample-clinic.webp" width="560" height="454" alt="A painted dental office with a chair, a window and a plant." />
-      <figcaption>The treatment room, painted for this demo.</figcaption>
+    <figure class="hero-art rise" style="--d:80ms">
+      <img src="/demos/dental/hero-1280.webp"
+           srcset="/demos/dental/hero-960.webp 960w, /demos/dental/hero-1280.webp 1280w"
+           sizes="(min-width: 860px) 520px, 92vw"
+           width="1280" height="691" loading="lazy" decoding="async"
+           data-alt-en="A painted dental clinic front in Villeray: an awning, a window with a dental chair and a plant, a tooth-shaped sign." data-alt-fr="Façade de clinique dentaire peinte à Villeray : auvent, fenêtre avec fauteuil et plante, enseigne en forme de dent." alt="A painted dental clinic front in Villeray: an awning, a window with a dental chair and a plant, a tooth-shaped sign." />
+      <figcaption><span data-en="The clinic on Jean-Talon Est, painted for this demo." data-fr="La clinique sur Jean-Talon Est, peinte pour cette démo.">The clinic on Jean-Talon Est, painted for this demo.</span></figcaption>
     </figure>
   </div>
 
   <section id="services">
-    <div class="wrap">
-      <h2>What we do</h2>
-      <div class="grid four">
-        <div class="card"><h3>Check-up and cleaning</h3><p>A full look at your teeth and gums, then a gentle clean.</p><span class="price">$120</span></div>
-        <div class="card"><h3>Filling</h3><p>One tooth, one visit. We explain the cost before we start.</p><span class="price">from $180</span></div>
-        <div class="card"><h3>Whitening</h3><p>A take-home kit with a custom tray, made in the office.</p><span class="price">$320</span></div>
-        <div class="card"><h3>Emergency visit</h3><p>Pain, a broken tooth or a lost filling. Call in the morning.</p><span class="price">$95</span></div>
+    <div class="wrap rise">
+      <p class="eyebrow"><span data-en="Prices" data-fr="Prix">Prices</span></p>
+      <h2><span data-en="Services and prices" data-fr="Services et prix">Services and prices</span></h2>
+      <p class="sub"><span data-en="Prices are for patients without insurance. We tell you what your plan covers before we begin." data-fr="Prix pour les patients sans assurance. On vous dit ce que votre régime couvre avant de commencer.">Prices are for patients without insurance. We tell you what your plan covers before we begin.</span></p>
+      <div class="prices">
+        <ul>
+        <li>
+          <span class="name"><span data-en="Check-up and cleaning" data-fr="Examen et nettoyage">Check-up and cleaning</span></span>
+          <span class="price">120 $</span>
+          <span class="note"><span data-en="Full look at teeth and gums, then a gentle clean." data-fr="Examen complet des dents et des gencives, puis un nettoyage doux.">Full look at teeth and gums, then a gentle clean.</span></span>
+        </li>
+        <li>
+          <span class="name"><span data-en="Filling" data-fr="Plombage">Filling</span></span>
+          <span class="price"><span data-en="from 180 $" data-fr="à partir de 180 $">from 180 $</span></span>
+          <span class="note"><span data-en="One tooth, one visit." data-fr="Une dent, une visite.">One tooth, one visit.</span></span>
+        </li>
+        <li>
+          <span class="name"><span data-en="Whitening" data-fr="Blanchiment">Whitening</span></span>
+          <span class="price">320 $</span>
+          <span class="note"><span data-en="Take-home kit with a custom tray." data-fr="Trousse à domicile avec gouttière sur mesure.">Take-home kit with a custom tray.</span></span>
+        </li>
+        <li>
+          <span class="name"><span data-en="Emergency visit" data-fr="Visite d’urgence">Emergency visit</span></span>
+          <span class="price">95 $</span>
+          <span class="note"><span data-en="Pain, a broken tooth or a lost filling." data-fr="Douleur, dent cassée ou plombage perdu.">Pain, a broken tooth or a lost filling.</span></span>
+        </li>
+        <li>
+          <span class="name"><span data-en="Crown" data-fr="Couronne">Crown</span></span>
+          <span class="price"><span data-en="from 900 $" data-fr="à partir de 900 $">from 900 $</span></span>
+          <span class="note"><span data-en="Ceramic, made in a Montreal lab." data-fr="Céramique, fabriquée dans un laboratoire de Montréal.">Ceramic, made in a Montreal lab.</span></span>
+        </li>
+        <li>
+          <span class="name"><span data-en="Night guard" data-fr="Gouttière">Night guard</span></span>
+          <span class="price">280 $</span>
+          <span class="note"><span data-en="For grinding, fitted in one visit." data-fr="Contre le grincement, ajustée en une visite.">For grinding, fitted in one visit.</span></span>
+        </li>
+        </ul>
       </div>
-      <p class="note">Prices are examples for this demo. Your plan may cover part of the cost.</p>
     </div>
   </section>
 
   <section id="hours">
-    <div class="wrap split">
-      <div>
-        <h2>Opening hours</h2>
-        <table>
-          <tbody>
-            <tr><td>Monday, Tuesday</td><td>8:00 – 17:00</td></tr>
-            <tr><td>Wednesday</td><td>8:00 – 20:00</td></tr>
-            <tr><td>Thursday, Friday</td><td>8:00 – 16:00</td></tr>
-            <tr><td>Saturday</td><td>9:00 – 13:00</td></tr>
-            <tr><td>Sunday</td><td>Closed</td></tr>
-          </tbody>
-        </table>
-        <p class="note">We answer the phone during opening hours.</p>
-      </div>
-      <div>
-        <h2>Insurance</h2>
-        <p>We send claims straight to most insurers, so you pay only your share at the desk.</p>
-        <p>No insurance? Ask for the cash price when you call. It is the same for everyone.</p>
+    <div class="wrap rise">
+      <div class="split">
+        <div>
+          <p class="eyebrow"><span data-en="Hours" data-fr="Heures">Hours</span></p>
+          <h2><span data-en="Opening hours" data-fr="Heures d’ouverture">Opening hours</span></h2>
+          <table class="hours">
+            <tbody>
+        <tr><th scope="row"><span data-en="Monday and Tuesday" data-fr="Lundi et mardi">Monday and Tuesday</span></th><td>8:00 – 17:00</td></tr>
+        <tr><th scope="row"><span data-en="Wednesday" data-fr="Mercredi">Wednesday</span></th><td>8:00 – 20:00</td></tr>
+        <tr><th scope="row"><span data-en="Thursday and Friday" data-fr="Jeudi et vendredi">Thursday and Friday</span></th><td>8:00 – 16:00</td></tr>
+        <tr><th scope="row"><span data-en="Saturday" data-fr="Samedi">Saturday</span></th><td>9:00 – 13:00</td></tr>
+        <tr><th scope="row"><span data-en="Sunday" data-fr="Dimanche">Sunday</span></th><td><span data-en="Closed" data-fr="Fermé">Closed</span></td></tr>
+            </tbody>
+          </table>
+          <p class="fine"><span data-en="We answer the phone during opening hours." data-fr="On répond au téléphone pendant les heures d’ouverture.">We answer the phone during opening hours.</span></p>
+        </div>
+        <div class="place" id="place">
+          <p class="eyebrow"><span data-en="Visit" data-fr="Visiter">Visit</span></p>
+          <h2><span data-en="Find the clinic" data-fr="Trouver la clinique">Find the clinic</span></h2>
+          <p class="addr" style="margin-top:1rem">6720 Rue Jean-Talon Est</p>
+          <p>Montréal, QC H1S 1N2</p>
+          <p><a class="tel-link" href="tel:+15145550188">514-555-0188</a></p>
+          <p><span data-en="Villeray, Saint-Michel and Rosemont." data-fr="Villeray, Saint-Michel et Rosemont.">Villeray, Saint-Michel and Rosemont.</span></p>
+          <p><span data-en="Bus 141 stops at the door. Parking on Rue de Châteaubriand." data-fr="L’autobus 141 arrête devant la porte. Stationnement sur la rue de Châteaubriand.">Bus 141 stops at the door. Parking on Rue de Châteaubriand.</span></p>
+          <img class="map" src="/demos/map.svg" width="320" height="190" loading="lazy" decoding="async" alt="6720 Rue Jean-Talon Est, near Rue de Châteaubriand, Villeray" />
+          <p class="mapnote">Villeray · 6720 Rue Jean-Talon Est</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="visit">
-    <div class="wrap split">
-      <div class="visit">
-        <h2>Find the clinic</h2>
-        <p>6720 Rue Jean-Talon Est</p>
-        <p>Villeray, Montreal, QC</p>
-        <p>Phone: <a href="tel:+15145550188">514-555-0188</a></p>
-        <p>Bus 141 stops at the door. Parking on Rue de Châteaubriand.</p>
-        <p class="note">The address and number are examples for this demo.</p>
+  <section class="quote">
+    <div class="wrap rise">
+      <blockquote>
+        <span class="mark-q" aria-hidden="true">“</span>
+        <p><span data-en="The first dentist who told me the bill before the drill came out." data-fr="Le premier dentiste qui m’a donné la facture avant de sortir la fraise.">The first dentist who told me the bill before the drill came out.</span></p>
+        <cite><span data-en="Simon, Villeray" data-fr="Simon, Villeray">Simon, Villeray</span></cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="call-block" id="call">
+    <div class="wrap rise">
+      <div>
+        <h2><span data-en="Request an appointment" data-fr="Demander un rendez-vous">Request an appointment</span></h2>
+        <p><span data-en="Call the clinic. A person answers during opening hours, and calls you back if the line is busy." data-fr="Appelez la clinique. Une personne répond pendant les heures d’ouverture et vous rappelle si la ligne est occupée.">Call the clinic. A person answers during opening hours, and calls you back if the line is busy.</span></p>
+        <a class="btn" href="tel:+15145550188"><svg class="ico" aria-hidden="true"><use href="#ph" /></svg><span data-en="Call the clinic" data-fr="Appeler la clinique">Call the clinic</span></a>
+        <p class="fine"><span data-en="Example number for this demo. It does not reach a real clinic." data-fr="Numéro d’exemple pour cette démo. Il ne joint pas une vraie clinique.">Example number for this demo. It does not reach a real clinic.</span></p>
       </div>
-      <div class="map" role="img" aria-label="Simple map placeholder: the clinic sits on Rue Jean-Talon Est, near Rue de Châteaubriand.">
-        <p>Rue Jean-Talon Est, near Rue de Châteaubriand</p>
-      </div>
+      <p class="callhours"><span data-en="Mon–Tue 8–17 · Wed 8–20 · Thu–Fri 8–16 · Sat 9–13" data-fr="Lun–mar 8–17 · mer 8–20 · jeu–ven 8–16 · sam 9–13">Mon–Tue 8–17 · Wed 8–20 · Thu–Fri 8–16 · Sat 9–13</span></p>
     </div>
   </section>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <p style="margin:0">Demo site made by Utiligo — <a href="/">utiligo.ca</a> · <span lang="fr">Ce site est une démonstration</span></p>
-    <p style="margin:0"><a href="/contact">Want one like this?</a></p>
+    <p><span data-en="Demo site made by Utiligo" data-fr="Site de démonstration fait par Utiligo">Demo site made by Utiligo</span> — <a href="/" data-home>utiligo.ca</a></p>
+    <p><a href="/contact/" data-contact><span data-en="Want one like this?" data-fr="Vous en voulez un comme ça?">Want one like this?</span></a></p>
   </div>
 </footer>
-  </body>
+
+<script src="/demos/demo.js" defer></script>
+</body>
 </html>
