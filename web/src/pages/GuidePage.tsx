@@ -24,12 +24,12 @@ export function GuidePage({ id }: { id: string }) {
       <Container className="pb-24">
         <div className="mx-auto max-w-[54ch]">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[13.5px] text-faint">
+            <p className="text-[15px] text-faint">
               {guides.byline} · {guides.date}
             </p>
             <Link
               href={back}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-[6px] text-[13.5px] font-medium text-body underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:text-leaf hover:decoration-leaf/60 focus-visible:outline-2 focus-visible:outline-leaf"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-[6px] text-[15px] font-medium text-body underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:text-leaf hover:decoration-leaf/60 focus-visible:outline-2 focus-visible:outline-leaf"
             >
               <ArrowLeft className="size-3.5" aria-hidden />
               {guides.eyebrow}
@@ -37,7 +37,7 @@ export function GuidePage({ id }: { id: string }) {
           </div>
 
           <nav aria-labelledby="toc" className="mt-8 rounded-[var(--radius-card)] border border-line bg-card p-5 shadow-card">
-            <h2 id="toc" className="font-display text-[12px] font-bold uppercase tracking-[0.12em] text-leaf-deep">
+            <h2 id="toc" className="font-display text-[15px] font-bold uppercase tracking-[0.12em] text-leaf-deep">
               {guides.toc}
             </h2>
             <ol className="mt-3 flex flex-col gap-1">
@@ -47,7 +47,7 @@ export function GuidePage({ id }: { id: string }) {
                     href={`#${s.id}`}
                     className="inline-flex min-h-11 items-center gap-2 rounded-[6px] text-[16px] text-body underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:text-leaf hover:decoration-leaf/60 focus-visible:outline-2 focus-visible:outline-leaf"
                   >
-                    <span aria-hidden className="font-display text-[12px] font-semibold text-faint">
+                    <span aria-hidden className="font-display text-[15px] font-semibold text-faint">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     {s.heading}
@@ -71,7 +71,7 @@ export function GuidePage({ id }: { id: string }) {
           </div>
 
           <section aria-labelledby="next" className="mt-16 border-t border-line pt-8">
-            <h2 id="next" className="font-display text-[14px] font-bold uppercase tracking-[0.12em] text-leaf-deep">
+            <h2 id="next" className="font-display text-[15px] font-bold uppercase tracking-[0.12em] text-leaf-deep">
               {guides.related}
             </h2>
             <ul className="mt-3 flex flex-col gap-1">

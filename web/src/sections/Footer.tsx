@@ -16,12 +16,12 @@ export function Footer() {
               <Button href={ui.contactHref} size="md" arrow>
                 {ui.callLabel}
               </Button>
-              <p className="mt-2 text-[13px] text-faint">{footer.ctaNote}</p>
+              <p className="mt-2 text-[15px] text-faint">{footer.ctaNote}</p>
             </div>
           </div>
           {footer.columns.map((c) => (
             <nav key={c.title} aria-label={c.title}>
-              <h2 className="flex items-center gap-2 font-display text-[14px] font-semibold text-ink">
+              <h2 className="flex items-center gap-2 font-display text-[15px] font-semibold text-ink">
                 <span className="round size-1.5 rounded-full bg-lime" aria-hidden />
                 {c.title}
               </h2>
@@ -37,7 +37,7 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <div className="mt-14 flex flex-col justify-between gap-1 border-t border-line pt-6 sm:items-center text-[13.5px] text-faint sm:flex-row">
+        <div className="mt-14 flex flex-col justify-between gap-1 border-t border-line pt-6 sm:items-center text-[15px] text-faint sm:flex-row">
           <p>{footer.legal}</p>
           <a href={`mailto:${brand.email}`} className="inline-flex min-h-11 items-center self-start rounded-[6px] transition-colors hover:text-leaf focus-visible:outline-2 focus-visible:outline-leaf">
             {brand.email}

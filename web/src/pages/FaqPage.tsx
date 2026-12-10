@@ -35,13 +35,13 @@ export function FaqPage() {
           </Reveal>
 
           <Reveal y={-36} className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
-            <Link href={faqPage.pricesHref} className="link-accent inline-flex min-h-11 items-center rounded text-[14px] focus-visible:outline-2 focus-visible:outline-leaf">
+            <Link href={faqPage.pricesHref} className="link-accent inline-flex min-h-11 items-center rounded text-[15px] focus-visible:outline-2 focus-visible:outline-leaf">
               {faqPage.pricesLabel}
             </Link>
-            <Link href={check.href} className="link-accent inline-flex min-h-11 items-center rounded text-[14px] focus-visible:outline-2 focus-visible:outline-leaf">
+            <Link href={check.href} className="link-accent inline-flex min-h-11 items-center rounded text-[15px] focus-visible:outline-2 focus-visible:outline-leaf">
               {check.homeLine}
             </Link>
-            <Link href={onePager.href} className="link-accent inline-flex min-h-11 items-center rounded text-[14px] focus-visible:outline-2 focus-visible:outline-leaf">
+            <Link href={onePager.href} className="link-accent inline-flex min-h-11 items-center rounded text-[15px] focus-visible:outline-2 focus-visible:outline-leaf">
               {onePager.faqLink}
             </Link>
           </Reveal>

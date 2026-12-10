@@ -31,9 +31,9 @@ export function Pillars() {
                 <div className="flex flex-1 flex-col gap-4 border-t border-line p-6">
                   <div>
                     <h3 className="font-display text-[19px] font-bold tracking-[-0.025em] text-ink">{p.title}</h3>
-                    <p className="mt-1 text-[14px] leading-snug text-muted">{p.who}</p>
+                    <p className="mt-1 text-[15px] leading-snug text-muted">{p.who}</p>
                   </div>
-                  <dl className="flex flex-col gap-2.5 text-[14px] leading-snug">
+                  <dl className="flex flex-col gap-2.5 text-[15px] leading-snug">
                     <div className="flex gap-3">
                       <dt className="w-11 shrink-0 pt-px font-display text-[12.5px] font-semibold text-faint">{ui.before}</dt>
                       <dd className="text-muted">{p.before}</dd>
@@ -43,14 +43,14 @@ export function Pillars() {
                       <dd className="text-body">{p.now}</dd>
                     </div>
                   </dl>
-                  <p className="flex items-start gap-2 rounded-[12px] bg-lime-soft/70 px-3 py-2.5 text-[13.5px] font-medium leading-snug text-leaf-deep">
+                  <p className="flex items-start gap-2 rounded-[12px] bg-lime-soft/70 px-3 py-2.5 text-[15px] font-medium leading-snug text-leaf-deep">
                     <span className="round mt-[7px] size-1.5 shrink-0 rounded-full bg-leaf" aria-hidden />
                     {p.result}
                   </p>
                   <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1">
                     <a
                       href={p.demo}
-                      className="inline-flex min-h-11 items-center gap-1 rounded-[8px] font-display text-[14px] font-semibold text-ink underline decoration-lime decoration-2 underline-offset-4 transition-colors duration-200 hover:text-leaf-deep focus-visible:outline-2 focus-visible:outline-leaf"
+                      className="inline-flex min-h-11 items-center gap-1 rounded-[8px] font-display text-[15px] font-semibold text-ink underline decoration-lime decoration-2 underline-offset-4 transition-colors duration-200 hover:text-leaf-deep focus-visible:outline-2 focus-visible:outline-leaf"
                     >
                       {ui.openDemo}
                       <span className="sr-only"> — {p.title}</span>
@@ -58,7 +58,7 @@ export function Pillars() {
                     </a>
                     <Link
                       href={p.href}
-                      className="inline-flex min-h-11 items-center rounded-[8px] font-display text-[14px] font-semibold text-leaf underline decoration-leaf/0 decoration-2 underline-offset-4 transition-[color,text-decoration-color] duration-200 hover:text-leaf-deep hover:decoration-leaf focus-visible:outline-2 focus-visible:outline-leaf"
+                      className="inline-flex min-h-11 items-center rounded-[8px] font-display text-[15px] font-semibold text-leaf underline decoration-leaf/0 decoration-2 underline-offset-4 transition-[color,text-decoration-color] duration-200 hover:text-leaf-deep hover:decoration-leaf focus-visible:outline-2 focus-visible:outline-leaf"
                     >
                       {ui.seeCosts}
                       <span className="sr-only"> — {p.title}</span>
@@ -72,7 +72,7 @@ export function Pillars() {
         <Reveal y={-36} className="mt-10 flex justify-center">
           <Link
             href={exemples.href}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-card px-5 font-display text-[14px] font-semibold text-ink transition-colors duration-200 hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-card px-5 font-display text-[15px] font-semibold text-ink transition-colors duration-200 hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
           >
             {exemples.homeLine}
             <ArrowUpRight className="size-4" aria-hidden />
@@ -81,7 +81,7 @@ export function Pillars() {
         <Reveal className="mt-3 text-center">
           <Link
             href={check.href}
-            className="inline-flex min-h-11 items-center rounded-[8px] text-[13.5px] font-medium text-muted underline decoration-line-strong decoration-1 underline-offset-4 transition-colors duration-200 hover:text-leaf-deep hover:decoration-leaf focus-visible:outline-2 focus-visible:outline-leaf"
+            className="inline-flex min-h-11 items-center rounded-[8px] text-[15px] font-medium text-muted underline decoration-line-strong decoration-1 underline-offset-4 transition-colors duration-200 hover:text-leaf-deep hover:decoration-leaf focus-visible:outline-2 focus-visible:outline-leaf"
           >
             {check.homeLine}
           </Link>

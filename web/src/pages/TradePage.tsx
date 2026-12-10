@@ -44,7 +44,7 @@ export function TradePage({ trade }: { trade: TradeId }) {
                   <Card className="flex h-full flex-col gap-3">
                     <span
                       aria-hidden
-                      className="round grid size-9 place-items-center rounded-full bg-lime-soft font-display text-[13px] font-bold text-leaf-deep"
+                      className="round grid size-9 place-items-center rounded-full bg-lime-soft font-display text-[15px] font-bold text-leaf-deep"
                     >
                       {i + 1}
                     </span>
@@ -68,7 +68,7 @@ export function TradePage({ trade }: { trade: TradeId }) {
                 {t.demoLine}
                 <ArrowUpRight className="size-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
               </span>
-              <span className="mt-1 block text-[13.5px] leading-snug text-muted">{t.demoNote}</span>
+              <span className="mt-1 block text-[15px] leading-snug text-muted">{t.demoNote}</span>
             </span>
           </a>
         </Reveal>
@@ -96,7 +96,7 @@ export function TradePage({ trade }: { trade: TradeId }) {
                       <span className="font-display text-[15.5px] font-semibold leading-snug">{p.note}</span>
                       <span className="whitespace-nowrap font-display text-[20px] font-bold tracking-[-0.03em]">
                         {p.lead ? (
-                          <span className={cx('mr-1 text-[12.5px] font-medium', dark ? 'text-white/70' : 'text-muted')}>{p.lead}</span>
+                          <span className={cx('mr-1 text-[15px] font-medium', dark ? 'text-white/70' : 'text-muted')}>{p.lead}</span>
                         ) : null}
                         {money(p.amount, lang)}
                       </span>

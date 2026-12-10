@@ -15,7 +15,7 @@ export function Metrics() {
             <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
               {metrics.map((m, i) => (
                 <Reveal key={m.label} delay={i * 0.08} className="flex flex-col-reverse gap-2">
-                  <dt className="text-[14px] leading-snug text-white/75">{m.label}</dt>
+                  <dt className="text-[15px] leading-snug text-white/75">{m.label}</dt>
                   <dd className="font-display text-[36px] font-bold tracking-[-0.045em] text-lime sm:text-[48px]">
                     <CountUp value={m.value} decimals={m.decimals} prefix={m.prefix} suffix={m.suffix} />
                   </dd>
@@ -58,7 +58,7 @@ export function Metrics() {
           <Reveal y={-36} className="mt-6 lg:col-start-2">
             <Link
               href={processPage.href}
-              className="link-accent inline-flex min-h-11 items-center rounded text-[14px] focus-visible:outline-2 focus-visible:outline-leaf"
+              className="link-accent inline-flex min-h-11 items-center rounded text-[15px] focus-visible:outline-2 focus-visible:outline-leaf"
             >
               {ui.processLink}
             </Link>

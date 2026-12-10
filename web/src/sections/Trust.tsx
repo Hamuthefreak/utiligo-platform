@@ -27,7 +27,7 @@ export function Trust() {
                         <span className="round size-1.5 rounded-full bg-lime ring-2 ring-lime-soft" aria-hidden />
                         {f.title}
                       </p>
-                      <p className="mt-2 text-[14px] leading-relaxed text-muted">{f.body}</p>
+                      <p className="mt-2 text-[15px] leading-relaxed text-muted">{f.body}</p>
                     </div>
                   </Reveal>
                 </li>

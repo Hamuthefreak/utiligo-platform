@@ -95,13 +95,13 @@ export function BeforeAfter({ size = 'home' }: { size?: 'home' | 'full' }) {
 
               <span
                 aria-hidden
-                className="pointer-events-none absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 font-display text-[12px] font-semibold text-ink shadow-card ring-1 ring-line"
+                className="pointer-events-none absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 font-display text-[15px] font-semibold text-ink shadow-card ring-1 ring-line"
               >
                 {compare.before}
               </span>
               <span
                 aria-hidden
-                className="pointer-events-none absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 font-display text-[12px] font-semibold text-ink shadow-card ring-1 ring-line"
+                className="pointer-events-none absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 font-display text-[15px] font-semibold text-ink shadow-card ring-1 ring-line"
               >
                 {compare.after}
               </span>
@@ -136,7 +136,7 @@ export function BeforeAfter({ size = 'home' }: { size?: 'home' | 'full' }) {
                 </span>
               </div>
             </div>
-            <figcaption className="mt-3 text-center text-[13px] text-faint">{compare.note}</figcaption>
+            <figcaption className="mt-3 text-center text-[15px] text-faint">{compare.note}</figcaption>
           </figure>
         </Reveal>
       </Container>

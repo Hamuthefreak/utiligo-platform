@@ -33,7 +33,7 @@ export function PricingTeaser() {
           <Button href={ui.contactHref} size="lg" arrow>
             {ui.callLabel}
           </Button>
-          <p className="text-[13px] text-faint">{ui.freeNote}</p>
+          <p className="text-[15px] text-faint">{ui.freeNote}</p>
         </Reveal>
       </Container>
     </section>

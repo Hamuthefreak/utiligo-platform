@@ -55,7 +55,7 @@ export function CheckPage() {
       <Container className="pb-24">
         <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
           <Card pad="lg">
-            <p className="text-[13.5px] leading-relaxed text-muted">{check.noSite}</p>
+            <p className="text-[15px] leading-relaxed text-muted">{check.noSite}</p>
             <div role="group" aria-label={check.groupLabel} className="mt-6 flex flex-col gap-5">
               {check.questions.map((q, i) => {
                 const id = `check-${i}`
@@ -68,13 +68,13 @@ export function CheckPage() {
                       <div className="flex gap-3">
                         <span
                           aria-hidden
-                          className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-lime-soft font-display text-[12px] font-bold text-leaf-deep"
+                          className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-lime-soft font-display text-[15px] font-bold text-leaf-deep"
                         >
                           {i + 1}
                         </span>
                         <div>
                           <p className="block text-[15.5px] font-semibold leading-snug text-ink">{q.q}</p>
-                          {q.hint ? <p className="mt-1 text-[13.5px] leading-snug text-muted">{q.hint}</p> : null}
+                          {q.hint ? <p className="mt-1 text-[15px] leading-snug text-muted">{q.hint}</p> : null}
                         </div>
                       </div>
                       <div id={id} className="flex shrink-0 gap-2 pl-9 sm:pl-0">
@@ -92,7 +92,7 @@ export function CheckPage() {
                               />
                               <span
                                 className={cx(
-                                  'grid h-11 min-w-[72px] cursor-pointer place-items-center rounded-full border px-4 font-display text-[14px] font-semibold transition-colors duration-200 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf',
+                                  'grid h-11 min-w-[72px] cursor-pointer place-items-center rounded-full border px-4 font-display text-[15px] font-semibold transition-colors duration-200 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf',
                                   on ? 'border-night bg-night text-on-dark' : 'border-line-strong bg-card text-body hover:bg-wash',
                                 )}
                               >
@@ -111,13 +111,13 @@ export function CheckPage() {
           </Card>
 
           <Card tone="dark" pad="lg" className="lg:sticky lg:top-24">
-            <p className="font-display text-[12px] font-semibold uppercase tracking-[0.12em] text-white/70">{check.scoreTitle}</p>
+            <p className="font-display text-[15px] font-semibold uppercase tracking-[0.12em] text-white/70">{check.scoreTitle}</p>
             <p className="mt-2 font-display text-[60px] font-bold leading-none tracking-[-0.05em] text-white">
               {yes}
               <span className="ml-1 text-[26px] text-lime"> / {total}</span>
             </p>
 
-            <p role="status" aria-live="polite" className="mt-4 text-[14px] leading-relaxed text-white/75">
+            <p role="status" aria-live="polite" className="mt-4 text-[15px] leading-relaxed text-white/75">
               {done && current ? `${current.range}: ${current.name}` : `${answered} ${check.progress}`}
             </p>
 
@@ -137,13 +137,13 @@ export function CheckPage() {
                     setAnswers(Array(total).fill(null))
                     setCopy('idle')
                   }}
-                  className="round mt-4 inline-flex min-h-11 items-center rounded-[8px] text-[13.5px] font-medium text-white/75 underline decoration-white/30 decoration-1 underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-leaf"
+                  className="round mt-4 inline-flex min-h-11 items-center rounded-[8px] text-[15px] font-medium text-white/75 underline decoration-white/30 decoration-1 underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-leaf"
                 >
                   {check.reset}
                 </button>
               </>
             ) : (
-              <p className="mt-2 text-[14px] leading-relaxed text-white/60">{check.pending}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-white/60">{check.pending}</p>
             )}
           </Card>
         </div>
@@ -163,9 +163,9 @@ export function CheckPage() {
                   <Reveal delay={i * 0.08} className="h-full">
                     <Card pad="md" className={cx('flex h-full flex-col gap-3', on ? 'border-leaf ring-2 ring-leaf/35' : 'border-line')}>
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="font-display text-[12px] font-semibold uppercase tracking-[0.12em] text-leaf-deep">{b.range}</p>
+                        <p className="font-display text-[15px] font-semibold uppercase tracking-[0.12em] text-leaf-deep">{b.range}</p>
                         {on ? (
-                          <span className="rounded-full bg-night px-2.5 py-1 font-display text-[11px] font-semibold uppercase tracking-[0.1em] text-on-dark">
+                          <span className="rounded-full bg-night px-2.5 py-1 font-display text-[15px] font-semibold uppercase tracking-[0.1em] text-on-dark">
                             {check.bandHere}
                           </span>
                         ) : null}
@@ -173,10 +173,10 @@ export function CheckPage() {
                       <h3 className="font-display text-[19px] font-bold leading-snug tracking-[-0.03em] text-ink">{b.name}</h3>
                       <p className="text-[15.5px] leading-relaxed text-muted">{b.meaning}</p>
                       <div className="mt-auto border-t border-line pt-3">
-                        <p className="text-[13.5px] font-semibold text-ink">{b.step}</p>
+                        <p className="text-[15px] font-semibold text-ink">{b.step}</p>
                         <Link
                           href={b.href}
-                          className="link-accent mt-0.5 inline-flex min-h-11 items-center rounded-[6px] text-[13.5px] focus-visible:outline-2 focus-visible:outline-leaf"
+                          className="link-accent mt-0.5 inline-flex min-h-11 items-center rounded-[6px] text-[15px] focus-visible:outline-2 focus-visible:outline-leaf"
                         >
                           {b.cta}
                         </Link>
@@ -213,7 +213,7 @@ export function CheckPage() {
                 {check.mail}
               </Button>
             </div>
-            <p role="status" aria-live="polite" className="mt-3 min-h-5 text-[13.5px] leading-relaxed text-body">
+            <p role="status" aria-live="polite" className="mt-3 min-h-5 text-[15px] leading-relaxed text-body">
               {copy === 'done' ? check.copied : null}
               {copy === 'fail' ? (
                 <>
@@ -221,7 +221,7 @@ export function CheckPage() {
                 </>
               ) : null}
             </p>
-            <p className="text-[13px] text-faint">{check.privacy}</p>
+            <p className="text-[15px] text-faint">{check.privacy}</p>
           </div>
         </Reveal>
       </Container>

@@ -37,17 +37,17 @@ export function ExamplesPage() {
                   aria-pressed={on}
                   onClick={() => setTrade(t.id)}
                   className={cx(
-                    'round inline-flex h-11 items-center gap-2 rounded-full border px-4 font-display text-[13.5px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf',
+                    'round inline-flex h-11 items-center gap-2 rounded-full border px-4 font-display text-[15px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf',
                     on ? 'border-night bg-night text-on-dark' : 'border-line-strong bg-card text-body hover:bg-wash hover:text-ink',
                   )}
                 >
                   {t.label}
-                  <span className={cx('text-[12px] font-medium tabular-nums', on ? 'text-white/60' : 'text-faint')}>{count(t.id)}</span>
+                  <span className={cx('text-[15px] font-medium tabular-nums', on ? 'text-white/60' : 'text-faint')}>{count(t.id)}</span>
                 </button>
               )
             })}
           </div>
-          <p aria-live="polite" className="text-[13.5px] text-muted">
+          <p aria-live="polite" className="text-[15px] text-muted">
             {items.length} {items.length === 1 ? exemples.showingOne : exemples.showing}
           </p>
         </div>
@@ -70,14 +70,14 @@ export function ExamplesPage() {
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-brand)] group-hover:scale-[1.03]"
                   />
-                  <span className="absolute left-3 top-3 rounded-full bg-card/90 px-2.5 py-1 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-leaf-deep backdrop-blur">
+                  <span className="absolute left-3 top-3 rounded-full bg-card/90 px-2.5 py-1 font-display text-[15px] font-semibold uppercase tracking-[0.14em] text-leaf-deep backdrop-blur">
                     {d.tradeLabel}
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col gap-2 border-t border-line p-5">
                   <h2 className="font-display text-[18px] font-bold tracking-[-0.025em] text-ink">{d.name}</h2>
-                  <p className="text-[14px] leading-snug text-muted">{d.line}</p>
-                  <span className="mt-auto inline-flex items-center gap-1 pt-2 font-display text-[14px] font-semibold text-ink underline decoration-lime decoration-2 underline-offset-4">
+                  <p className="text-[15px] leading-snug text-muted">{d.line}</p>
+                  <span className="mt-auto inline-flex items-center gap-1 pt-2 font-display text-[15px] font-semibold text-ink underline decoration-lime decoration-2 underline-offset-4">
                     {ui.openDemo}
                     <span className="sr-only"> — {d.name}</span>
                     <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
@@ -91,12 +91,12 @@ export function ExamplesPage() {
 
         {/* The three trade pages, one small block. Not the main menu. */}
         <Reveal y={-36} className="mt-12 flex flex-wrap items-center gap-2">
-          <p className="mr-1 font-display text-[14px] font-semibold text-ink">{exemples.byTrade}</p>
+          <p className="mr-1 font-display text-[15px] font-semibold text-ink">{exemples.byTrade}</p>
           {[trades.barber, trades.plumber, trades.clinic, trades.electrician, trades.salon, trades.restaurant, trades.depanneur].map((t) => (
             <Link
               key={t.path}
               href={t.path}
-              className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-card px-4 font-display text-[13.5px] font-semibold text-ink transition-colors duration-200 hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+              className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-card px-4 font-display text-[15px] font-semibold text-ink transition-colors duration-200 hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
             >
               {t.label}
             </Link>

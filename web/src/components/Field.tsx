@@ -34,17 +34,17 @@ export function Field({
   const describedBy = [errId, hintId].filter(Boolean).join(' ') || undefined
   return (
     <div className={cx('flex flex-col gap-1.5', className)}>
-      <label htmlFor={id} className="flex items-baseline justify-between font-display text-[13.5px] font-semibold text-ink">
+      <label htmlFor={id} className="flex items-baseline justify-between font-display text-[15px] font-semibold text-ink">
         {label}
         {optional ? <span className="font-sans text-[12.5px] font-normal text-faint">{ui.optional}</span> : null}
       </label>
       {children({ id, 'aria-describedby': describedBy, 'aria-invalid': error ? true : undefined })}
       {error ? (
-        <p id={errId} role="alert" className="text-[13px] font-medium text-bad">
+        <p id={errId} role="alert" className="text-[15px] font-medium text-bad">
           {error}
         </p>
       ) : hint ? (
-        <p id={hintId} className="text-[13px] text-faint">
+        <p id={hintId} className="text-[15px] text-faint">
           {hint}
         </p>
       ) : null}
@@ -111,7 +111,7 @@ export function Checkbox({ label, checked, onChange, disabled, description }: { 
       </span>
       <label htmlFor={id} className="text-[14.5px] leading-snug text-body">
         {label}
-        {description ? <span className="mt-0.5 block text-[13px] text-faint">{description}</span> : null}
+        {description ? <span className="mt-0.5 block text-[15px] text-faint">{description}</span> : null}
       </label>
     </div>
   )

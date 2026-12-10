@@ -68,7 +68,7 @@ export function FitWizard() {
           {!done ? (
             <>
               <div className="flex items-center justify-between gap-4">
-                <p className="font-display text-[13px] font-semibold text-muted">
+                <p className="font-display text-[15px] font-semibold text-muted">
                   {wizard.progress} {step + 1} {wizard.of} {wizard.questions.length}
                 </p>
                 <div className="h-1 w-24 overflow-hidden rounded-full bg-line" aria-hidden>
@@ -125,7 +125,7 @@ export function FitWizard() {
             </>
           ) : (
             <div className="rise-in" style={{ ['--rise' as string]: '18px', ['--rise-dur' as string]: '0.7s' }} aria-live="polite">
-              <p className="font-display text-[13px] font-semibold text-leaf">{wizard.resultTitle}</p>
+              <p className="font-display text-[15px] font-semibold text-leaf">{wizard.resultTitle}</p>
               <div className="mt-3 rounded-[var(--radius-card)] border border-line bg-card p-6 shadow-card">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h3 className="font-display text-[22px] font-bold tracking-[-0.03em] text-ink">{result!.name}</h3>

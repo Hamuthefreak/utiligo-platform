@@ -28,7 +28,7 @@ export function SubscribeForm({ source, label, cta = ui.send }: { source: string
 
   if (saved)
     return (
-      <p className="rounded-[var(--radius-control)] bg-lime-soft px-4 py-3 text-[14px] text-ink" role="status">
+      <p className="rounded-[var(--radius-control)] bg-lime-soft px-4 py-3 text-[15px] text-ink" role="status">
         {ui.savedPrefix} <span className="font-semibold">{saved}</span>. {ui.savedSuffix} {brand.email}.{' '}
         <button type="button" className="rounded font-semibold text-leaf underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-leaf" onClick={() => setSaved(null)}>
           {ui.useAnother}
@@ -38,7 +38,7 @@ export function SubscribeForm({ source, label, cta = ui.send }: { source: string
 
   return (
     <form onSubmit={submit} noValidate>
-      <label htmlFor={id} className="font-display text-[13.5px] font-semibold text-ink">
+      <label htmlFor={id} className="font-display text-[15px] font-semibold text-ink">
         {label}
       </label>
       <div className="mt-2 flex gap-2">
@@ -48,7 +48,7 @@ export function SubscribeForm({ source, label, cta = ui.send }: { source: string
         </Button>
       </div>
       {error ? (
-        <p id={`${id}-err`} className="mt-1.5 text-[13px] font-medium text-bad">
+        <p id={`${id}-err`} className="mt-1.5 text-[15px] font-medium text-bad">
           {error}
         </p>
       ) : null}

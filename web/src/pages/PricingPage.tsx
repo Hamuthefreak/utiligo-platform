@@ -25,8 +25,8 @@ export function PricingPage() {
     <>
       <PageHeader eyebrow={pricing.eyebrow} title={pricing.title} lede={pricing.lede}>
         <div className="mt-8 flex flex-col items-center gap-2">
-          <p className="text-[13.5px] text-body">{ui.onePayment}</p>
-          <p className="text-[13.5px] text-body">{ui.halfToStart}</p>
+          <p className="text-[15px] text-body">{ui.onePayment}</p>
+          <p className="text-[15px] text-body">{ui.halfToStart}</p>
         </div>
       </PageHeader>
 
@@ -40,7 +40,7 @@ export function PricingPage() {
         </div>
 
         <p className="mt-6 text-center">
-          <Link href={faqPage.href} className="link-accent inline-flex min-h-11 items-center rounded text-[13.5px] focus-visible:outline-2 focus-visible:outline-leaf">
+          <Link href={faqPage.href} className="link-accent inline-flex min-h-11 items-center rounded text-[15px] focus-visible:outline-2 focus-visible:outline-leaf">
             {faqPage.pricingLink}
           </Link>
         </p>
@@ -67,7 +67,7 @@ export function PricingPage() {
                     <span className="flex items-center gap-2 font-display text-[16px] font-semibold">{name}</span>
                     <span className="font-display text-[20px] font-bold tracking-[-0.03em]">
                       {amount}
-                      <span className={cx('ml-1 text-[13px] font-medium', on ? 'text-white/75' : 'text-muted')}>{note}</span>
+                      <span className={cx('ml-1 text-[15px] font-medium', on ? 'text-white/75' : 'text-muted')}>{note}</span>
                     </span>
                   </li>
                 )
@@ -84,7 +84,7 @@ export function PricingPage() {
               <caption className="sr-only">{ui.caption}</caption>
               <thead>
                 <tr className="border-b border-line">
-                  <th scope="col" className="w-[34%] px-6 py-5 font-display text-[14px] font-semibold text-muted">
+                  <th scope="col" className="w-[34%] px-6 py-5 font-display text-[15px] font-semibold text-muted">
                     {ui.includedCol}
                   </th>
                   {plans.map((p) => (
@@ -97,7 +97,7 @@ export function PricingPage() {
               {comparison.groups.map((g) => (
                 <tbody key={g.name}>
                   <tr>
-                    <th colSpan={4} scope="colgroup" className="bg-lime-soft/60 px-6 py-2.5 font-display text-[13px] font-semibold text-leaf-deep">
+                    <th colSpan={4} scope="colgroup" className="bg-lime-soft/60 px-6 py-2.5 font-display text-[15px] font-semibold text-leaf-deep">
                       {g.name}
                     </th>
                   </tr>

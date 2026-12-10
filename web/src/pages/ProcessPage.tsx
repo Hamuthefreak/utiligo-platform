@@ -27,14 +27,14 @@ export function ProcessPage() {
                 <Card className="grid gap-4 sm:grid-cols-[auto_1fr] sm:gap-6">
                   <span
                     aria-hidden
-                    className="round grid size-11 place-items-center self-start rounded-full bg-night font-display text-[14px] font-bold text-lime"
+                    className="round grid size-11 place-items-center self-start rounded-full bg-night font-display text-[15px] font-bold text-lime"
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <div className="min-w-0">
                     <h2 className="font-display text-[21px] font-bold leading-snug tracking-[-0.025em] text-ink sm:text-[23px]">{s.title}</h2>
                     <p className="mt-2 text-[16px] leading-relaxed text-muted">{s.body}</p>
-                    <p className="mt-3 flex items-start gap-2 rounded-[12px] bg-lime-soft/70 px-3 py-2.5 text-[13.5px] font-medium leading-snug text-leaf-deep">
+                    <p className="mt-3 flex items-start gap-2 rounded-[12px] bg-lime-soft/70 px-3 py-2.5 text-[15px] font-medium leading-snug text-leaf-deep">
                       <Check className="mt-0.5 size-4 shrink-0" strokeWidth={3} aria-hidden />
                       <span>
                         <span className="font-display font-bold">{processPage.getLabel}</span> {s.get}

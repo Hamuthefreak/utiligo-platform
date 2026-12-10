@@ -56,7 +56,7 @@ export const typeScale = [
   { name: 'H2', cls: 'font-display text-[28px] font-bold tracking-[-0.035em]', spec: 'Plus Jakarta Sans 700, 28, −3.5%' },
   { name: 'H3', cls: 'font-display text-[19px] font-bold tracking-[-0.025em]', spec: 'Plus Jakarta Sans 700, 19, −2.5%' },
   { name: 'Body', cls: 'text-[16px] leading-relaxed', spec: 'Inter 400, 16/26' },
-  { name: 'Small', cls: 'text-[14px]', spec: 'Inter 400, 14' },
+  { name: 'Small', cls: 'text-[15px]', spec: 'Inter 400, 15' },
   { name: 'Mono', cls: 'font-mono text-[13px]', spec: 'JetBrains Mono 400, 13' },
 ]
 

@@ -29,7 +29,7 @@ export function GuidesPage() {
                     <h2 className="font-display text-[20px] font-bold leading-snug tracking-[-0.025em] text-ink sm:text-[22px]">{g.title}</h2>
                     <p className="mt-1.5 text-[16px] leading-relaxed text-muted">{g.line}</p>
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 font-display text-[14px] font-semibold text-leaf-deep">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 font-display text-[15px] font-semibold text-leaf-deep">
                     {guides.read}
                     <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
                   </span>

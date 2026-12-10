@@ -10,7 +10,7 @@ export function Notice({ tone = 'info', title, children, className, action }: { 
     <div
       role={tone === 'bad' ? 'alert' : 'status'}
       className={cx(
-        'flex items-start gap-3 rounded-[var(--radius-card-sm)] p-4 text-[14px] leading-relaxed',
+        'flex items-start gap-3 rounded-[var(--radius-card-sm)] p-4 text-[15px] leading-relaxed',
         tone === 'info' && 'bg-wash text-body',
         tone === 'ok' && 'bg-ok-soft text-ink',
         tone === 'warn' && 'bg-warn-soft text-ink',

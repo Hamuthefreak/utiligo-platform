@@ -57,7 +57,7 @@ export function Nav() {
                     href={n.href}
                     aria-current={on ? 'page' : undefined}
                     className={cx(
-                      'round relative inline-flex h-9 items-center rounded-full px-3 text-[14px] font-medium text-ink transition-colors hover:bg-white/50 focus-visible:outline-2 focus-visible:outline-leaf',
+                      'round relative inline-flex h-9 items-center rounded-full px-3 text-[15px] font-medium text-ink transition-colors hover:bg-white/50 focus-visible:outline-2 focus-visible:outline-leaf',
                       on && 'bg-white/60',
                     )}
                   >

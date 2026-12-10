@@ -10,12 +10,12 @@ export function NotFound() {
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(245_247_242/0.92),rgb(245_247_242/0.6)_45%,transparent_75%)] max-md:bg-[linear-gradient(180deg,rgb(245_247_242/0.92),rgb(245_247_242/0.7)_55%,transparent)]" />
       <div className="mx-auto w-full max-w-[1140px] sm:px-3">
         <div className="max-w-[460px]">
-          <p className="font-display text-[14px] font-semibold text-leaf">{ui.nfEyebrow}</p>
+          <p className="font-display text-[15px] font-semibold text-leaf">{ui.nfEyebrow}</p>
           <h1 id="nf-h" className="mt-3 font-display text-[44px] font-bold leading-[1.02] tracking-[-0.045em] text-ink sm:text-[60px]">
             {ui.nfTitle}
           </h1>
           <p className="mt-4 text-[16px] leading-relaxed text-body">
-            {ui.nfBody} <code className="rounded-[6px] bg-white/70 py-0.5 pl-1.5 pr-1 font-mono text-[14px] text-ink">{path}</code>. {ui.nfBody2}
+            {ui.nfBody} <code className="rounded-[6px] bg-white/70 py-0.5 pl-1.5 pr-1 font-mono text-[15px] text-ink">{path}</code>. {ui.nfBody2}
           </p>
           <div className="mt-7 flex flex-wrap gap-2.5">
             <Button href={getLang() === 'fr' ? '/fr' : '/'} arrow>

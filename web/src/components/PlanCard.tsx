@@ -15,13 +15,13 @@ export function PlanCard({ plan }: { plan: Plan }) {
       </div>
       <p className={cx('mt-1.5 text-[15.5px]', featured ? 'text-white/75' : 'text-muted')}>{plan.blurb}</p>
       <p className="mt-6 flex items-baseline gap-1.5">
-        {plan.from ? <span className={cx('text-[14px]', featured ? 'text-white/75' : 'text-muted')}>{ui.from}</span> : null}
+        {plan.from ? <span className={cx('text-[15px]', featured ? 'text-white/75' : 'text-muted')}>{ui.from}</span> : null}
         <span className={cx('font-display text-[46px] font-bold tabular-nums tracking-[-0.05em]', featured ? 'text-white' : 'text-ink')}>
           {ui.pricePrefix}
           {plan.price.toLocaleString(ui.locale)}
           {ui.priceSuffix}
         </span>
-        <span className={cx('text-[14px]', featured ? 'text-white/75' : 'text-muted')}>{plan.unit}</span>
+        <span className={cx('text-[15px]', featured ? 'text-white/75' : 'text-muted')}>{plan.unit}</span>
       </p>
       <Button href={plan.href} variant="lime" size="md" className="mt-6 w-full" arrow>
         {plan.cta}

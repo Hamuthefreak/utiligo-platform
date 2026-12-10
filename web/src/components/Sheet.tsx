@@ -114,7 +114,7 @@ export function Sheet({
         )}
       >
         <div className="flex items-center justify-between pb-2 pl-2">
-          <h2 id={titleId} className="font-display text-[14px] font-semibold text-muted">
+          <h2 id={titleId} className="font-display text-[15px] font-semibold text-muted">
             {title}
           </h2>
           <button
