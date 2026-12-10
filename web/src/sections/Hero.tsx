@@ -114,7 +114,7 @@ export function Hero() {
       {/* The stage carries 170 px of extra height below the hills: that is the
           room the meadow needs to pass into the section under it, instead of
           stopping on a straight line. */}
-      <div className="relative mt-12" style={{ height: 'calc(var(--ridge) + 262px + 120px)' }}>
+      <div className="relative mt-12" style={{ height: 'calc(var(--ridge) + 262px + 80px)' }}>
         <img
           src={images.hero}
           srcSet={`${images.heroSmall} 1280w, ${images.hero} 1536w`}
@@ -195,7 +195,7 @@ export function Hero() {
         />
         {/* A soft band under the words. It fades at both ends: a band that ends
             on a solid stop draws the straight line it was meant to hide. */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[120px] z-20 h-[260px] bg-[linear-gradient(to_bottom,rgb(26_48_10/0)_0%,rgb(26_48_10/0.5)_34%,rgb(26_48_10/0.62)_62%,rgb(26_48_10/0.24)_86%,rgb(26_48_10/0)_100%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[80px] z-20 h-[260px] bg-[linear-gradient(to_bottom,rgb(26_48_10/0)_0%,rgb(26_48_10/0.5)_34%,rgb(26_48_10/0.62)_62%,rgb(26_48_10/0.24)_86%,rgb(26_48_10/0)_100%)]" />
         {/*
           The meadow passes into the paper, and this is the only thing that
           does it. One ramp, from clear at the top to the section's own colour,
@@ -207,14 +207,14 @@ export function Hero() {
         */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[300px] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-paper)_0%,transparent)_0%,color-mix(in_oklab,var(--color-paper)_50%,transparent)_20%,var(--color-paper)_45%,var(--color-paper)_100%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[300px] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-paper)_0%,transparent)_0%,color-mix(in_oklab,var(--color-paper)_50%,transparent)_20%,var(--color-paper)_75%,var(--color-paper)_100%)]"
         />
 
         {/* Logos on the grass */}
         {/* A soft wash of dark behind the trade names: the grass behind them is
             bright, and white type on it is hard to read without it. It fades at
             both ends, so it has no edge of its own. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-[120px] z-40 bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,rgb(18_21_17/0.42)_32%,rgb(18_21_17/0.5)_72%,rgb(18_21_17/0)_100%)] px-5 pb-24 text-center sm:pb-28">
+        <div className="pointer-events-none absolute inset-x-0 bottom-[80px] z-40 bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,rgb(18_21_17/0.42)_32%,rgb(18_21_17/0.5)_72%,rgb(18_21_17/0)_100%)] px-5 pb-24 text-center sm:pb-28">
           <Reveal delay={0.5}>
             <p className="text-[15px] font-medium text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.6)]">{hero.clientsLabel}</p>
             <ul className="mx-auto mt-4 flex max-w-[820px] flex-wrap items-center justify-center gap-x-10 sm:gap-x-14 gap-y-3 text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.55),0_1px_3px_rgb(0_0_0/0.35)]" aria-label={ui.clientsNav}>
