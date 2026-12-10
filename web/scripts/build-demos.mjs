@@ -372,7 +372,7 @@ function page(d) {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${esc(d.name)} — démo Utiligo</title>
 <meta name="description" content="${esc(d.desc.fr)}" />
-<link rel="canonical" href="https://utiligo.ca/demos/${d.slug}" />
+<link rel="canonical" href="https://utiligo.ca/demos/${d.slug}/" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#f7f3e9" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#121511" media="(prefers-color-scheme: dark)" />
@@ -380,7 +380,7 @@ function page(d) {
 <meta property="og:site_name" content="Utiligo" />
 <meta property="og:locale" content="en_CA" />
 <meta property="og:locale:alternate" content="fr_CA" />
-<meta property="og:url" content="https://utiligo.ca/demos/${d.slug}" />
+<meta property="og:url" content="https://utiligo.ca/demos/${d.slug}/" />
 <meta property="og:title" content="${esc(d.name)} — démo Utiligo" />
 <meta property="og:description" content="${esc(d.desc.fr)}" />
 <meta property="og:image" content="https://utiligo.ca/share/demo-${d.slug}.jpg" />
@@ -512,7 +512,7 @@ ${hoursRows}
 <footer class="site">
   <div class="wrap">
     <p>${bi(t('Demo site made by Utiligo', 'Site de démonstration fait par Utiligo'))} — <a href="/" data-home>utiligo.ca</a></p>
-    <p><a href="/contact" data-contact>${bi(t('Want one like this?', 'Vous en voulez un comme ça?'))}</a></p>
+    <p><a href="/contact/" data-contact>${bi(t('Want one like this?', 'Vous en voulez un comme ça?'))}</a></p>
   </div>
 </footer>
 

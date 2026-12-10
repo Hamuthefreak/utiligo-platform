@@ -100,6 +100,19 @@ export function isCurrent(href: string, path: string, { exact = false } = {}) {
   return path === target || path.startsWith(target + '/')
 }
 
+/*
+  The host answers a clean address without a slash with a redirect to the
+  slashed one, because each page is a folder. We write the slash ourselves, so
+  the site's own links land on the right address in one request. A file, the
+  home page and a hash-only link keep their shape.
+*/
+export function withSlash(href: string) {
+  if (!href.startsWith('/') || href === '/') return href
+  const [path, hash] = href.split('#')
+  if (!path || path === '/' || /\.[a-z0-9]+$/i.test(path)) return href
+  return path.replace(/\/+$/, '') + '/' + (hash ? '#' + hash : '')
+}
+
 export type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
 
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ href, onClick, onMouseEnter, onFocus, onTouchStart, target, ...rest }, ref) {
@@ -107,17 +120,18 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ hre
   const warm = () => {
     if (internal && target !== '_blank') prefetch(href.startsWith('#') ? window.location.pathname + href : href)
   }
+  const target_ = withSlash(href)
   const handle = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e)
     if (e.defaultPrevented || !internal || target === '_blank') return
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()
-    navigate(href.startsWith('#') ? window.location.pathname + href : href)
+    navigate(href.startsWith('#') ? window.location.pathname + href : target_)
   }
   return (
     <a
       ref={ref}
-      href={href}
+      href={target_}
       target={target}
       onClick={handle}
       onMouseEnter={(e) => {

@@ -490,7 +490,16 @@ export const notFoundFr: PageSeo = {
   alternate: '/fr',
 }
 
-const urlFor = (path: string) => `${SITE}${path === '/' ? '/' : path}`
+/*
+  The host answers a clean address without a slash with a redirect to the
+  slashed one, because each page is a folder. One extra round trip per visit
+  on a phone. So every address we publish or write carries the slash, and a
+  visitor we send ourselves never pays for the redirect.
+*/
+export const served = (path: string) =>
+  path === '/' || path === '/404' || !path.startsWith('/') ? path : path.replace(/\/+$/, '') + '/'
+
+const urlFor = (path: string) => `${SITE}${served(path)}`
 
 function businessFor(lang: 'en' | 'fr') {
   const d = lang === 'fr' ? fr : en
@@ -519,7 +528,7 @@ function businessFor(lang: 'en' | 'fr') {
       price: String(p.price),
       priceCurrency: 'CAD',
       description: p.blurb,
-      url: urlFor(lang === 'fr' ? '/fr/tarifs' : '/pricing'),
+      url: urlFor(lang === 'fr' ? '/fr/tarifs/' : '/pricing/'),
     })),
   }
 }
@@ -745,9 +754,9 @@ export function bootFor(lang: 'en' | 'fr'): string {
     lang === 'fr'
       ? 'Des sites web pour les commerces de Montréal. Le plus souvent en ligne en deux semaines.'
       : 'Websites for small businesses in Montreal. Usually live in two weeks.'
-  const contact = lang === 'fr' ? '/fr/contact' : '/contact'
-  const prices = lang === 'fr' ? '/fr/tarifs' : '/pricing'
-  const work = lang === 'fr' ? '/fr/exemples' : '/exemples'
+  const contact = lang === 'fr' ? '/fr/contact/' : '/contact/'
+  const prices = lang === 'fr' ? '/fr/tarifs/' : '/pricing/'
+  const work = lang === 'fr' ? '/fr/exemples/' : '/exemples/'
   const labels = lang === 'fr' ? ['Contact', 'Tarifs', 'Exemples'] : ['Contact', 'Prices', 'Work']
   const a = 'color:#2a5a12;font-weight:600'
   return `<div style="max-width:680px;margin:0 auto;padding:40px 20px 64px;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#121511">
@@ -766,10 +775,10 @@ export function noScriptHome(lang: 'en' | 'fr'): string {
   const prices = d.plans
     .map((p) => `<li style="margin:4px 0">${esc(p.name)} — ${p.from ? `${esc(d.ui.from)} ` : ''}${esc(money(p.price, lang))} ${esc(p.unit)}</li>`)
     .join('')
-  const contact = lang === 'fr' ? '/fr/contact' : '/contact'
-  const work = lang === 'fr' ? '/fr/exemples' : '/exemples'
-  const pricing = lang === 'fr' ? '/fr/tarifs' : '/pricing'
-  const process = lang === 'fr' ? '/fr/processus' : '/process'
+  const contact = lang === 'fr' ? '/fr/contact/' : '/contact/'
+  const work = lang === 'fr' ? '/fr/exemples/' : '/exemples/'
+  const pricing = lang === 'fr' ? '/fr/tarifs/' : '/pricing/'
+  const process = lang === 'fr' ? '/fr/processus/' : '/process/'
   const more = lang === 'fr' ? ['Le travail', 'Les tarifs', 'La démarche'] : ['Work', 'Prices', 'How it works']
   return `<div style="max-width:680px;margin:0 auto;padding:32px 20px;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#121511;background:#fbf9f2">
       <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#3b7a1a">${esc(d.brand.city)}</p>
@@ -808,7 +817,7 @@ export function noScriptFor(lang: 'en' | 'fr'): string {
       : 'JavaScript is off, so the three questions are here as a plain list. Read them, then book the free 15-minute call or write to hello@utiligo.ca.'
   const pricesTitle = lang === 'fr' ? 'Les quatre prix' : 'The four prices'
   const cta = lang === 'fr' ? 'Réservez un appel gratuit de 15 minutes' : 'Book a free 15-minute call'
-  const href = lang === 'fr' ? '/fr/contact' : '/contact'
+  const href = lang === 'fr' ? '/fr/contact/' : '/contact/'
   const prices = [w.results.new, w.results.redesign, w.results.landing, w.results.care].map((r) => `${r.name} — ${r.price}`)
 
   const questions = w.questions
@@ -845,7 +854,7 @@ export function noScriptExamples(lang: 'en' | 'fr'): string {
   const items = x.items
     .map(
       (i) =>
-        `<li style="margin:0 0 14px"><a href="${i.demo}" style="color:#2a5a12;font-weight:600">${esc(i.name)}</a> — ${esc(i.tradeLabel)}<br><span style="color:#4b5348">${esc(i.line)}</span></li>`,
+        `<li style="margin:0 0 14px"><a href="${served(i.demo)}" style="color:#2a5a12;font-weight:600">${esc(i.name)}</a> — ${esc(i.tradeLabel)}<br><span style="color:#4b5348">${esc(i.line)}</span></li>`,
     )
     .join('')
 
@@ -854,7 +863,7 @@ export function noScriptExamples(lang: 'en' | 'fr'): string {
       <h1 style="font-size:28px;line-height:1.1;margin:8px 0">${esc(x.title)}</h1>
       <p style="margin:0 0 20px;color:#4b5348">${esc(intro)}</p>
       <ul style="margin:0;padding-left:20px">${items}</ul>
-      <p style="margin:24px 0 0"><a href="${lang === 'fr' ? '/fr/contact' : '/contact'}" style="color:#2a5a12">${esc(d.ui.callLabel)}</a></p>
+      <p style="margin:24px 0 0"><a href="${lang === 'fr' ? '/fr/contact/' : '/contact/'}" style="color:#2a5a12">${esc(d.ui.callLabel)}</a></p>
     </div>`
 }
 
@@ -870,7 +879,7 @@ export function noScriptFaq(lang: 'en' | 'fr'): string {
         `<h2 style="font-size:17px;line-height:1.3;margin:22px 0 6px">${esc(f.q)}</h2><p style="margin:0;color:#4b5348">${esc(f.a)}</p>`,
     )
     .join('')
-  const contact = lang === 'fr' ? '/fr/contact' : '/contact'
+  const contact = lang === 'fr' ? '/fr/contact/' : '/contact/'
 
   return `<div style="max-width:680px;margin:0 auto;padding:32px 20px;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#121511;background:#fbf9f2">
       <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#3b7a1a">${esc(d.eyebrow)}</p>
@@ -897,10 +906,10 @@ export function noScriptCheck(lang: 'en' | 'fr'): string {
   const bands = d.bands
     .map(
       (b) =>
-        `<li style="margin:0 0 14px"><strong>${esc(b.range)} — ${esc(b.name)}</strong><br><span style="color:#4b5348">${esc(b.meaning)}</span><br>${esc(b.step)} <a href="${b.href}" style="color:#2a5a12">${esc(b.cta)}</a></li>`,
+        `<li style="margin:0 0 14px"><strong>${esc(b.range)} — ${esc(b.name)}</strong><br><span style="color:#4b5348">${esc(b.meaning)}</span><br>${esc(b.step)} <a href="${served(b.href)}" style="color:#2a5a12">${esc(b.cta)}</a></li>`,
     )
     .join('')
-  const contact = lang === 'fr' ? '/fr/contact' : '/contact'
+  const contact = lang === 'fr' ? '/fr/contact/' : '/contact/'
   const link = SITE + d.href
 
   return `<div style="max-width:680px;margin:0 auto;padding:32px 20px;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#121511;background:#fbf9f2">
@@ -980,7 +989,7 @@ export function noScriptProcess(lang: 'en' | 'fr'): string {
     lang === 'fr'
       ? 'JavaScript est désactivé, alors la démarche est ici en texte. Les sept étapes sont dans l’ordre, avec ce que vous avez à la fin de chacune.'
       : 'JavaScript is off, so the process is here as plain text. The seven steps are in order, with what you have at the end of each one.'
-  const contact = lang === 'fr' ? '/fr/contact' : '/contact'
+  const contact = lang === 'fr' ? '/fr/contact/' : '/contact/'
   const steps = d.steps
     .map(
       (s, i) =>
@@ -1017,7 +1026,7 @@ export function noScriptTrade(lang: 'en' | 'fr', trade: TradeKey): string {
       : 'JavaScript is off, so the page is here as plain text. The three needs, the demo, the prices and the three answers are below.'
   const needsTitle = lang === 'fr' ? 'Ce qu’il faut' : 'What it takes'
   const pricesTitle = lang === 'fr' ? 'Les prix' : 'The prices'
-  const contact = lang === 'fr' ? '/fr/contact' : '/contact'
+  const contact = lang === 'fr' ? '/fr/contact/' : '/contact/'
   const needs = d.needs
     .map((n) => `<li style="margin:8px 0"><strong>${esc(n.title)}</strong><br><span style="color:#4b5348">${esc(n.body)}</span></li>`)
     .join('')
@@ -1035,7 +1044,7 @@ export function noScriptTrade(lang: 'en' | 'fr', trade: TradeKey): string {
       <p style="margin:0;color:#6b7268;font-size:14px">${esc(intro)}</p>
       <h2 style="font-size:20px;margin:26px 0 8px">${esc(needsTitle)}</h2>
       <ul style="margin:0;padding-left:20px">${needs}</ul>
-      <p style="margin:20px 0 0"><a href="${d.demo}" style="color:#2a5a12;font-weight:600">${esc(d.demoLine)}</a> ${esc(d.demoNote)}</p>
+      <p style="margin:20px 0 0"><a href="${served(d.demo)}" style="color:#2a5a12;font-weight:600">${esc(d.demoLine)}</a> ${esc(d.demoNote)}</p>
       <h2 style="font-size:20px;margin:26px 0 8px">${esc(pricesTitle)}</h2>
       <ul style="margin:0;padding-left:20px">${prices}</ul>
       <p style="margin:8px 0 0;color:#4b5348">${esc(d.pricesNote)}</p>
@@ -1058,7 +1067,7 @@ export function noScriptGuides(lang: 'en' | 'fr'): string {
         `<h2 style="font-size:18px;line-height:1.3;margin:22px 0 6px"><a href="${i.href}" style="color:#121511">${esc(i.title)}</a></h2><p style="margin:0;color:#4b5348">${esc(i.line)}</p>`,
     )
     .join('')
-  const contact = lang === 'fr' ? '/fr/contact' : '/contact'
+  const contact = lang === 'fr' ? '/fr/contact/' : '/contact/'
   return `<div style="max-width:680px;margin:0 auto;padding:32px 20px;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#121511;background:#fbf9f2">
       <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#3b7a1a">${esc(g.eyebrow)}</p>
       <h1 style="font-size:28px;line-height:1.1;margin:8px 0">${esc(g.title)}</h1>
@@ -1076,7 +1085,7 @@ export function noScriptGuide(lang: 'en' | 'fr', id: string): string {
   const g = (lang === 'fr' ? fr : en).guides
   const item = g.items.find((x) => x.id === id)
   if (!item) return ''
-  const contact = lang === 'fr' ? '/fr/contact' : '/contact'
+  const contact = lang === 'fr' ? '/fr/contact/' : '/contact/'
   const sections = item.sections
     .map(
       (s) =>
@@ -1086,7 +1095,7 @@ export function noScriptGuide(lang: 'en' | 'fr', id: string): string {
     )
     .join('')
   const links = item.links
-    .map((l) => `<a href="${l.href}" style="color:#2a5a12">${esc(l.label)}</a>`)
+    .map((l) => `<a href="${served(l.href)}" style="color:#2a5a12">${esc(l.label)}</a>`)
     .join(' · ')
   return `<div style="max-width:680px;margin:0 auto;padding:32px 20px;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#121511;background:#fbf9f2">
       <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#3b7a1a">${esc(g.eyebrow)}</p>

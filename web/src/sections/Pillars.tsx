@@ -7,7 +7,7 @@ import { LazySitePreview } from '../components/LazySitePreview'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { check, exemples, pillars, ui } from '../content'
-import { Link } from '../lib/router'
+import { Link, withSlash } from '../lib/router'
 
 /* Three demo cards. Each one names the trade, the neighbourhood and one thing
    the build does. No result numbers: a demo cannot claim one. */
@@ -47,7 +47,7 @@ export function Pillars() {
                   </dl>
                   <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1">
                     <a
-                      href={p.demo}
+                      href={withSlash(p.demo)}
                       className="inline-flex min-h-11 items-center gap-1 rounded-[8px] font-display text-[15px] font-semibold text-ink underline decoration-lime decoration-2 underline-offset-4 transition-colors duration-200 hover:text-leaf-deep focus-visible:outline-2 focus-visible:outline-leaf"
                     >
                       {ui.openDemo}

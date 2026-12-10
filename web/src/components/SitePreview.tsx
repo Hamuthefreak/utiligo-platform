@@ -99,7 +99,7 @@ function MobileSite({ trade }: { trade: DemoTrade }) {
           <a href={tel} className="round mt-1 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-lime font-display text-[14px] font-bold text-on-lime">
             <Phone className="size-4" aria-hidden /> {d.phone}
           </a>
-          <a href={`/demos/${s}`} className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-night font-display text-[13px] font-semibold text-on-dark">
+          <a href={`/demos/${s}/`} className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-night font-display text-[13px] font-semibold text-on-dark">
             {ui.openDemo}
             <ArrowRight className="size-4" aria-hidden />
           </a>
