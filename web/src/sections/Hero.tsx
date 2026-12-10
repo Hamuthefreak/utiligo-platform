@@ -191,10 +191,10 @@ export function Hero() {
         />
 
         {/* Logos on the grass */}
-        {/* A soft pool of dark behind the trade names: the grass behind them is
-            bright, and white type on it is hard to read without it. It is a
-            radial, so it has no straight edge of its own. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-[170px] z-40 bg-[radial-gradient(130%_120%_at_50%_72%,rgb(18_21_17/0.62),rgb(18_21_17/0.4)_58%,rgb(18_21_17/0)_84%)] px-5 pb-24 text-center sm:pb-28">
+        {/* A soft wash of dark behind the trade names: the grass behind them is
+            bright, and white type on it is hard to read without it. It fades at
+            both ends, so it has no edge of its own. */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-[170px] z-40 bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,rgb(18_21_17/0.42)_32%,rgb(18_21_17/0.5)_72%,rgb(18_21_17/0)_100%)] px-5 pb-24 text-center sm:pb-28">
           <Reveal delay={0.5}>
             <p className="text-[15px] font-medium text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.6)]">{hero.clientsLabel}</p>
             <ul className="mx-auto mt-4 flex max-w-[820px] flex-wrap items-center justify-center gap-x-10 sm:gap-x-14 gap-y-3 text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.55),0_1px_3px_rgb(0_0_0/0.35)]" aria-label={ui.clientsNav}>
