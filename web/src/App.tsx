@@ -153,7 +153,7 @@ export function App() {
 
   return (
     <>
-      <a href="#main" className="sr-only rounded-full bg-night px-4 py-2.5 text-[15px] font-medium text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70]">
+      <a href="#main" className="sr-only rounded-full bg-night px-5 text-[15px] font-medium text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:inline-flex focus:min-h-11 focus:items-center">
         {ui.skip}
       </a>
       <Nav />
