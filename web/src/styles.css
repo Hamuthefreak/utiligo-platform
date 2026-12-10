@@ -663,6 +663,12 @@
     mask-image: none;
   }
 
+  /* The not-found photo feathers at its bottom edge, like the home hero. */
+  .nf-photo {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 240px), rgb(0 0 0 / 0) 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 240px), rgb(0 0 0 / 0) 100%);
+  }
+
   /* Slow breathing on the painted scenes. Nothing jumps; nothing blocks a tap. */
   .ambient {
     animation: ambient-drift 28s ease-in-out infinite alternate;
