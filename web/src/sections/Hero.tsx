@@ -54,7 +54,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative overflow-hidden bg-sky [container-type:inline-size]"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,var(--color-sky)_0%,var(--color-sky)_calc(100%-300px),transparent_100%)] [container-type:inline-size]"
       style={{
         ['--mock-w' as string]: 'min(842px, 100cqw - 40px)',
         ['--scene-w' as string]: 'max(100cqw, 1100px)',
@@ -185,7 +185,7 @@ export function Hero() {
         */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[170px] bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,color-mix(in_oklab,var(--color-paper)_30%,transparent)_30%,color-mix(in_oklab,var(--color-paper)_70%,transparent)_62%,color-mix(in_oklab,var(--color-paper)_94%,transparent)_86%,var(--color-paper)_100%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[170px] bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,color-mix(in_oklab,var(--color-paper)_34%,transparent)_34%,color-mix(in_oklab,var(--color-paper)_68%,transparent)_66%,rgb(18_21_17/0)_100%)]"
         />
 
         {/* Logos on the grass */}
