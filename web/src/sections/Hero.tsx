@@ -197,14 +197,17 @@ export function Hero() {
             on a solid stop draws the straight line it was meant to hide. */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[170px] z-20 h-[260px] bg-[linear-gradient(to_bottom,rgb(26_48_10/0)_0%,rgb(26_48_10/0.5)_34%,rgb(26_48_10/0.62)_62%,rgb(26_48_10/0.24)_86%,rgb(26_48_10/0)_100%)]" />
         {/*
-          The meadow passes into the paper. The picture itself is feathered by
-          .hero-meadow's mask, and this gradient lays the section's own colour
-          over the join in four steps, so no straight edge shows at any width
-          and in either mode. It reaches full paper before the section ends.
+          The meadow passes into the paper, and this is the only thing that
+          does it. One ramp, from clear at the top to the section's own colour,
+          then solid paper to the very bottom of the box. It used to fade back
+          to clear at the last stop, and on a wide screen the picture is taller
+          than the stage: the cut edge of the grass showed through that clear
+          tail as a bright strip. Solid at the bottom means the picture and the
+          page end in the same colour, so there is nothing to see.
         */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[240px] bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,color-mix(in_oklab,var(--color-paper)_30%,transparent)_32%,color-mix(in_oklab,var(--color-paper)_64%,transparent)_58%,color-mix(in_oklab,var(--color-paper)_94%,transparent)_74%,var(--color-paper)_84%,rgb(18_21_17/0)_100%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[300px] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-paper)_0%,transparent)_0%,color-mix(in_oklab,var(--color-paper)_50%,transparent)_20%,var(--color-paper)_45%,var(--color-paper)_100%)]"
         />
 
         {/* Logos on the grass */}

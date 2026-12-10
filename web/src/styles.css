@@ -676,20 +676,13 @@
     color: var(--color-ink);
   }
   /*
-    The painted meadow thins out at its own bottom edge, so the picture hands
-    over to the section under it instead of ending on a line. A mask, not a
-    filter: it costs nothing to scroll and keeps the picture sharp above it.
+    No mask on the meadow. A mask fades the picture to nothing at its own
+    bottom edge, and on a wide screen the picture is taller than the stage, so
+    the section's overflow cut it while it was still bright: a strip of grass
+    with a straight edge under the fade. The picture is covered by the paper
+    overlay in Hero.tsx instead, which ends solid, so there is no edge to see.
   */
-  .hero-meadow {
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 70px), rgb(0 0 0 / 0) 100%);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 70px), rgb(0 0 0 / 0) 100%);
-  }
-
-  /*
-    The near hills stand in front of the demo window and have a straight top
-    edge of their own. They stay solid: a fade here would turn them see-through
-    over the window and show that edge against the fading meadow behind them.
-  */
+  .hero-meadow,
   .hero-front {
     -webkit-mask-image: none;
     mask-image: none;
