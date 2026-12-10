@@ -28,7 +28,7 @@ export function Footer() {
               <ul className="mt-4 flex flex-col gap-2">
                 {c.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="inline-flex min-h-11 items-center rounded-[6px] text-[15.5px] text-muted underline decoration-transparent decoration-1 underline-offset-4 transition-[color,text-decoration-color] duration-200 hover:text-leaf hover:decoration-leaf/60 focus-visible:outline-2 focus-visible:outline-leaf">
+                    <Link href={l.href} className="inline-flex min-h-11 min-w-11 items-center rounded-[6px] text-[15.5px] text-muted underline decoration-transparent decoration-1 underline-offset-4 transition-[color,text-decoration-color] duration-200 hover:text-leaf hover:decoration-leaf/60 focus-visible:outline-2 focus-visible:outline-leaf">
                       {l.label}
                     </Link>
                   </li>
@@ -39,7 +39,7 @@ export function Footer() {
         </div>
         <div className="mt-14 flex flex-col justify-between gap-1 border-t border-line pt-6 sm:items-center text-[15px] text-faint sm:flex-row">
           <p>{footer.legal}</p>
-          <a href={`mailto:${brand.email}`} className="inline-flex min-h-11 items-center self-start rounded-[6px] transition-colors hover:text-leaf focus-visible:outline-2 focus-visible:outline-leaf">
+          <a href={`mailto:${brand.email}`} className="inline-flex min-h-11 min-w-11 items-center self-start rounded-[6px] transition-colors hover:text-leaf focus-visible:outline-2 focus-visible:outline-leaf">
             {brand.email}
           </a>
         </div>

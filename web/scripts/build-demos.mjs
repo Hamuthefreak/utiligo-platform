@@ -366,16 +366,16 @@ function page(d) {
   const trust = d.trust.map((x) => `<li>${bi(x)}</li>`).join('')
 
   return `<!doctype html>
-<html lang="en">
+<html lang="en" data-title-en="${esc(d.name)} — demo site by Utiligo" data-title-fr="${esc(d.name)} — site de démonstration par Utiligo" data-desc-en="${esc(d.desc.en)}" data-desc-fr="${esc(d.desc.fr)}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${esc(d.name)} — demo site by Utiligo</title>
-<meta name="description" content="${esc(d.desc.en)}" />
+<title>${esc(d.name)} — démo Utiligo</title>
+<meta name="description" content="${esc(d.desc.fr)}" />
 <link rel="canonical" href="https://utiligo.ca/demos/${d.slug}" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="${esc(d.name)} — demo site by Utiligo" />
-<meta property="og:description" content="${esc(d.desc.en)}" />
+<meta property="og:title" content="${esc(d.name)} — démo Utiligo" />
+<meta property="og:description" content="${esc(d.desc.fr)}" />
 <meta property="og:image" content="https://utiligo.ca/share/demo-${d.slug}.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -388,12 +388,12 @@ function page(d) {
 <body>
 ${phoneSprite}
 
-<aside class="strip" aria-label="Demo notice">
+<aside class="strip" aria-label="Démo / Demo">
   <div class="wrap">
-    <span>Demo site made by Utiligo · <span lang="fr">Ce site est une démonstration</span></span>
+    <span>${bi(t('Demo site made by Utiligo', 'Site de démonstration fait par Utiligo'))}</span>
     <span class="tools">
       <button type="button" data-lang-toggle aria-label="Lire ce site en français">FR</button>
-      <a href="/">Back to Utiligo</a>
+      <a href="/" data-home>${bi(t('Back to Utiligo', 'Retour à Utiligo'))}</a>
     </span>
   </div>
 </aside>
@@ -466,7 +466,7 @@ ${hoursRows}
           <h2>${bi(d.placeTitle)}</h2>
           <p class="addr" style="margin-top:1rem">${esc(d.addr[0])}</p>
           <p>${esc(d.addr[1])}</p>
-          <p><a href="tel:${d.tel}">${d.phone}</a></p>
+          <p><a class="tel-link" href="tel:${d.tel}">${d.phone}</a></p>
           <p>${bi(d.area)}</p>
           <p>${bi(d.metro)}</p>
           <img class="map" src="/demos/map.svg" width="320" height="190" loading="lazy" decoding="async" alt="${esc(d.addr[0])}, near ${esc(place[d.slug].cross)}, ${esc(place[d.slug].hood)}" />
@@ -501,8 +501,8 @@ ${hoursRows}
 
 <footer class="site">
   <div class="wrap">
-    <p>Demo site made by Utiligo — <a href="/">utiligo.ca</a></p>
-    <p><a href="/contact">${bi(t('Want one like this?', 'Vous en voulez un comme ça?'))}</a></p>
+    <p>${bi(t('Demo site made by Utiligo', 'Site de démonstration fait par Utiligo'))} — <a href="/" data-home>utiligo.ca</a></p>
+    <p><a href="/contact" data-contact>${bi(t('Want one like this?', 'Vous en voulez un comme ça?'))}</a></p>
   </div>
 </footer>
 

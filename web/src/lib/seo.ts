@@ -117,9 +117,9 @@ export const pages: Record<string, PageSeo> = {
   '/fr/exemples': {
     path: '/fr/exemples',
     lang: 'fr',
-    title: 'Six sites de démonstration pour commerces de Montréal | Utiligo',
+        title: 'Sept sites de démonstration pour commerces de Montréal | Utiligo',
     description:
-      'Six sites de démonstration : un café, un électricien, un salon, un barbier, une clinique et un dépanneur. Ouvrez-en un sur votre téléphone.',
+      'Sept sites de démonstration : un café, un électricien, un salon, un barbier, une clinique, un dépanneur et un plombier. Ouvrez-en un sur votre téléphone.',
     image: '/share/fr-exemples.png',
     imageAlt: 'Le logo Utiligo et le mot Exemples sur fond de papier.',
     alternate: '/exemples',
@@ -466,11 +466,15 @@ export const pages: Record<string, PageSeo> = {
   },
 }
 
+/*
+  Apache serves one 404.html for every wrong address, in both languages, so
+  this head names both. The Worker uses notFoundFr under /fr instead.
+*/
 export const notFound: PageSeo = {
   path: '/404',
   lang: 'en',
-  title: 'Page not found | Utiligo',
-  description: 'This page does not exist. Go back to the Utiligo home page.',
+  title: 'Page introuvable · Page not found | Utiligo',
+  description: 'Cette page n’existe pas. This page does not exist.',
   image: '/share/home.png',
   imageAlt: 'The Utiligo mark above the wordmark utiligo.',
   alternate: '/',

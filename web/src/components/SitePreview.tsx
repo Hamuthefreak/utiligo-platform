@@ -69,7 +69,7 @@ function MobileSite({ trade }: { trade: DemoTrade }) {
             <span className="grid size-6 place-items-center rounded-[7px] bg-lime font-display text-[10px] font-extrabold text-on-lime">{d.brand.slice(0, 1)}</span>
             {d.brand}
           </span>
-          <a href={tel} className="grid size-9 place-items-center rounded-full bg-wash text-ink" aria-label={d.phone}>
+          <a href={tel} className="grid size-11 place-items-center rounded-full bg-wash text-ink" aria-label={d.phone}>
             <Phone className="size-4" aria-hidden />
           </a>
         </div>

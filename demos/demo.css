@@ -201,6 +201,18 @@ footer.site { padding: 2.2rem 0; font-size: 13.5px; color: var(--muted); }
 footer.site .wrap { display: flex; gap: 0.8rem 1.5rem; justify-content: space-between; flex-wrap: wrap; align-items: center; }
 footer.site a { color: var(--ink); text-underline-offset: 3px; }
 
+/*
+  Every tap target is at least 44 px on a phone. The padding is invisible:
+  the text stays where it is and the box around it grows.
+*/
+.strip a, .strip button, nav.top a, .brand, .head-call, footer.site a, .callhours a, .tel-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.strip button { min-width: 44px; justify-content: center; }
+.strip a { padding-inline: 0.25rem; }
+
 /* Motion: one gentle rise per block, nothing else */
 .rise { opacity: 0; transform: translateY(14px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); transition-delay: var(--d, 0ms); }
 .rise.in { opacity: 1; transform: none; }

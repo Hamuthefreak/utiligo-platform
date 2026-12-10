@@ -1,4 +1,4 @@
-import { ui } from '../content'
+import { getLang, ui } from '../content'
 import { cx } from '../lib/cx'
 import { Link } from '../lib/router'
 
@@ -26,7 +26,7 @@ export function LogoMark({ className }: { className?: string }) {
 */
 export function Logo({ className, mark = true, tone = 'ink' }: { className?: string; mark?: boolean; tone?: 'ink' | 'white' }) {
   return (
-    <Link href="/" className={cx('round inline-flex min-h-11 w-fit items-center gap-2.5 rounded-[10px] py-1 focus-visible:outline-2 focus-visible:outline-leaf sm:min-h-0', className)} aria-label={ui.home}>
+    <Link href={getLang() === 'fr' ? '/fr' : '/'} className={cx('round inline-flex min-h-11 w-fit items-center gap-2.5 rounded-[10px] py-1 focus-visible:outline-2 focus-visible:outline-leaf sm:min-h-0', className)} aria-label={ui.home}>
       {mark ? <LogoMark /> : null}
       <span className={cx('font-display text-[21px] font-extrabold leading-none tracking-[-0.05em]', tone === 'white' ? 'text-white' : 'text-ink')}>utiligo.</span>
     </Link>
