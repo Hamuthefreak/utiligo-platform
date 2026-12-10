@@ -24,7 +24,7 @@ export function Pillars() {
                 pad="none"
                 className="group flex h-full flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-brand)] hover:-translate-y-1 hover:border-line-strong hover:shadow-raised"
               >
-                <div className="flex h-[236px] items-center bg-[linear-gradient(180deg,#eaf0e4,#fbf9f2)] px-5 py-6">
+                <div className="flex h-[236px] items-center bg-[linear-gradient(180deg,var(--color-wash),var(--color-card))] px-5 py-6">
                   <div className="flex h-full w-full items-center justify-center">
                     <Suspense fallback={<div className="h-full w-[158px] rounded-[22px] bg-card" />}>
                       <LazySitePreview variant="phone" word={p.word} kicker={p.kicker} action={p.action} image={p.image} />

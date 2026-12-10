@@ -72,7 +72,7 @@ export function Hero() {
           ))}
         </h1>
         <p
-          className="rise-in mt-4 max-w-[480px] text-[16px] leading-[1.55] text-[#1d221c]"
+          className="rise-in mt-4 max-w-[480px] text-[16px] leading-[1.55] text-body"
           style={{ ['--rise' as string]: '12px', ['--rise-delay' as string]: '0.1s' }}
         >
           {hero.lede}
@@ -97,7 +97,7 @@ export function Hero() {
           aria-hidden
           width={1536}
           height={1024}
-          className="pointer-events-none absolute left-1/2 z-0 max-w-none -translate-x-1/2 select-none"
+          className="hero-meadow pointer-events-none absolute left-1/2 z-0 max-w-none -translate-x-1/2 select-none"
           style={{ width: 'var(--scene-w)', top: `calc(var(--ridge) - var(--scene-w) * ${RIDGE_AT})` }}
           fetchPriority="high"
           decoding="async"
@@ -106,7 +106,7 @@ export function Hero() {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 z-0"
-          style={{ top: `calc(var(--ridge) - var(--scene-w) * ${RIDGE_AT} - 2px)`, height: `calc(var(--scene-w) * ${RIDGE_AT})`, background: 'linear-gradient(to bottom, #b8d5ec, rgb(214 230 240 / 0.5) 22%, rgb(240 238 228 / 0.16) 75%, transparent)' }}
+          style={{ top: `calc(var(--ridge) - var(--scene-w) * ${RIDGE_AT} - 2px)`, height: `calc(var(--scene-w) * ${RIDGE_AT})`, background: 'linear-gradient(to bottom, var(--color-sky), color-mix(in oklab, var(--color-sky) 50%, transparent) 22%, color-mix(in oklab, var(--color-paper) 16%, transparent) 75%, transparent)' }}
         />
 
         <div ref={stage} className="relative z-10 mx-auto" style={{ width: 'var(--mock-w)' }}>
@@ -131,7 +131,7 @@ export function Hero() {
           aria-hidden
           width={1536}
           height={1024}
-          className="pointer-events-none absolute left-1/2 z-20 max-w-none -translate-x-1/2 select-none"
+          className="hero-meadow pointer-events-none absolute left-1/2 z-20 max-w-none -translate-x-1/2 select-none"
           style={{ width: 'var(--scene-w)', top: `calc(var(--ridge) - var(--scene-w) * ${RIDGE_AT})` }}
           fetchPriority="low"
           decoding="async"

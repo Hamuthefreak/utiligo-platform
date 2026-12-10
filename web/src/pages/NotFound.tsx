@@ -15,7 +15,7 @@ export function NotFound() {
             {ui.nfTitle}
           </h1>
           <p className="mt-4 text-[16px] leading-relaxed text-body">
-            {ui.nfBody} <code className="rounded-[6px] bg-white/70 py-0.5 pl-1.5 pr-1 font-mono text-[15px] text-ink">{path}</code>. {ui.nfBody2}
+            {ui.nfBody} <code className="rounded-[6px] bg-card/80 py-0.5 pl-1.5 pr-1 font-mono text-[15px] text-ink">{path}</code>. {ui.nfBody2}
           </p>
           <div className="mt-7 flex flex-wrap gap-2.5">
             <Button href={getLang() === 'fr' ? '/fr' : '/'} arrow>

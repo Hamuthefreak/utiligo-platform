@@ -100,19 +100,19 @@ export function ContactPage() {
           <div className="flex flex-wrap gap-2">
             <Link
               href={faqPage.href}
-              className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-card px-4 font-display text-[15px] font-semibold text-ink transition-colors duration-200 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+              className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-card px-4 font-display text-[15px] font-semibold text-ink transition-colors duration-200 hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
             >
               {faqPage.contactLink}
             </Link>
             <Link
               href={check.href}
-              className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-card px-4 font-display text-[15px] font-semibold text-ink transition-colors duration-200 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+              className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-card px-4 font-display text-[15px] font-semibold text-ink transition-colors duration-200 hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
             >
               {check.homeLine}
             </Link>
             <Link
               href={onePager.href}
-              className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-card px-4 font-display text-[15px] font-semibold text-ink transition-colors duration-200 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+              className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-card px-4 font-display text-[15px] font-semibold text-ink transition-colors duration-200 hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
             >
               {onePager.contactLink}
             </Link>

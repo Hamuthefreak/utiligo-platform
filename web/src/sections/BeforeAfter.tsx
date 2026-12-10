@@ -95,13 +95,13 @@ export function BeforeAfter({ size = 'home' }: { size?: 'home' | 'full' }) {
 
               <span
                 aria-hidden
-                className="pointer-events-none absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 font-display text-[15px] font-semibold text-ink shadow-card ring-1 ring-line"
+                className="pointer-events-none absolute left-3 top-3 rounded-full bg-card/95 px-3 py-1 font-display text-[15px] font-semibold text-ink shadow-card ring-1 ring-line"
               >
                 {compare.before}
               </span>
               <span
                 aria-hidden
-                className="pointer-events-none absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 font-display text-[15px] font-semibold text-ink shadow-card ring-1 ring-line"
+                className="pointer-events-none absolute right-3 top-3 rounded-full bg-card/95 px-3 py-1 font-display text-[15px] font-semibold text-ink shadow-card ring-1 ring-line"
               >
                 {compare.after}
               </span>
@@ -124,12 +124,12 @@ export function BeforeAfter({ size = 'home' }: { size?: 'home' | 'full' }) {
               >
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white/90 shadow-[0_0_0_1px_rgb(0_0_0/0.10)]"
+                  className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-card/90 shadow-[0_0_0_1px_rgb(0_0_0/0.10)]"
                   style={{ left: `${pos}%` }}
                 />
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-raised ring-1 ring-black/10"
+                  className="pointer-events-none absolute top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-card text-ink shadow-raised ring-1 ring-black/10"
                   style={{ left: `${pos}%` }}
                 >
                   <ChevronsLeftRight className="size-5" />

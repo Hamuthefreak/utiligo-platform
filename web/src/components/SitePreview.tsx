@@ -53,7 +53,7 @@ function PhoneSite({ word, kicker, action, image }: { word: string; kicker: stri
       <div className="flex shrink-0 flex-col gap-2 px-3 pb-3 pt-2.5">
         <p className="text-[7px] font-semibold uppercase tracking-[0.08em] text-leaf">{kicker}</p>
         <p className="font-display text-[16px] font-extrabold leading-[1.05] tracking-[-0.04em] text-ink">{word}</p>
-        <span className="round mt-auto inline-flex h-6 items-center justify-center gap-1 self-start rounded-full bg-lime px-3 font-display text-[8px] font-bold text-ink">
+        <span className="round mt-auto inline-flex h-6 items-center justify-center gap-1 self-start rounded-full bg-lime px-3 font-display text-[8px] font-bold text-on-lime">
           {action}
           <ArrowRight className="size-2.5" aria-hidden />
         </span>
@@ -74,19 +74,19 @@ function BrowserSite({ trade }: { trade: DemoTrade }) {
     <div className="flex h-[720px] w-[1200px] flex-col overflow-hidden rounded-[18px] bg-card text-left text-[13px] text-body">
       {/* Browser chrome */}
       <div className="flex h-11 shrink-0 items-center gap-2 border-b border-line bg-wash px-4">
-        <span className="round size-2.5 rounded-full bg-[#d9dcd6]" aria-hidden />
-        <span className="round size-2.5 rounded-full bg-[#d9dcd6]" aria-hidden />
-        <span className="round size-2.5 rounded-full bg-[#d9dcd6]" aria-hidden />
+        <span className="round size-2.5 rounded-full bg-line-strong" aria-hidden />
+        <span className="round size-2.5 rounded-full bg-line-strong" aria-hidden />
+        <span className="round size-2.5 rounded-full bg-line-strong" aria-hidden />
         <span className="ml-4 flex h-6 flex-1 items-center rounded-[6px] bg-card px-3 text-[11px] text-faint ring-1 ring-inset ring-line">{d.url}</span>
       </div>
 
       {/* Nav over the painted scene, so the mock still reads at every crop */}
       <div className="relative min-h-0 flex-1 overflow-hidden">
         <img src={images.heroWork} alt={ui.altWork} width={800} height={455} className="ambient absolute inset-0 size-full object-cover object-[52%_38%]" decoding="async" />
-        <div aria-hidden className="absolute inset-x-0 top-0 h-[96px] bg-[linear-gradient(180deg,rgb(252_250_244/0.94),rgb(252_250_244/0.6)_58%,transparent)]" />
+        <div aria-hidden className="absolute inset-x-0 top-0 h-[96px] bg-[linear-gradient(180deg,color-mix(in_oklab,var(--color-card)_94%,transparent),color-mix(in_oklab,var(--color-card)_60%,transparent)_58%,transparent)]" />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-10 pt-5">
           <span className="flex items-center gap-2 font-display text-[16px] font-extrabold tracking-[-0.04em] text-ink">
-            <span className="grid size-6 place-items-center rounded-[7px] bg-lime font-display text-[10px] font-extrabold text-ink">{d.brand.slice(0, 1)}</span>
+            <span className="grid size-6 place-items-center rounded-[7px] bg-lime font-display text-[10px] font-extrabold text-on-lime">{d.brand.slice(0, 1)}</span>
             {d.brand}
           </span>
           <div className="flex items-center gap-5 text-[11.5px] text-ink/70">
@@ -114,7 +114,7 @@ function BrowserSite({ trade }: { trade: DemoTrade }) {
 
         {/* One card, five views. The card keeps its height so a tap never
             moves the page under the pointer. */}
-        <div className="absolute left-10 top-[70px] min-h-[212px] w-[470px] rounded-[16px] bg-[#fdfbf4]/94 p-5 shadow-[0_20px_44px_-22px_rgb(18_21_17/0.4)] ring-1 ring-white/70 backdrop-blur-sm">
+        <div className="absolute left-10 top-[70px] min-h-[212px] w-[470px] rounded-[16px] bg-card/94 p-5 shadow-[0_20px_44px_-22px_rgb(18_21_17/0.4)] ring-1 ring-line backdrop-blur-sm">
           <div key={view} className="demo-view" aria-live="polite">
             {view === 'home' ? <HomeView d={d} onCall={() => setView('call')} onServices={() => setView('services')} /> : null}
             {view === 'services' ? <ListView title={d.nav.services} rows={d.services} /> : null}
@@ -138,7 +138,7 @@ function HomeView({ d, onCall, onServices }: { d: Demo; onCall: () => void; onSe
       {/* A picture of a site, not a heading: the mock must not break the page outline. */}
       <p className="mt-1.5 font-display text-[31px] font-bold leading-[1.02] tracking-[-0.045em] text-ink">{d.title}</p>
       <div className="mt-3 flex items-center gap-2">
-        <button type="button" onClick={onCall} className="round inline-flex h-8 items-center gap-1.5 rounded-full bg-lime px-4 font-display text-[11.5px] font-semibold text-ink transition-colors duration-150 hover:bg-lime-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf">
+        <button type="button" onClick={onCall} className="round inline-flex h-8 items-center gap-1.5 rounded-full bg-lime px-4 font-display text-[11.5px] font-semibold text-on-lime transition-colors duration-150 hover:bg-lime-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf">
           <Phone className="size-3" aria-hidden /> {d.primary}
         </button>
         <button type="button" onClick={onServices} className="round inline-flex h-8 items-center rounded-full bg-card px-4 font-display text-[11.5px] font-semibold text-ink ring-1 ring-inset ring-line-strong transition-colors duration-150 hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf">
@@ -188,7 +188,7 @@ function CallView({ d }: { d: Demo }) {
       <p className="font-display text-[11px] font-semibold uppercase tracking-[0.1em] text-leaf">{d.call}</p>
       <p className="mt-1 font-display text-[30px] font-bold leading-[1.05] tracking-[-0.04em] tabular-nums text-ink">{d.phone}</p>
       <p className="mt-1 text-[12px] text-body">{d.phoneNote}</p>
-      <a href={`tel:${d.phone.replace(/\s/g, '')}`} className="round mt-3 inline-flex h-8 items-center gap-1.5 rounded-full bg-lime px-4 font-display text-[11.5px] font-semibold text-ink transition-colors duration-150 hover:bg-lime-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf">
+      <a href={`tel:${d.phone.replace(/\s/g, '')}`} className="round mt-3 inline-flex h-8 items-center gap-1.5 rounded-full bg-lime px-4 font-display text-[11.5px] font-semibold text-on-lime transition-colors duration-150 hover:bg-lime-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf">
         <Phone className="size-3" aria-hidden /> {d.primary}
       </a>
     </>

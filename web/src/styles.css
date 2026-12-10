@@ -72,6 +72,8 @@
   --color-lime-hover: #8fd85d;
   --color-lime-press: #7fcb4c;
   --color-lime-soft: #e6f8d8;
+  /* Text on a lime fill stays dark in both modes: lime is a light colour. */
+  --color-on-lime: #121511;
   --color-leaf: #3b7a1a;
   --color-leaf-deep: #2a5a12;
   --color-night: #141714;
@@ -139,6 +141,66 @@
 @supports (transition-timing-function: linear(0, 1)) {
   :root {
     --ease-spring: linear(0, 0.42 10%, 0.72 20%, 0.867 30%, 0.95 45%, 0.985 62%, 0.997 80%, 1);
+  }
+}
+
+/*
+  Dark mode follows the system. The paper becomes a dark ink surface, ink
+  becomes the light text, and the lime stays the one accent. Every colour is a
+  token, so the header, cards, forms and the demo frame follow without a
+  second set of rules. Nothing flashes: the tokens are in the first stylesheet.
+*/
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --color-sky: #0d1216;
+    --color-haze: #11171b;
+    --color-paper: #121511;
+    --color-card: #1a1e1a;
+    --color-wash: #1f241f;
+    --color-wash-2: #262b25;
+    --color-line: #2c312b;
+    --color-line-strong: #3b413a;
+
+    --color-ink: #f4f2ea;
+    --color-body: #d6d4cb;
+    --color-muted: #b0aea5;
+    --color-faint: #9b998f;
+    --color-on-dark: #121511;
+
+    --color-lime: #9fe270;
+    --color-lime-hover: #aeea82;
+    --color-lime-press: #9adf6a;
+    --color-lime-soft: #24301a;
+    --color-leaf: #a9d97c;
+    --color-leaf-deep: #c6e9a1;
+    --color-night: #2a2f29;
+    --color-night-hover: #343a33;
+
+    --color-ok: #7fd08a;
+    --color-ok-soft: #1c2a1e;
+    --color-warn: #e0b25c;
+    --color-warn-soft: #2a2317;
+    --color-bad: #ff9a8a;
+    --color-bad-soft: #2c1a17;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 24px -12px rgb(0 0 0 / 0.5);
+    --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 48px -18px rgb(0 0 0 / 0.6);
+    --shadow-mock: 0 30px 80px -30px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.3);
+    --shadow-pop: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+
+  /* The painted meadow is a daylight scene: a dusk wash keeps it from glaring
+     and lets the white type on it stay readable. */
+  .hero-meadow {
+    filter: brightness(0.52) saturate(0.72) contrast(1.02);
+  }
+
+  /* The no-JS page is drawn with inline styles, so it needs its own switch. */
+  #nojs > div {
+    background: #121511 !important;
+    color: #f4f2ea !important;
   }
 }
 

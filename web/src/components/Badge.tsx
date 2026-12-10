@@ -11,7 +11,7 @@ export function Badge({ tone = 'neutral', size = 'sm', children, className, dot 
       className={cx(
         'inline-flex items-center gap-1.5 whitespace-nowrap font-medium leading-none',
         size === 'sm' ? 'h-6 rounded-[7px] px-2 text-[13px]' : 'round h-9 rounded-full px-4 text-[15px]',
-        tone === 'lime' && 'bg-lime text-ink',
+        tone === 'lime' && 'bg-lime text-on-lime',
         tone === 'neutral' && 'bg-wash-2 text-body',
         tone === 'dark' && 'bg-night text-on-dark',
         tone === 'ok' && 'bg-ok-soft text-ok',

@@ -24,10 +24,10 @@ const base =
   an edge. The keyboard focus ring stays (see `base`).
 */
 const variants: Record<ButtonVariant, string> = {
-  lime: 'bg-lime text-ink hover:bg-lime-hover hover:shadow-[0_10px_24px_-14px_rgb(18_21_17/0.55)] data-[force=hover]:bg-lime-hover active:bg-lime-press data-[force=pressed]:bg-lime-press',
+  lime: 'bg-lime text-on-lime hover:bg-lime-hover hover:shadow-[0_10px_24px_-14px_rgb(18_21_17/0.55)] data-[force=hover]:bg-lime-hover active:bg-lime-press data-[force=pressed]:bg-lime-press',
   dark: 'bg-night text-on-dark hover:bg-night-hover hover:shadow-[0_10px_24px_-14px_rgb(18_21_17/0.55)] data-[force=hover]:bg-night-hover active:bg-black data-[force=pressed]:bg-black',
   outline: 'bg-wash text-ink hover:bg-wash-2 hover:shadow-[0_10px_24px_-16px_rgb(18_21_17/0.4)] data-[force=hover]:bg-wash-2 active:bg-line data-[force=pressed]:bg-line',
-  white: 'bg-white/90 text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)] backdrop-blur hover:bg-white hover:shadow-[0_10px_24px_-16px_rgb(18_21_17/0.35)] data-[force=hover]:bg-white active:bg-wash data-[force=pressed]:bg-wash',
+  white: 'bg-card/90 text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)] backdrop-blur hover:bg-card hover:shadow-[0_10px_24px_-16px_rgb(18_21_17/0.35)] data-[force=hover]:bg-card active:bg-wash data-[force=pressed]:bg-wash',
   ghost: 'text-body hover:bg-ink/[0.05] data-[force=hover]:bg-ink/[0.05] active:bg-ink/[0.09] data-[force=pressed]:bg-ink/[0.09]',
 }
 

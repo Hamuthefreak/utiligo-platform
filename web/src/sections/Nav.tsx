@@ -57,8 +57,8 @@ export function Nav() {
                     href={n.href}
                     aria-current={on ? 'page' : undefined}
                     className={cx(
-                      'round relative inline-flex h-9 items-center rounded-full px-3 text-[15px] font-medium text-ink transition-colors hover:bg-white/50 focus-visible:outline-2 focus-visible:outline-leaf',
-                      on && 'bg-white/60',
+                      'round relative inline-flex h-9 items-center rounded-full px-3 text-[15px] font-medium text-ink transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-leaf',
+                      on && 'bg-ink/10',
                     )}
                   >
                     {n.label}
@@ -80,7 +80,7 @@ export function Nav() {
             onClick={() => setOpen(true)}
             aria-label={ui.openMenu}
             aria-expanded={open}
-            className="round grid size-11 place-items-center rounded-full bg-white/70 text-ink backdrop-blur focus-visible:outline-2 focus-visible:outline-leaf md:hidden"
+            className="round grid size-11 place-items-center rounded-full bg-card/80 text-ink backdrop-blur focus-visible:outline-2 focus-visible:outline-leaf md:hidden"
           >
             <Menu className="size-5" aria-hidden />
           </button>

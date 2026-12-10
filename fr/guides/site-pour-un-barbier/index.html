@@ -3,8 +3,14 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light">
-    <meta name="theme-color" content="#b8d5ec">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#b8d5ec" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121511" media="(prefers-color-scheme: dark)">
+    <!--
+      The boot screen is inline so it paints before the stylesheet. In dark
+      mode it needs its own colours, or the first frame flashes light.
+    -->
+    <style>@media (prefers-color-scheme:dark){html,body{background:#121511}#boot,#boot *{color:#f4f2ea!important;background-color:#0000!important;border-color:#2c312b!important}}</style>
     <title>Ce qu’un site de barbier doit faire | Utiligo</title>
     <meta name="description" content="Des photos de vos vraies coupes, les prix d’une coupe et d’une barbe, vos heures, sans rendez-vous ou sur rendez-vous, une carte et un seul geste pour appeler.">
     <link rel="canonical" href="https://utiligo.ca/fr/guides/site-pour-un-barbier">
@@ -46,8 +52,8 @@
     <noscript><style>#boot{display:none}</style></noscript>
     <!-- Only the heading face is preloaded: the body face loads with swap. -->
     <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="/assets/index-CS1-upei.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-yn12jPc4.css">
+    <script type="module" crossorigin src="/assets/index-WL9CnSFn.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DG7K1fEu.css">
   </head>
   <body>
     <noscript><div id="nojs"><div style="max-width:680px;margin:0 auto;padding:32px 20px;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#121511;background:#fbf9f2">

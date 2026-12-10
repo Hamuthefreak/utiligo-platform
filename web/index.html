@@ -3,8 +3,27 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light">
-    <meta name="theme-color" content="#b8d5ec">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#b8d5ec" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121511" media="(prefers-color-scheme: dark)">
+    <!--
+      The boot screen is inline so it paints before the stylesheet. In dark
+      mode it needs its own colours, or the first frame flashes light.
+    -->
+    <style>
+      @media (prefers-color-scheme: dark) {
+        html,
+        body {
+          background: #121511;
+        }
+        #boot,
+        #boot * {
+          background-color: transparent !important;
+          color: #f4f2ea !important;
+          border-color: #2c312b !important;
+        }
+      }
+    </style>
     <!--SEO-->
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="apple-mobile-web-app-capable" content="yes">

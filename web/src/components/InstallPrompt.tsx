@@ -47,7 +47,7 @@ export function InstallPrompt() {
         <button
           type="button"
           onClick={install}
-          className="mt-2 inline-flex h-11 items-center rounded-full bg-lime px-4 font-display text-[15px] font-semibold text-ink transition-colors hover:bg-lime-hover focus-visible:outline-2 focus-visible:outline-leaf"
+          className="mt-2 inline-flex h-11 items-center rounded-full bg-lime px-4 font-display text-[15px] font-semibold text-on-lime transition-colors hover:bg-lime-hover focus-visible:outline-2 focus-visible:outline-leaf"
         >
           {ui.installButton}
         </button>
@@ -56,7 +56,7 @@ export function InstallPrompt() {
         type="button"
         onClick={() => setDismissed(true)}
         aria-label={ui.installClose}
-        className="round -mr-1 -mt-1 grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-white/70 hover:text-ink focus-visible:outline-2 focus-visible:outline-leaf"
+        className="round -mr-1 -mt-1 grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-ink/5 hover:text-ink focus-visible:outline-2 focus-visible:outline-leaf"
       >
         <X className="size-4" aria-hidden />
       </button>
