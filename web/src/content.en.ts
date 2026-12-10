@@ -219,7 +219,7 @@ export const en = {
     byTrade: 'By trade',
     moreTitle: 'Want one like these?',
     moreBody: 'Fifteen minutes on the phone is enough to know which of these fits your trade.',
-    moreCta: 'Free 15-minute call',
+    moreCta: 'Free call',
   },
 
   /*
@@ -901,7 +901,7 @@ export const en = {
     ] as { q: string; a: string }[],
     endTitle: 'Still not sure?',
     endBody: 'Call me for 15 minutes. No charge, and no sales pitch.',
-    endLabel: 'Book a free 15-minute call',
+    endLabel: 'Book a free call',
     pricesHref: '/pricing',
     pricesLabel: 'See the prices',
     contactTitle: 'Before you write to me',
@@ -980,7 +980,7 @@ export const en = {
     ] as { id: string; range: string; name: string; meaning: string; step: string; cta: string; href: string }[],
     callTitle: 'Not sure what to do with the score?',
     callBody: 'Fifteen minutes on the phone is enough. No charge, and no sales pitch.',
-    callLabel: 'Book a free 15-minute call',
+    callLabel: 'Book a free call',
     sendTitle: 'Send this to someone',
     sendBody: 'Copy the link, or send it by email with a short line already written.',
     copy: 'Copy the link',
@@ -1031,7 +1031,7 @@ export const en = {
     byline: 'Utiligo, Montreal',
     date: 'December 9, 2026',
     related: 'Where to go next',
-    endLabel: 'Book a free 15-minute call',
+    endLabel: 'Book a free call',
     items: [
       {
         id: 'barbershop',

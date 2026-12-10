@@ -203,7 +203,7 @@ export const fr: Dict = {
         byTrade: 'Par métier',
     moreTitle: 'Vous en voulez un comme ça ?',
     moreBody: 'Quinze minutes au téléphone, et on sait lequel fait votre affaire.',
-    moreCta: 'Appel gratuit de 15 minutes',
+    moreCta: 'Appel gratuit',
   },
 
   /*
@@ -889,7 +889,7 @@ export const fr: Dict = {
     ],
     endTitle: 'Toujours pas sûr ?',
     endBody: 'Appelez-moi 15 minutes. C’est gratuit, et sans argumentaire.',
-    endLabel: 'Réservez un appel gratuit de 15 minutes',
+    endLabel: 'Réservez un appel',
     pricesHref: '/fr/tarifs',
     pricesLabel: 'Voir les tarifs',
     contactTitle: 'Avant de m’écrire',
@@ -963,7 +963,7 @@ export const fr: Dict = {
     ] as { id: string; range: string; name: string; meaning: string; step: string; cta: string; href: string }[],
     callTitle: 'Vous ne savez pas quoi faire avec le score ?',
     callBody: 'Quinze minutes au téléphone suffisent. C’est gratuit, et sans argumentaire.',
-    callLabel: 'Réservez un appel gratuit de 15 minutes',
+    callLabel: 'Réservez un appel',
     sendTitle: 'Envoyez ceci à quelqu’un',
     sendBody: 'Copiez le lien, ou envoyez-le par courriel avec une courte phrase déjà écrite.',
     copy: 'Copier le lien',
@@ -1013,7 +1013,7 @@ export const fr: Dict = {
     byline: 'Utiligo, Montréal',
     date: '9 décembre 2026',
     related: 'La suite',
-    endLabel: 'Réservez un appel gratuit de 15 minutes',
+    endLabel: 'Réservez un appel',
     items: [
       {
         id: 'barbershop',
