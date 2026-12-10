@@ -17,10 +17,14 @@ export function NotFound() {
   return (
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden px-5 pb-40 pt-32" aria-labelledby="nf-h">
       <img src={images.loneTree} alt={ui.altTree} width={1200} height={800} className="nf-photo absolute inset-0 -z-10 size-full object-cover object-[30%_60%]" decoding="async" />
-      {/* The photo hands over to the page under it, with no straight edge. */}
+      {/*
+        The photo hands over to the page under it, with no straight edge. The
+        last stop is solid paper, not clear: a clear tail let the cut edge of
+        the photo show as a one-pixel line at the bottom of the page.
+      */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[240px] bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,color-mix(in_oklab,var(--color-paper)_34%,transparent)_34%,color-mix(in_oklab,var(--color-paper)_80%,transparent)_70%,var(--color-paper)_90%,rgb(18_21_17/0)_100%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[300px] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-paper)_0%,transparent)_0%,color-mix(in_oklab,var(--color-paper)_50%,transparent)_20%,var(--color-paper)_45%,var(--color-paper)_100%)]"
       />
       <div className="mx-auto w-full max-w-[1140px] sm:px-3">
         {/* On a phone the tree is behind the words, so the words sit on a paper card.
