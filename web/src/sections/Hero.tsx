@@ -102,7 +102,7 @@ export function Hero() {
         >
           {hero.priceItems.map((item) => (
             <li key={item} className="whitespace-nowrap">
-              <a href={hero.priceHref} className="rounded underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-leaf">
+              <a href={hero.priceHref} className="inline-flex min-h-[28px] items-center rounded underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-leaf">
                 {item}
               </a>
             </li>

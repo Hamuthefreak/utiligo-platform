@@ -57,6 +57,63 @@ export const tradePicture: Record<TradeId, { src: string; alt: { en: string; fr:
   },
 }
 
+/*
+  A second picture for each trade, inside the page rather than at the top: a
+  close view of the tools and the counter of that trade. It sits where the page
+  used to be three cards of words. Same palette, WebP, under 80 KB.
+*/
+export const tradeInside: Record<TradeId, { src: string; alt: { en: string; fr: string } }> = {
+  barber: {
+    src: '/pictures/inside-barber.webp',
+    alt: {
+      en: 'A painted barber counter: clippers, a wooden comb, a folded towel and a bottle of tonic in front of a mirror.',
+      fr: 'Un comptoir de barbier peint : tondeuse, peigne de bois, serviette pliée et flacon de tonic devant un miroir.',
+    },
+  },
+  plumber: {
+    src: '/pictures/inside-plumber.webp',
+    alt: {
+      en: 'A painted space under a kitchen sink: copper pipes, a shut-off valve, a P-trap and a wrench against the cabinet.',
+      fr: 'Un dessous d’évier peint : tuyaux de cuivre, robinet d’arrêt, siphon et clé contre l’armoire.',
+    },
+  },
+  clinic: {
+    src: '/pictures/inside-clinic.webp',
+    alt: {
+      en: 'A painted dental counter: a clean sink, a tray of instruments, folded paper towels and a green plant.',
+      fr: 'Un comptoir dentaire peint : lavabo propre, plateau d’instruments, serviettes de papier pliées et plante verte.',
+    },
+  },
+  electrician: {
+    src: '/pictures/inside-electrician.webp',
+    alt: {
+      en: 'A painted electrical panel on a wall: neat rows of breakers, a screwdriver and a roll of wire on a stool.',
+      fr: 'Un panneau électrique peint sur un mur : rangées de disjoncteurs, tournevis et rouleau de fil sur un tabouret.',
+    },
+  },
+  salon: {
+    src: '/pictures/inside-salon.webp',
+    alt: {
+      en: 'A painted salon shelf: bottles of polish and hair product, a folded towel, a round hand mirror and a comb.',
+      fr: 'Une tablette de salon peinte : flacons de vernis et de produit, serviette pliée, miroir à main rond et peigne.',
+    },
+  },
+  restaurant: {
+    src: '/pictures/inside-restaurant.webp',
+    alt: {
+      en: 'A painted café counter: an espresso machine, two small cups, a stack of saucers and a sprig in a vase.',
+      fr: 'Un comptoir de café peint : machine à espresso, deux petites tasses, pile de soucoupes et brin dans un vase.',
+    },
+  },
+  depanneur: {
+    src: '/pictures/inside-depanneur.webp',
+    alt: {
+      en: 'A painted corner shop shelf: loaves of bread, a few cans, a jar of local honey and a wooden crate.',
+      fr: 'Une tablette de dépanneur peinte : pains, quelques conserves, pot de miel d’ici et caisse de bois.',
+    },
+  },
+}
+
 export const streetPicture = {
   src: '/pictures/street.webp',
   alt: {

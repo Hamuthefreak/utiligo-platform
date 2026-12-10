@@ -11,7 +11,7 @@ import { getLang, trades, ui } from '../content'
 import { cx } from '../lib/cx'
 import { money } from '../lib/money'
 import { withSlash } from '../lib/router'
-import { tradePicture } from '../lib/pictures'
+import { tradeInside, tradePicture } from '../lib/pictures'
 
 /*
   One template for the three trade pages. The words come from content.en.ts and
@@ -64,7 +64,9 @@ export function TradePage({ trade }: { trade: TradeId }) {
               loading="eager"
               fetchPriority="high"
               decoding="async"
-              className="aspect-[1200/648] w-full object-cover"
+              /* On a wide screen the picture was 580 px tall and pushed the page down.
+                 It keeps its shape and stops at 460 px. */
+              className="aspect-[1200/648] max-h-[460px] w-full object-cover"
             />
           </figure>
         </Reveal>
@@ -90,6 +92,24 @@ export function TradePage({ trade }: { trade: TradeId }) {
             ))}
           </ul>
         </section>
+
+        {/*
+          The page was three cards of words here. This is the trade's own counter:
+          the tools and the work, close up, in the same painted palette.
+        */}
+        <Reveal className="mt-10">
+          <figure className="overflow-hidden rounded-[28px] border border-line shadow-card">
+            <img
+              src={tradeInside[trade].src}
+              alt={tradeInside[trade].alt[lang]}
+              width={1200}
+              height={800}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[16/9] w-full object-cover"
+            />
+          </figure>
+        </Reveal>
 
         {/* The one demo built for this trade. A full page load: it is its own site. */}
         <Reveal className="mt-6">
