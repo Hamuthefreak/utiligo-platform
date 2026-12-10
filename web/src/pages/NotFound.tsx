@@ -23,7 +23,9 @@ export function NotFound() {
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[240px] bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,color-mix(in_oklab,var(--color-paper)_34%,transparent)_34%,color-mix(in_oklab,var(--color-paper)_80%,transparent)_70%,var(--color-paper)_90%,rgb(18_21_17/0)_100%)]"
       />
       <div className="mx-auto w-full max-w-[1140px] sm:px-3">
-        <div className="max-w-[460px]">
+        {/* On a phone the tree is behind the words, so the words sit on a paper card.
+            Paper on paper, like every other block on the site. */}
+        <div className="max-w-[460px] max-md:rounded-[28px] max-md:border max-md:border-line max-md:bg-paper/92 max-md:p-6 max-md:shadow-card max-md:backdrop-blur-sm">
           <p className="font-display text-[15px] font-semibold text-leaf">{ui.nfEyebrow}</p>
           <h1 id="nf-h" className="mt-3 font-display text-[44px] font-bold leading-[1.02] tracking-[-0.045em] text-ink sm:text-[60px]">
             {ui.nfTitle}
