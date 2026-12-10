@@ -229,6 +229,8 @@
     filter: brightness(0.52) saturate(0.72) contrast(1.02);
   }
 
+
+
   /* The no-JS page is drawn with inline styles, so it needs its own switch. */
   #nojs > div {
     background: #121511 !important;
@@ -641,6 +643,16 @@
     font-size: 0.88em;
     color: var(--color-ink);
   }
+  /*
+    The painted meadow thins out at its own bottom edge, so the picture hands
+    over to the section under it instead of ending on a line. A mask, not a
+    filter: it costs nothing to scroll and keeps the picture sharp above it.
+  */
+  .hero-meadow {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), rgb(0 0 0 / 0) 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), rgb(0 0 0 / 0) 100%);
+  }
+
   /* Slow breathing on the painted scenes. Nothing jumps; nothing blocks a tap. */
   .ambient {
     animation: ambient-drift 28s ease-in-out infinite alternate;

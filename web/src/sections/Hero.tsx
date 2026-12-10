@@ -94,7 +94,10 @@ export function Hero() {
       </div>
 
       {/* Stage: the mock, the meadow around it and the logo row */}
-      <div className="relative mt-12" style={{ height: 'calc(var(--ridge) + 262px)' }}>
+      {/* The stage carries 170 px of extra height below the hills: that is the
+          room the meadow needs to pass into the section under it, instead of
+          stopping on a straight line. */}
+      <div className="relative mt-12" style={{ height: 'calc(var(--ridge) + 262px + 170px)' }}>
         <img
           src={images.hero}
           srcSet={`${images.heroSmall} 1280w, ${images.hero} 1536w`}
@@ -173,12 +176,20 @@ export function Hero() {
           fetchPriority="low"
           decoding="async"
         />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[260px] bg-[linear-gradient(to_top,rgb(26_48_10/0.62),rgb(26_48_10/0.2)_55%,transparent)]" />
-        {/* The meadow dissolves into the paper instead of stopping on a line. */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[84px] bg-[linear-gradient(to_bottom,transparent,var(--color-paper))]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[170px] z-20 h-[260px] bg-[linear-gradient(to_top,rgb(26_48_10/0.62),rgb(26_48_10/0.2)_55%,transparent)]" />
+        {/*
+          The meadow passes into the paper. The picture itself is feathered by
+          .hero-meadow's mask, and this gradient lays the section's own colour
+          over the join in four steps, so no straight edge shows at any width
+          and in either mode. It reaches full paper before the section ends.
+        */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[170px] bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,color-mix(in_oklab,var(--color-paper)_30%,transparent)_30%,color-mix(in_oklab,var(--color-paper)_70%,transparent)_62%,color-mix(in_oklab,var(--color-paper)_94%,transparent)_86%,var(--color-paper)_100%)]"
+        />
 
         {/* Logos on the grass */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-5 pb-24 text-center sm:pb-28">
+        <div className="pointer-events-none absolute inset-x-0 bottom-[170px] z-40 px-5 pb-24 text-center sm:pb-28">
           <Reveal delay={0.5}>
             <p className="text-[15px] font-medium text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.6)]">{hero.clientsLabel}</p>
             <ul className="mx-auto mt-4 flex max-w-[820px] flex-wrap items-center justify-center gap-x-10 sm:gap-x-14 gap-y-3 text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.55),0_1px_3px_rgb(0_0_0/0.35)]" aria-label={ui.clientsNav}>
