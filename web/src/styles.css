@@ -663,6 +663,13 @@
     mask-image: none;
   }
 
+  /* The closing card is a picture and nothing else: it thins out at the bottom
+     so it does not end on a straight edge on the page. */
+  .cta-photo {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), rgb(0 0 0 / 0) 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), rgb(0 0 0 / 0) 100%);
+  }
+
   /* The not-found photo feathers at its bottom edge, like the home hero. */
   .nf-photo {
     -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 240px), rgb(0 0 0 / 0) 100%);
