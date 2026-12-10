@@ -1,8 +1,16 @@
+import { Suspense, useEffect, useRef, useState } from 'react'
+
 import { Button } from '../components/Button'
+import { LazySitePreview } from '../components/LazySitePreview'
 import { Reveal } from '../components/Reveal'
 import { ScaledFrame } from '../components/ScaledFrame'
-import { SitePreview } from '../components/SitePreview'
 import { clients, hero, images, ui } from '../content'
+
+/*
+  The demo window is its own small chunk. It mounts just after the first paint
+  (the frame is already on screen, so the observer fires at once), which keeps
+  it out of the bundle that blocks the first paint.
+*/
 
 /*
   The hero from the reference: headline over a painted sky, and the live
@@ -22,6 +30,23 @@ import { clients, hero, images, ui } from '../content'
 const RIDGE_AT = 612 / 1536 // ridge height in the illustration, as a fraction of its width
 
 export function Hero() {
+  const stage = useRef<HTMLDivElement>(null)
+  const [showMock, setShowMock] = useState(false)
+  useEffect(() => {
+    const el = stage.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e?.isIntersecting) {
+          setShowMock(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '200px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   return (
     <section
       aria-labelledby="hero-title"
@@ -84,10 +109,16 @@ export function Hero() {
           style={{ top: `calc(var(--ridge) - var(--scene-w) * ${RIDGE_AT} - 2px)`, height: `calc(var(--scene-w) * ${RIDGE_AT})`, background: 'linear-gradient(to bottom, #b8d5ec, rgb(214 230 240 / 0.5) 22%, rgb(240 238 228 / 0.16) 75%, transparent)' }}
         />
 
-        <div className="relative z-10 mx-auto" style={{ width: 'var(--mock-w)' }}>
+        <div ref={stage} className="relative z-10 mx-auto" style={{ width: 'var(--mock-w)' }}>
           <div className="rise-in rounded-[14px] shadow-mock ring-1 ring-black/5" style={{ ['--rise' as string]: '60px', ['--rise-delay' as string]: '0.25s', ['--rise-dur' as string]: '1.1s' }}>
             <ScaledFrame width={1200} height={720} label="Wireframe of a small business website" interactiveFrom={0}>
-              <SitePreview />
+              {showMock ? (
+                <Suspense fallback={<div className="h-full w-full bg-card" />}>
+                  <LazySitePreview />
+                </Suspense>
+              ) : (
+                <div className="h-full w-full bg-card" />
+              )}
             </ScaledFrame>
           </div>
         </div>

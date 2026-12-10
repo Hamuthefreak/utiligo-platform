@@ -1,10 +1,11 @@
 import { ArrowUpRight } from 'lucide-react'
+import { Suspense } from 'react'
 
 import { Card } from '../components/Card'
 import { Container } from '../components/Container'
+import { LazySitePreview } from '../components/LazySitePreview'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
-import { SitePreview } from '../components/SitePreview'
 import { check, exemples, pillars, ui } from '../content'
 import { Link } from '../lib/router'
 
@@ -25,7 +26,9 @@ export function Pillars() {
               >
                 <div className="flex h-[236px] items-center bg-[linear-gradient(180deg,#eaf0e4,#fbf9f2)] px-5 py-6">
                   <div className="flex h-full w-full items-center justify-center">
-                    <SitePreview variant="phone" word={p.word} kicker={p.kicker} action={p.action} image={p.image} />
+                    <Suspense fallback={<div className="h-full w-[158px] rounded-[22px] bg-card" />}>
+                      <LazySitePreview variant="phone" word={p.word} kicker={p.kicker} action={p.action} image={p.image} />
+                    </Suspense>
                   </div>
                 </div>
                 <div className="flex flex-1 flex-col gap-4 border-t border-line p-6">
