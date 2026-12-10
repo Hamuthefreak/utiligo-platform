@@ -58,7 +58,9 @@ export function Hero() {
       style={{
         ['--mock-w' as string]: 'min(842px, 100cqw - 40px)',
         ['--scene-w' as string]: 'max(100cqw, 1100px)',
-        ['--ridge' as string]: 'max(var(--mock-w) * 0.31, 150px)',
+        /* On a phone the demo is a tall frame, so the hill line sits lower to
+           leave the top of it clear. */
+        ['--ridge' as string]: narrow ? '300px' : 'max(var(--mock-w) * 0.31, 150px)',
       }}
     >
       {/* Copy */}
