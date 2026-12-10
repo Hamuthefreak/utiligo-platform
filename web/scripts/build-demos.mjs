@@ -54,6 +54,7 @@ const demos = [
       [t('Emergency line', 'Ligne d’urgence'), t('Seven days', 'Sept jours')],
     ],
     hoursNote: t('The phone is answered by a plumber, not a call centre.', 'C’est un plombier qui répond, pas un centre d’appels.'),
+    short: t('Mon–Fri 7–17 · Sat 8–12 · emergency line seven days', 'Lun–ven 7–17 · sam 8–12 · urgence sept jours'),
     placeTitle: t('Where we work', 'Où on travaille'),
     quote: t('They came at eleven on a Sunday, found the leak behind the wall, and gave me the price before cutting.', 'Ils sont venus un dimanche à onze heures, ont trouvé la fuite derrière le mur et m’ont donné le prix avant de couper.'),
     quoteBy: t('Marie-Claude, Villeray', 'Marie-Claude, Villeray'),
@@ -98,6 +99,7 @@ const demos = [
       [t('Sunday', 'Dimanche'), '10:00 – 15:00'],
     ],
     hoursNote: t('Last cut thirty minutes before closing.', 'Dernière coupe trente minutes avant la fermeture.'),
+    short: t('Tue–Thu 9–18 · Fri 9–20 · Sat 8:30–17 · Sun 10–15', 'Mar–jeu 9–18 · ven 9–20 · sam 8 h 30–17 · dim 10–15'),
     placeTitle: t('Where to find us', 'Où nous trouver'),
     quote: t('Walked in on a Thursday, waited eight minutes, and got the best fade I have had in Verdun.', 'Entré un jeudi, huit minutes d’attente, et la meilleure coupe que j’ai eue à Verdun.'),
     quoteBy: t('Marc-André, Verdun', 'Marc-André, Verdun'),
@@ -142,6 +144,7 @@ const demos = [
       [t('Sunday', 'Dimanche'), t('Closed', 'Fermé')],
     ],
     hoursNote: t('We answer the phone during opening hours.', 'On répond au téléphone pendant les heures d’ouverture.'),
+    short: t('Mon–Tue 8–17 · Wed 8–20 · Thu–Fri 8–16 · Sat 9–13', 'Lun–mar 8–17 · mer 8–20 · jeu–ven 8–16 · sam 9–13'),
     placeTitle: t('Find the clinic', 'Trouver la clinique'),
     quote: t('The first dentist who told me the bill before the drill came out.', 'Le premier dentiste qui m’a donné la facture avant de sortir la fraise.'),
     quoteBy: t('Simon, Villeray', 'Simon, Villeray'),
@@ -185,6 +188,7 @@ const demos = [
       [t('Sunday', 'Dimanche'), '8:00 – 20:00'],
     ],
     hoursNote: t('Bread arrives at eight. The last delivery of the day is at six.', 'Le pain arrive à huit heures. La dernière livraison de la journée est à dix-huit heures.'),
+    short: t('Mon–Wed 7–21 · Thu–Fri 7–22 · Sat 8–22 · Sun 8–20', 'Lun–mer 7–21 · jeu–ven 7–22 · sam 8–22 · dim 8–20'),
     placeTitle: t('Find the shop', 'Trouver le magasin'),
     quote: t('I call from the corner, and by the time I get there the bread is bagged and the coffee is ground.', 'J’appelle du coin de la rue, et le temps d’arriver le pain est dans le sac et le café est moulu.'),
     quoteBy: t('Julie, La Petite-Patrie', 'Julie, La Petite-Patrie'),
@@ -228,6 +232,7 @@ const demos = [
       [t('Emergency line', 'Ligne d’urgence'), t('Seven days', 'Sept jours')],
     ],
     hoursNote: t('The emergency line is the same number, seven days.', 'La ligne d’urgence est le même numéro, sept jours.'),
+    short: t('Mon–Fri 7–17 · Sat 8–14 · emergency line seven days', 'Lun–ven 7–17 · sam 8–14 · urgence sept jours'),
     placeTitle: t('Where we work', 'Où on travaille'),
     quote: t('Panel change in one day, Hydro papers done, no surprise on the bill.', 'Changement de panneau en une journée, papiers d’Hydro faits, aucune surprise sur la facture.'),
     quoteBy: t('Karine, Villeray', 'Karine, Villeray'),
@@ -272,6 +277,7 @@ const demos = [
       [t('Sunday', 'Dimanche'), t('Closed', 'Fermé')],
     ],
     hoursNote: t('Colour and balayage need a longer slot. Call two days ahead.', 'La couleur et le balayage demandent plus de temps. Appelez deux jours d’avance.'),
+    short: t('Tue–Wed 10–18 · Thu–Fri 10–20 · Sat 9–17', 'Mar–mer 10–18 · jeu–ven 10–20 · sam 9–17'),
     placeTitle: t('Find the studio', 'Trouver le studio'),
     quote: t('I came in with a photo and left with hair that actually looked like the photo.', 'Je suis arrivée avec une photo et je suis repartie avec des cheveux qui ressemblaient vraiment à la photo.'),
     quoteBy: t('Élise, Le Plateau', 'Élise, Le Plateau'),
@@ -316,6 +322,7 @@ const demos = [
       [t('Sunday', 'Dimanche'), '8:00 – 15:00'],
     ],
     hoursNote: t('Wine and small plates from five on Thursday, Friday and Saturday. No reservations for breakfast.', 'Vin et petites assiettes dès dix-sept heures les jeudis, vendredis et samedis. Pas de réservation pour le déjeuner.'),
+    short: t('Tue–Wed 7–15 · Thu–Fri 7–22 · Sat 8–22 · Sun 8–15', 'Mar–mer 7–15 · jeu–ven 7–22 · sam 8–22 · dim 8–15'),
     placeTitle: t('Find us', 'Nous trouver'),
     quote: t('The chicken and leek pie at noon is the best lunch in Rosemont.', 'La tourte poulet-poireau du midi est le meilleur dîner de Rosemont.'),
     quoteBy: t('Camille, Rosemont', 'Camille, Rosemont'),
@@ -337,30 +344,9 @@ const place = {
   resto: { cross: 'Rue de Lorimier', hood: 'Rosemont' },
 }
 
-/* A small street plan, drawn here, in the site palette. No map script, no
-   outside request, about 1.5 KB in the page. */
-function mapSvg(d) {
-  const p = place[d.slug]
-  const street = d.addr[0].replace(/^\d+\s*/, '').toUpperCase()
-  return `<svg class="map" viewBox="0 0 320 190" role="img" aria-label="${esc(d.addr[0])}, near ${esc(p.cross)}, ${esc(p.hood)}">
-            <rect width="320" height="190" rx="14" fill="#efe9d8" />
-            <rect x="16" y="18" width="96" height="72" rx="6" fill="#fffdf7" stroke="#e2dccb" />
-            <rect x="196" y="14" width="104" height="64" rx="8" fill="#dfe8c4" />
-            <rect x="16" y="140" width="96" height="36" rx="6" fill="#fffdf7" stroke="#e2dccb" />
-            <rect x="196" y="140" width="104" height="36" rx="6" fill="#fffdf7" stroke="#e2dccb" />
-            <path d="M0 120h320" stroke="#fffdf7" stroke-width="20" />
-            <path d="M150 0v190" stroke="#fffdf7" stroke-width="18" />
-            <path d="M0 110h320M0 130h320M141 0v190M159 0v190" stroke="#dcd4c0" stroke-width="1" />
-            <text x="18" y="106" font-size="8" fill="#6a7065" letter-spacing="1.1">${esc(p.cross.toUpperCase())}</text>
-            <text x="166" y="100" font-size="8" fill="#6a7065" letter-spacing="1.1">${esc(street)}</text>
-            <text x="26" y="36" font-size="8" fill="#8a917f" letter-spacing="1.1">${esc(p.hood.toUpperCase())}</text>
-            <circle cx="150" cy="120" r="17" fill="#b6e13b" opacity="0.3" />
-            <circle cx="150" cy="120" r="8" fill="#b6e13b" stroke="#121511" stroke-width="2.5" />
-          </svg>
-          <p class="mapnote">${esc(p.hood)} · ${esc(d.addr[0])}</p>`
-}
-
-const phoneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>'
+/* One phone glyph, defined once per page and used three times. */
+const phoneIcon = '<svg class="ico" aria-hidden="true"><use href="#ph" /></svg>'
+const phoneSprite = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ph" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol></svg>'
 
 function page(d) {
   const hoursRows = d.hours
@@ -400,6 +386,7 @@ function page(d) {
 <link rel="stylesheet" href="/demos/demo.css" />
 </head>
 <body>
+${phoneSprite}
 
 <aside class="strip" aria-label="Demo notice">
   <div class="wrap">
@@ -482,7 +469,8 @@ ${hoursRows}
           <p><a href="tel:${d.tel}">${d.phone}</a></p>
           <p>${bi(d.area)}</p>
           <p>${bi(d.metro)}</p>
-          ${mapSvg(d)}
+          <img class="map" src="/demos/map.svg" width="320" height="190" loading="lazy" decoding="async" alt="${esc(d.addr[0])}, near ${esc(place[d.slug].cross)}, ${esc(place[d.slug].hood)}" />
+          <p class="mapnote">${esc(place[d.slug].hood)} · ${esc(d.addr[0])}</p>
         </div>
       </div>
     </div>
@@ -506,11 +494,7 @@ ${hoursRows}
         <a class="btn" href="tel:${d.tel}">${phoneIcon}${bi(d.cta)}</a>
         <p class="fine">${bi(d.callFine)}</p>
       </div>
-      <table class="hours">
-        <tbody>
-${hoursRows}
-        </tbody>
-      </table>
+      <p class="callhours">${bi(d.short)}</p>
     </div>
   </section>
 </main>
