@@ -63,7 +63,7 @@ export const en = {
   hero: {
     title: ['A site built so', 'people call you'],
     lede: 'For the barber, the clinic, the dépanneur, the plumber. Hours, prices and a call button, live in about two weeks.',
-    primary: { label: 'Book a free 15-minute call', href: '/contact' },
+    primary: { label: 'Book a free call', href: '/contact' },
     secondary: { label: 'See the prices', href: '/pricing' },
     priceItems: ['New site from $1,900', 'Redesign from $1,200', 'Landing page $650'],
     priceHref: '/pricing',
@@ -710,7 +710,7 @@ export const en = {
   cta: {
     title: 'Tell me about your business.',
     lede: 'What do you do, where do you work, and what should the site bring you? One sentence is enough.',
-    primary: { label: 'Book a free 15-minute call', href: '/contact' },
+    primary: { label: 'Book a free call', href: '/contact' },
     secondary: { label: 'Write to hello@utiligo.ca', href: 'mailto:hello@utiligo.ca' },
   },
 
@@ -1691,7 +1691,7 @@ export const en = {
     errForm: 'Check the highlighted fields.',
     nfEyebrow: 'Error 404',
     nfTitle: 'This page wandered off',
-    nfBody: 'Nothing lives at',
+    nfBody: 'There is nothing at',
     nfBody2: 'It may have moved, or the link has a typo.',
     backHome: 'Back to home',
     nfPrices: 'See the prices',

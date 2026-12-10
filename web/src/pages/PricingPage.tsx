@@ -145,7 +145,7 @@ export function PricingPage() {
           <Reveal y={-36} className="mt-8 flex flex-col items-center justify-center gap-3 text-center text-[16px] text-body sm:flex-row">
             {ui.notSure}
             <Button href={ui.contactHref} arrow size="md">
-              {ui.callLabel}
+              {ui.callShort}
             </Button>
           </Reveal>
         </section>

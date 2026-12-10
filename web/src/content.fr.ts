@@ -49,7 +49,7 @@ export const fr: Dict = {
   hero: {
     title: ['Un site bâti pour', 'qu’on vous appelle'],
     lede: 'Pour le barbier, la clinique, le dépanneur, le plombier. Les heures, les prix et un bouton pour appeler. En ligne en deux semaines.',
-    primary: { label: 'Réservez un appel gratuit de 15 minutes', href: '/fr/contact' },
+    primary: { label: 'Réservez un appel', href: '/fr/contact' },
     secondary: { label: 'Voir les tarifs', href: '/fr/tarifs' },
     priceItems: ['Nouveau site à partir de 1 900 $', 'Refonte à partir de 1 200 $', 'Page unique 650 $'],
     priceHref: '/fr/tarifs',
@@ -699,7 +699,7 @@ export const fr: Dict = {
   cta: {
     title: 'Parlez-moi de votre commerce.',
     lede: 'Ce que vous faites, où vous travaillez et ce que le site devrait vous apporter. Une phrase suffit.',
-    primary: { label: 'Réservez un appel gratuit de 15 minutes', href: '/fr/contact' },
+    primary: { label: 'Réservez un appel', href: '/fr/contact' },
     secondary: { label: 'Écrivez à hello@utiligo.ca', href: 'mailto:hello@utiligo.ca' },
   },
 

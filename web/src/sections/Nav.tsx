@@ -101,7 +101,7 @@ export function Nav() {
         </nav>
         <div className="mt-auto flex flex-col gap-2 pt-8">
           <Button href={ui.contactHref} size="lg" arrow>
-            {ui.callLabel}
+            {ui.callShort}
           </Button>
           <Button href={`mailto:${brand.email}`} size="lg" variant="outline">
             {ui.emailLabel} {brand.email}

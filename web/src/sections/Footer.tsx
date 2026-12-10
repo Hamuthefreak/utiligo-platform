@@ -20,7 +20,7 @@ export function Footer() {
             <p className="mt-4 text-[15.5px] leading-relaxed text-muted">{footer.blurb}</p>
             <div className="mt-6">
               <Button href={ui.contactHref} size="md" arrow>
-                {ui.callLabel}
+                {ui.callShort}
               </Button>
               <p className="mt-2 text-[15px] text-faint">{footer.ctaNote}</p>
             </div>

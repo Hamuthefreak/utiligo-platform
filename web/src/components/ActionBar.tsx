@@ -18,12 +18,15 @@ import { cx } from '../lib/cx'
   so six guide pages had no bar at all. A rule cannot go out of date.
 */
 export function showBar(path: string) {
-  return !path.startsWith('/one-pager') && !path.startsWith('/fr/feuillet') && !path.startsWith('/demos')
+  if (path.startsWith('/one-pager') || path.startsWith('/fr/feuillet') || path.startsWith('/demos')) return false
+  // The free check is a task, and a bar under it pulls the eye away.
+  if (path === '/check' || path === '/fr/verification') return false
+  return true
 }
 
 const FIELD = 'input, textarea, select, [contenteditable="true"]'
 
-export function ActionBar({ page }: { page: boolean }) {
+export function ActionBar({ path }: { path: string | null }) {
   const [typing, setTyping] = useState(false)
 
   useEffect(() => {
@@ -42,7 +45,15 @@ export function ActionBar({ page }: { page: boolean }) {
     }
   }, [])
 
-  if (!page) return null
+  if (!path) return null
+  /*
+    A button that leads to the page you are on does nothing. On the prices page
+    the price button goes, on the contact page the call button goes. If both
+    would go, the whole bar goes.
+  */
+  const onPrices = path === '/pricing' || path === '/fr/tarifs'
+  const onContact = path === '/contact' || path === '/fr/contact'
+  if (onPrices && onContact) return null
 
   return (
     <div
@@ -56,9 +67,11 @@ export function ActionBar({ page }: { page: boolean }) {
         className="mx-auto flex max-w-[1140px] items-center gap-2 px-4"
         style={{ paddingTop: 8, paddingBottom: 'calc(8px + env(safe-area-inset-bottom, 0px))' }}
       >
-        <Button href={ui.pricingHref} variant="outline" size="md" className="min-w-0 flex-1 px-3">
-          {ui.barPrices}
-        </Button>
+        {onPrices ? null : (
+          <Button href={ui.pricingHref} variant="outline" size="md" className="min-w-0 flex-1 px-3">
+            {ui.barPrices}
+          </Button>
+        )}
         <Button href={ui.contactHref} size="md" arrow className="min-w-0 flex-1 px-3">
           {ui.callShort}
         </Button>

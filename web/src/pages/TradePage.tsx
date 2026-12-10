@@ -31,7 +31,7 @@ export function TradePage({ trade }: { trade: TradeId }) {
         <div className="mt-8 flex justify-center">
           {/* The French label is long: let it wrap on a narrow phone. */}
           <Button href={ui.contactHref} size="lg" arrow className="h-auto max-w-full py-3">
-            <span className="block whitespace-normal text-center leading-snug">{ui.callLabel}</span>
+            <span className="block whitespace-normal text-center leading-snug">{ui.callShort}</span>
           </Button>
         </div>
         {/*

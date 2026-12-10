@@ -142,7 +142,8 @@ export function App() {
   const lang: Lang = hit ? hit.lang : langOf(path)
   // Set before the page renders, so every component reads the right language.
   setLang(lang)
-  const bar = showBar(path)
+  /* A page that is not found gets no bar: it offers one plain way home. */
+  const barPath = hit && showBar(path) ? path : null
   const main = useRef<HTMLElement>(null)
   const lastPath = useRef<string | null>(null)
   /*
@@ -229,7 +230,7 @@ export function App() {
       </a>
       <Nav />
       {/* The phone action bar needs room under the footer where it shows. */}
-      <div className={bar ? 'action-bar-space' : undefined}>
+      <div className={barPath ? 'action-bar-space' : undefined}>
         <main id="main" ref={main} tabIndex={-1} className="outline-none">
           <Suspense fallback={shown.current ?? <div className="min-h-dvh" />}>
             <div key={path} className="page-fade">
@@ -239,7 +240,7 @@ export function App() {
         </main>
         <Footer />
       </div>
-      <ActionBar page={bar} />
+      <ActionBar path={barPath} />
     </>
   )
 }

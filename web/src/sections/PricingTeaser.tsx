@@ -31,7 +31,7 @@ export function PricingTeaser() {
         </p>
         <Reveal y={48} className="mt-8 flex flex-col items-center gap-2">
           <Button href={ui.contactHref} size="lg" arrow>
-            {ui.callLabel}
+            {ui.callShort}
           </Button>
           <p className="text-[15px] text-faint">{ui.freeNote}</p>
         </Reveal>
