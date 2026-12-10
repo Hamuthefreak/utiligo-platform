@@ -45,6 +45,17 @@ export function ContactPage() {
   const [errors, setErrors] = useState<Partial<Record<keyof Input, string>>>({})
   const [formError, setFormError] = useState<string>()
   const [done, setDone] = useState(false)
+  const [copied, setCopied] = useState(false)
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(brand.email)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setCopied(false)
+    }
+  }
 
   // A second trip through the wizard on the same page updates the form.
   useEffect(() => {
@@ -190,6 +201,13 @@ export function ContactPage() {
                     {ui.submit}
                   </Button>
                   <p className="text-[15px] text-faint">{ui.privacy}</p>
+                  <p className="text-[15px] text-muted">
+                    {ui.fallback}{' '}
+                    <a href={`mailto:${brand.email}`} className="link-accent">
+                      {brand.email}
+                    </a>
+                    .
+                  </p>
                 </div>
               </form>
             )}
@@ -215,9 +233,19 @@ export function ContactPage() {
             ))}
             <Card tone="wash" pad="sm" className="px-5">
               <p className="font-display text-[15.5px] font-semibold text-ink">{ui.emailLabel}</p>
-              <a href={`mailto:${brand.email}`} className="link-accent mt-0.5 inline-flex min-h-11 items-center text-[15.5px]">
-                {brand.email}
-              </a>
+              <p className="mt-1 break-all font-display text-[17px] font-bold tracking-[-0.02em] text-ink">{brand.email}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-card px-4 font-display text-[15px] font-semibold text-ink transition-colors duration-200 hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+                >
+                  {copied ? ui.copied : ui.copyEmail}
+                </button>
+                <a href={`mailto:${brand.email}`} className="link-accent inline-flex min-h-11 items-center text-[15.5px]">
+                  {ui.writeTo}
+                </a>
+              </div>
               <p className="mt-1 text-[15.5px] text-muted">{ui.weekdays}</p>
             </Card>
           </aside>

@@ -120,9 +120,9 @@ function PhoneSite({ word, kicker, action, image }: { word: string; kicker: stri
         </span>
       </div>
       <div className="relative min-h-0 flex-1 overflow-hidden">
-        {/* The card shows this picture about 157 px wide, so it gets the small
-            file (240 px, ~1.5x) and never the 560 px one. */}
-        <img src={image.replace(/\.webp$/, '-sm.webp')} alt={`${word} — ${ui.altPhoneSite}`} width={240} height={192} className="ambient size-full object-cover object-center" loading="lazy" decoding="async" />
+        {/* The card shows this picture about 157 px wide, so the caller passes
+            the 480 px file, not the 960 one. */}
+        <img src={image} alt={`${word} — ${ui.altPhoneSite}`} width={480} height={259} className="ambient size-full object-cover object-center" loading="lazy" decoding="async" />
       </div>
       <div className="flex shrink-0 flex-col gap-2 px-3 pb-3 pt-2.5">
         <p className="text-[7px] font-semibold uppercase tracking-[0.08em] text-leaf">{kicker}</p>

@@ -39,6 +39,27 @@ export function PricingPage() {
           ))}
         </div>
 
+        <section id="care" aria-labelledby="care-h" className="mt-6 scroll-mt-24">
+          <Reveal y={36}>
+            <Card pad="lg" glow={false} className="grid gap-8 border border-line/70 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+              <div>
+                <h2 id="care-h" className="font-display text-[24px] font-bold tracking-[-0.03em] text-ink sm:text-[28px]">
+                  {pricing.carePlan.title}
+                </h2>
+                <p className="mt-2 text-[16px] leading-relaxed text-muted">{pricing.carePlan.lede}</p>
+              </div>
+              <ul className="grid gap-2.5 sm:grid-cols-2">
+                {pricing.carePlan.items.map((x) => (
+                  <li key={x} className="flex items-start gap-2.5 text-[15.5px] leading-snug text-body">
+                    <span className="round mt-[7px] size-1.5 shrink-0 rounded-full bg-lime" aria-hidden />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          </Reveal>
+        </section>
+
         <p className="mt-6 text-center">
           <Link href={faqPage.href} className="link-accent inline-flex min-h-11 items-center rounded text-[15px] focus-visible:outline-2 focus-visible:outline-leaf">
             {faqPage.pricingLink}
@@ -46,8 +67,6 @@ export function PricingPage() {
         </p>
 
         <BeforeAfter size="full" />
-
-        <FitWizard />
 
         <section id="calculator" aria-labelledby="calc-h" className="mt-24 scroll-mt-24">
           <Reveal y={48}>
@@ -130,6 +149,8 @@ export function PricingPage() {
             </Button>
           </Reveal>
         </section>
+
+        <FitWizard />
       </Container>
       <Faq items={pricingFaq} title={ui.pricingFaqTitle} />
     </>

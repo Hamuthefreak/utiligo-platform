@@ -128,14 +128,27 @@ export function Hero() {
                 )}
               </div>
             ) : (
-              <ScaledFrame width={1200} height={720} label="Wireframe of a small business website" interactiveFrom={0}>
-                {showMock ? (
-                  <Suspense fallback={<div className="h-full w-full bg-card" />}>
-                    <LazySitePreview />
-                  </Suspense>
-                ) : (
-                  <div className="h-full w-full bg-card" />
-                )}
+              <ScaledFrame width={1200} height={720} label="The Plomberie Bélanger demo site in a browser window" interactiveFrom={0}>
+                <div className="flex h-[720px] w-[1200px] flex-col overflow-hidden rounded-[18px] bg-card">
+                  <div className="flex h-11 shrink-0 items-center gap-2 border-b border-line bg-wash px-4">
+                    <span className="round size-2.5 rounded-full bg-line-strong" aria-hidden />
+                    <span className="round size-2.5 rounded-full bg-line-strong" aria-hidden />
+                    <span className="round size-2.5 rounded-full bg-line-strong" aria-hidden />
+                    <span className="ml-4 flex h-6 flex-1 items-center rounded-[6px] bg-card px-3 text-[11px] text-faint ring-1 ring-inset ring-line">utiligo.ca/demos/plumber</span>
+                  </div>
+                  {/* A real page, not a mock: the Plomberie Bélanger demo, captured at 2x. */}
+                  <img
+                    src="/demos/plumber/hero-shot-1684.webp"
+                    srcSet="/demos/plumber/hero-shot-842.webp 842w, /demos/plumber/hero-shot-1684.webp 1684w"
+                    sizes="842px"
+                    width={1684}
+                    height={948}
+                    alt="The Plomberie Bélanger demo site: a plumber in Villeray, with prices, hours and a call button."
+                    className="block w-full"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               </ScaledFrame>
             )}
           </div>

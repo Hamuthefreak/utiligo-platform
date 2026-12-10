@@ -9,9 +9,8 @@ import { SectionHeading } from '../components/SectionHeading'
 import { check, exemples, pillars, ui } from '../content'
 import { Link } from '../lib/router'
 
-/* Three short case stories. The painted site screens stay; the words around
-   them say who the business is, what was wrong, what changed and what it did.
-   Result numbers are written as examples, never as a claim. */
+/* Three demo cards. Each one names the trade, the neighbourhood and one thing
+   the build does. No result numbers: a demo cannot claim one. */
 export function Pillars() {
   return (
     <section id="services" aria-labelledby="pillars-h" className="scroll-mt-20 py-24 sm:py-32">
@@ -46,17 +45,12 @@ export function Pillars() {
                       <dd className="text-body">{p.now}</dd>
                     </div>
                   </dl>
-                  <p className="flex items-start gap-2 rounded-[12px] bg-lime-soft/70 px-3 py-2.5 text-[15px] font-medium leading-snug text-leaf-deep">
-                    <span className="round mt-[7px] size-1.5 shrink-0 rounded-full bg-leaf" aria-hidden />
-                    {p.result}
-                  </p>
                   <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1">
                     <a
                       href={p.demo}
                       className="inline-flex min-h-11 items-center gap-1 rounded-[8px] font-display text-[15px] font-semibold text-ink underline decoration-lime decoration-2 underline-offset-4 transition-colors duration-200 hover:text-leaf-deep focus-visible:outline-2 focus-visible:outline-leaf"
                     >
                       {ui.openDemo}
-                      <span className="sr-only"> — {p.title}</span>
                       <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                     </a>
                     <Link
@@ -64,7 +58,6 @@ export function Pillars() {
                       className="inline-flex min-h-11 items-center rounded-[8px] font-display text-[15px] font-semibold text-leaf underline decoration-leaf/0 decoration-2 underline-offset-4 transition-[color,text-decoration-color] duration-200 hover:text-leaf-deep hover:decoration-leaf focus-visible:outline-2 focus-visible:outline-leaf"
                     >
                       {ui.seeCosts}
-                      <span className="sr-only"> — {p.title}</span>
                     </Link>
                   </div>
                 </div>
