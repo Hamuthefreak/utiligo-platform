@@ -501,6 +501,60 @@ export const served = (path: string) =>
 
 const urlFor = (path: string) => `${SITE}${served(path)}`
 
+/*
+  The host answers every clean address with one document, and that document
+  carries the home page's head. So the browser has to write the head itself:
+  title, description, canonical, the two language links and the share tags.
+  Without this, every address on the site says it is the home page.
+
+  Run it on first paint and on every navigation. It only touches tags that
+  already exist, or adds the one that is missing.
+*/
+export function syncHead(path: string) {
+  const key = path.replace(/\/+$/, '') || '/'
+  const page = pages[key] ?? pages['/']
+  if (!page) return
+  const url = urlFor(page.path)
+  const en = page.lang === 'en' ? page.path : page.alternate
+  const fr = page.lang === 'fr' ? page.path : page.alternate
+
+  const tag = (selector: string, create: () => HTMLElement, attr: string, value: string) => {
+    let el = document.head.querySelector(selector)
+    if (!el) {
+      el = create()
+      document.head.appendChild(el)
+    }
+    el.setAttribute(attr, value)
+  }
+  const meta = (key: string, value: string, kind: 'name' | 'property' = 'name') =>
+    tag(`meta[${kind}="${key}"]`, () => {
+      const m = document.createElement('meta')
+      m.setAttribute(kind, key)
+      return m
+    }, 'content', value)
+  const link = (rel: string, value: string, hreflang?: string) =>
+    tag(`link[rel="${rel}"]${hreflang ? `[hreflang="${hreflang}"]` : ''}`, () => {
+      const l = document.createElement('link')
+      l.setAttribute('rel', rel)
+      if (hreflang) l.setAttribute('hreflang', hreflang)
+      return l
+    }, 'href', value)
+
+  meta('description', page.description)
+  link('canonical', url)
+  link('alternate', urlFor(en), 'en')
+  link('alternate', urlFor(fr), 'fr')
+  link('alternate', urlFor(en), 'x-default')
+  meta('og:url', url, 'property')
+  meta('og:title', page.title, 'property')
+  meta('og:description', page.description, 'property')
+  meta('og:image', `${SITE}${page.image}`, 'property')
+  meta('og:locale', page.lang === 'fr' ? 'fr_CA' : 'en_CA', 'property')
+  meta('twitter:title', page.title)
+  meta('twitter:description', page.description)
+  meta('twitter:image', `${SITE}${page.image}`)
+}
+
 function businessFor(lang: 'en' | 'fr') {
   const d = lang === 'fr' ? fr : en
   return {

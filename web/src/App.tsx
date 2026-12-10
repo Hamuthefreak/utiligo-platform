@@ -5,6 +5,7 @@ import { brand, setLang, ui } from './content'
 import type { Lang } from './content'
 import { langOf } from './lib/lang'
 import { startPointerGlow } from './lib/pointerGlow'
+import { syncHead } from './lib/seo'
 import { match, navigate, registerPage, scrollToHash, useLocation } from './lib/router'
 import { startSmoothScroll } from './lib/smoothScroll'
 import { read, write } from './lib/storage'
@@ -159,8 +160,10 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang === 'fr' ? 'fr-CA' : 'en'
     document.title = title === brand.name ? `${brand.name}: ${brand.tagline}` : `${title} · ${brand.name}`
+    // The served document carries the home page's head, so write this page's.
+    syncHead(path)
     write('lang', lang)
-  }, [title, lang])
+  }, [title, lang, path])
 
   // Smooth scroll (mouse only, never with less motion) and the pointer light
   // on cards. Both are one setup for the whole page.
