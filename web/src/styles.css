@@ -262,21 +262,6 @@
   .round::after {
     corner-shape: round;
   }
-  /* Lenis puts .lenis on <html> while smooth scroll is on. These four rules
-     are the whole of its stylesheet, inlined: no third request. */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-  .lenis.lenis-stopped {
-    overflow: hidden;
-  }
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -363,38 +348,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .page-fade {
-    animation: none;
-  }
-}
-
-/*
-  One page to the next: the old page thins out while the new one arrives, in
-  180 ms. The browser draws it, so there is no JavaScript timer and no spinner.
-  Under less motion, and in browsers without the API, the page just changes.
-*/
-::view-transition-old(root) {
-  animation: page-out 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-::view-transition-new(root) {
-  animation: page-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes page-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
     animation: none;
   }
 }

@@ -25,25 +25,14 @@ export function registerPage(path: string, load: () => Promise<unknown>) {
 }
 
 /*
-  A page counts as ready once its chunk has arrived. The router only fades
-  between pages that are ready, so a slow chunk never shows a half-drawn page
-  inside a cross-fade.
+  Warm a page's chunk before the click, so the new page draws at once. The
+  result is not kept: the chunk is in the module cache, and that is enough.
 */
-const ready = new Set<string>()
-
 export function prefetch(href: string) {
   const path = normalise(href.split('#')[0].split('?')[0] || '/')
   const load = loaders.get(path)
   if (!load) return
-  void load().then(
-    () => ready.add(path),
-    () => {},
-  )
-}
-
-function isPageReady(path: string) {
-  const p = normalise(path)
-  return !loaders.has(p) || ready.has(p)
+  void load().catch(() => {})
 }
 
 export type Location = { path: string; hash: string; search: string }
@@ -88,26 +77,12 @@ export function navigate(to: string, { replace = false }: { replace?: boolean } 
   }
 
   /*
-    A short cross-fade between pages, when the browser can draw one and the
-    visitor has not asked for less motion. The old page thins out while the
-    new one arrives, in about 180 ms. Where the browser cannot do it, the page
-    simply changes, as before: nothing is faked.
+    The page changes at once. A cross-fade used to run here, through the
+    browser's view-transition API: it measured 4.4 s from the click to the new
+    page on a throttled connection, against 0.22 s without it. A plain switch
+    beats a slow fade, so the fade is gone.
   */
-  const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => unknown }
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const samePage = url.pathname === window.location.pathname
-  if (!doc.startViewTransition || calm || samePage || !isPageReady(url.pathname)) {
-    commit()
-    return
-  }
-  doc.startViewTransition(
-    () =>
-      new Promise<void>((resolve) => {
-        commit()
-        // Two frames: React writes the new page, then the browser takes its picture.
-        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
-      }),
-  )
+  commit()
 }
 
 export function scrollToHash(hash: string, smooth = true) {

@@ -22,7 +22,7 @@ export function Pillars() {
     <section
       id="services"
       aria-labelledby="pillars-h"
-      className="scroll-mt-20 bg-[linear-gradient(to_bottom,var(--color-paper)_0,var(--color-paper)_40px,transparent_340px)] py-24 sm:py-32"
+      className="scroll-mt-20 bg-[linear-gradient(to_bottom,var(--color-paper)_0,var(--color-paper)_40px,transparent_340px)] pb-24 pt-12 sm:pb-32 sm:pt-16"
     >
       <Container>
         <SectionHeading id="pillars-h" eyebrow={pillars.eyebrow} title={pillars.title} lede={pillars.lede} />
