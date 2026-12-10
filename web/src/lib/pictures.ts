@@ -57,6 +57,14 @@ export const tradePicture: Record<TradeId, { src: string; alt: { en: string; fr:
   },
 }
 
+export const streetPicture = {
+  src: '/pictures/street.webp',
+  alt: {
+    en: 'A painted row of Montreal shop fronts seen from the sidewalk: three awnings, a bicycle and a snowbank.',
+    fr: 'Une rangée de vitrines montréalaises peinte depuis le trottoir : trois auvents, un vélo et un banc de neige.',
+  },
+}
+
 export const processPicture = {
   src: '/pictures/process.webp',
   alt: {

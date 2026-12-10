@@ -490,3 +490,15 @@ body[data-trade='resto'] .call-block { background: #2a1a13; }
   body[data-trade='dental'] .hero-art { width: min(880px, 100%); }
   body[data-trade='contractor'] .hero { grid-template-columns: 1.1fr 0.9fr; }
 }
+
+/* The close detail beside the hours: a second picture, same frame as the hero. */
+.detail { margin: 1.4rem 0 0; }
+.detail img {
+  width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 16px; border: 1px solid var(--line);
+  box-shadow: 0 20px 40px -34px rgb(18 21 17 / 0.4);
+}
+body[data-trade='barber'] .detail img,
+body[data-trade='contractor'] .detail img { border-radius: 6px; }
+body[data-trade='salon'] .detail img,
+body[data-trade='dental'] .detail img { border-radius: 24px; }

@@ -1,7 +1,8 @@
 import { Badge } from '../components/Badge'
 import { Container } from '../components/Container'
 import { Reveal } from '../components/Reveal'
-import { includes, trust, ui } from '../content'
+import { getLang, includes, trust, ui } from '../content'
+import { streetPicture } from '../lib/pictures'
 
 /*
   The proof band. It replaced the template's testimonial because there is no
@@ -18,6 +19,18 @@ export function Trust() {
               {trust.title}
             </h2>
             <p className="mt-3 max-w-[520px] text-[15.5px] leading-relaxed text-muted">{trust.lede}</p>
+            {/* The block was words only; one painted street gives it a place. */}
+            <figure className="mt-8 overflow-hidden rounded-[20px] border border-line/70">
+              <img
+                src={streetPicture.src}
+                alt={streetPicture.alt[getLang()]}
+                width={1200}
+                height={675}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </figure>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {trust.facts.map((f, i) => (
                 <li key={f.title}>

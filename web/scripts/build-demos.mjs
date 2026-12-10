@@ -18,6 +18,39 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 /* Text that swaps with the FR/EN button. English is in the HTML. */
 const bi = (v) => `<span data-en="${esc(v.en)}" data-fr="${esc(v.fr)}">${esc(v.en)}</span>`
 
+/* A second picture for each demo, shown beside the hours: a close detail of
+   the trade, drawn in the same palette as the hero. */
+const detail = {
+  plumber: {
+    src: '/pictures/detail-plumber.webp',
+    alt: t('An open toolbox on a basement floor: a pipe wrench, a coil of white tape and a brass fitting.', 'Coffre à outils ouvert sur un plancher de sous-sol : clé à tuyau, rouleau de ruban blanc et raccord en laiton.'),
+  },
+  barber: {
+    src: '/pictures/detail-barber.webp',
+    alt: t('Barber tools on a cream towel: scissors, a straight razor, a comb and a small bottle of oil.', 'Outils de barbier sur une serviette crème : ciseaux, rasoir droit, peigne et petit flacon d’huile.'),
+  },
+  dental: {
+    src: '/pictures/detail-dental.webp',
+    alt: t('A dental chair armrest with a tray of clean instruments and a folded pale towel.', 'Accoudoir de fauteuil dentaire avec plateau d’instruments propres et serviette pâle pliée.'),
+  },
+  shop: {
+    src: '/pictures/detail-shop.webp',
+    alt: t('A wooden crate of apples and green grapes beside a paper bag and a glass bottle on a shop counter.', 'Caisse de bois de pommes et de raisins verts à côté d’un sac de papier et d’une bouteille de verre sur un comptoir.'),
+  },
+  contractor: {
+    src: '/pictures/detail-contractor.webp',
+    alt: t('An open electrical panel with neat rows of breakers, a coil of cable and a yellow voltage tester.', 'Panneau électrique ouvert avec rangées de disjoncteurs, rouleau de câble et testeur de tension jaune.'),
+  },
+  salon: {
+    src: '/pictures/detail-salon.webp',
+    alt: t('A salon shelf with three glass bottles, a folded towel and a small vase with one stem.', 'Tablette de salon avec trois flacons de verre, serviette pliée et petit vase avec une tige.'),
+  },
+  resto: {
+    src: '/pictures/detail-resto.webp',
+    alt: t('A small table set for two: two plates, folded napkins, a candle and a glass of water.', 'Petite table dressée pour deux : deux assiettes, serviettes pliées, chandelle et verre d’eau.'),
+  },
+}
+
 const demos = [
   {
     slug: 'plumber',
@@ -202,8 +235,9 @@ const demos = [
     mark: 'RE',
     name: 'Rivet Électrique',
     trade: t('Electricians · Villeray', 'Électriciens · Villeray'),
-    phone: '514-555-0117',
-    tel: '+15145550117',
+    /* Its own number: the plumber already uses 0117. */
+    phone: '514-555-0129',
+    tel: '+15145550129',
     addr: ['7420 Rue Saint-Denis', 'Montréal, QC H2R 2E6'],
     area: t('Villeray, Parc-Extension, Rosemont, Ahuntsic, Le Plateau and Mile End.', 'Villeray, Parc-Extension, Rosemont, Ahuntsic, Le Plateau et Mile End.'),
     metro: t('Metro Jean-Talon. We park on the street and carry the tools in.', 'Métro Jean-Talon. On se stationne dans la rue et on entre les outils.'),
@@ -470,6 +504,12 @@ ${hoursRows}
             </tbody>
           </table>
           <p class="fine">${bi(d.hoursNote)}</p>
+          <figure class="detail">
+            <img src="${detail[d.slug].src}"
+                 width="1200" height="900" loading="lazy" decoding="async"
+                 data-alt-en="${esc(detail[d.slug].alt.en)}" data-alt-fr="${esc(detail[d.slug].alt.fr)}"
+                 alt="${esc(detail[d.slug].alt.en)}" />
+          </figure>
         </div>
         <div class="place" id="place">
           <p class="eyebrow">${bi(t('Visit', 'Visiter'))}</p>
