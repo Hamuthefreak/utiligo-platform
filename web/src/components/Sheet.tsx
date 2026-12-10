@@ -59,9 +59,6 @@ export function Sheet({
     const prevOverflow = document.documentElement.style.overflow
     document.documentElement.style.overflow = 'hidden'
     lockScroll(true)
-    const focusFirst = requestAnimationFrame(() => {
-      panel.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus()
-    })
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault()
@@ -83,13 +80,27 @@ export function Sheet({
     }
     document.addEventListener('keydown', onKey)
     return () => {
-      cancelAnimationFrame(focusFirst)
       document.removeEventListener('keydown', onKey)
       document.documentElement.style.overflow = prevOverflow
       lockScroll(false)
       opener?.focus?.()
     }
   }, [open])
+
+  /*
+    Focus moves into the sheet once it is on the page. The panel does not exist
+    in the render that opens it, so the focus waits for `mounted`: a frame later
+    the panel is there, and the close button takes focus. Without this the page
+    behind the sheet kept the focus.
+  */
+  useEffect(() => {
+    if (!open || !mounted) return
+    const t = window.setTimeout(() => {
+      const first = panel.current?.querySelector<HTMLElement>(FOCUSABLE)
+      first?.focus()
+    }, 0)
+    return () => window.clearTimeout(t)
+  }, [open, mounted])
 
   if (!mounted) return null
   const sideRight = side === 'right'
