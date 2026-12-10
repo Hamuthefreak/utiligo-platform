@@ -16,7 +16,7 @@ export function Footer() {
       <Container>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,0.65fr)] lg:gap-8">
           <div className="max-w-[340px]">
-            <Logo mark />
+            <Logo />
             <p className="mt-4 text-[15.5px] leading-relaxed text-muted">{footer.blurb}</p>
             <div className="mt-6">
               <Button href={ui.contactHref} size="md" arrow>

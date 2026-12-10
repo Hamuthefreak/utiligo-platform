@@ -14,7 +14,7 @@
   Never cached: anything that is not a GET, the contact form's data, /api/*,
   and the host's analytics (the Cloudflare beacon and /cdn-cgi/*).
 */
-const CACHE = 'utiligo-v20'
+const CACHE = 'utiligo-v21'
 const PREFIX = 'utiligo-'
 
 const PAGES = [
@@ -70,18 +70,16 @@ const PAGES = [
 
 const FILES = [
   '/precache.json',
-  '/manifest.webmanifest',
+  '/web.webmanifest',
   '/fonts/inter.woff2',
   '/fonts/plus-jakarta-sans.woff2',
   '/favicon.svg',
-  '/favicon-32.png',
-  '/icon-16.png',
-  '/icon-48.png',
+  '/favicon.ico',
+  '/icon-180.png',
   '/brand/mark-96.png',
   '/icon-192.png',
   '/icon-512.png',
   '/icon-maskable-512.png',
-  '/apple-touch-icon.png',
   /* The hero scene is not precached: it is 500 KB the visitor may never draw,
      and the hero handler below saves whichever size the screen asks for. */
   '/images/meadow-path.webp',
