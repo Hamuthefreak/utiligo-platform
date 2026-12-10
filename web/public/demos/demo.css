@@ -170,15 +170,11 @@ h2 { font-size: clamp(1.6rem, 3.4vw, 2.15rem); letter-spacing: -0.035em; line-he
 .place .addr { font-family: var(--display); font-weight: 700; font-size: 17px; color: var(--ink); }
 .place a { color: var(--lime-deep); text-underline-offset: 3px; font-weight: 600; }
 .map {
-  margin-top: 1.2rem; min-height: 150px; border-radius: 16px;
-  border: 1px solid var(--line); background:
-    linear-gradient(90deg, transparent 49.4%, #ddd6c2 49.4% 50.6%, transparent 50.6%),
-    linear-gradient(0deg, transparent 49.4%, #ddd6c2 49.4% 50.6%, transparent 50.6%),
-    var(--card);
-  background-size: 56px 56px, 56px 56px, auto;
-  display: grid; place-items: center; padding: 1rem; text-align: center;
+  margin-top: 1.2rem; width: 100%; height: auto; display: block;
+  border: 1px solid var(--line); border-radius: 16px;
 }
-.map span { font-size: 12.5px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 0.35rem 0.7rem; color: var(--muted); }
+.map text { font-family: var(--display); font-weight: 600; }
+.mapnote { margin-top: 0.6rem; font-size: 12.5px; color: var(--muted); }
 
 /* Quote */
 .quote { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }

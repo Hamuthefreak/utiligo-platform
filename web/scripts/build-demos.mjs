@@ -326,6 +326,40 @@ const demos = [
   },
 ]
 
+/* Street names near each business, for the small plan below the address. */
+const place = {
+  plumber: { cross: 'Rue Bélanger', hood: 'Villeray' },
+  barber: { cross: 'Rue Gordon', hood: 'Verdun' },
+  dental: { cross: 'Rue de Châteaubriand', hood: 'Villeray' },
+  shop: { cross: 'Rue Saint-Denis', hood: 'La Petite-Patrie' },
+  contractor: { cross: 'Rue Jean-Talon', hood: 'Villeray' },
+  salon: { cross: 'Rue Papineau', hood: 'Le Plateau' },
+  resto: { cross: 'Rue de Lorimier', hood: 'Rosemont' },
+}
+
+/* A small street plan, drawn here, in the site palette. No map script, no
+   outside request, about 1.5 KB in the page. */
+function mapSvg(d) {
+  const p = place[d.slug]
+  const street = d.addr[0].replace(/^\d+\s*/, '').toUpperCase()
+  return `<svg class="map" viewBox="0 0 320 190" role="img" aria-label="${esc(d.addr[0])}, near ${esc(p.cross)}, ${esc(p.hood)}">
+            <rect width="320" height="190" rx="14" fill="#efe9d8" />
+            <rect x="16" y="18" width="96" height="72" rx="6" fill="#fffdf7" stroke="#e2dccb" />
+            <rect x="196" y="14" width="104" height="64" rx="8" fill="#dfe8c4" />
+            <rect x="16" y="140" width="96" height="36" rx="6" fill="#fffdf7" stroke="#e2dccb" />
+            <rect x="196" y="140" width="104" height="36" rx="6" fill="#fffdf7" stroke="#e2dccb" />
+            <path d="M0 120h320" stroke="#fffdf7" stroke-width="20" />
+            <path d="M150 0v190" stroke="#fffdf7" stroke-width="18" />
+            <path d="M0 110h320M0 130h320M141 0v190M159 0v190" stroke="#dcd4c0" stroke-width="1" />
+            <text x="18" y="106" font-size="8" fill="#6a7065" letter-spacing="1.1">${esc(p.cross.toUpperCase())}</text>
+            <text x="166" y="100" font-size="8" fill="#6a7065" letter-spacing="1.1">${esc(street)}</text>
+            <text x="26" y="36" font-size="8" fill="#8a917f" letter-spacing="1.1">${esc(p.hood.toUpperCase())}</text>
+            <circle cx="150" cy="120" r="17" fill="#b6e13b" opacity="0.3" />
+            <circle cx="150" cy="120" r="8" fill="#b6e13b" stroke="#121511" stroke-width="2.5" />
+          </svg>
+          <p class="mapnote">${esc(p.hood)} · ${esc(d.addr[0])}</p>`
+}
+
 const phoneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>'
 
 function page(d) {
@@ -448,7 +482,7 @@ ${hoursRows}
           <p><a href="tel:${d.tel}">${d.phone}</a></p>
           <p>${bi(d.area)}</p>
           <p>${bi(d.metro)}</p>
-          <div class="map" role="img" aria-label="${esc(d.addr[0])}"><span>${esc(d.addr[0])}</span></div>
+          ${mapSvg(d)}
         </div>
       </div>
     </div>

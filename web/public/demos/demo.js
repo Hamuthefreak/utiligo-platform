@@ -26,7 +26,9 @@
 
   var start = 'en';
   try { start = localStorage.getItem(KEY) || 'en'; } catch (e) {}
-  if (location.search.indexOf('lang=fr') > -1) start = 'fr';
+  /* ?lang=en or ?lang=fr wins, so a link can point at either version. */
+  var q = location.search.match(/[?&]lang=(en|fr)/);
+  if (q) start = q[1];
   apply(start);
 
   document.addEventListener('click', function (e) {
