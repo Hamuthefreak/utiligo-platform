@@ -373,14 +373,24 @@ function page(d) {
 <title>${esc(d.name)} — démo Utiligo</title>
 <meta name="description" content="${esc(d.desc.fr)}" />
 <link rel="canonical" href="https://utiligo.ca/demos/${d.slug}" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#f7f3e9" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121511" media="(prefers-color-scheme: dark)" />
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Utiligo" />
+<meta property="og:locale" content="en_CA" />
+<meta property="og:locale:alternate" content="fr_CA" />
+<meta property="og:url" content="https://utiligo.ca/demos/${d.slug}" />
 <meta property="og:title" content="${esc(d.name)} — démo Utiligo" />
 <meta property="og:description" content="${esc(d.desc.fr)}" />
-<meta property="og:image" content="https://utiligo.ca/share/demo-${d.slug}.png" />
+<meta property="og:image" content="https://utiligo.ca/share/demo-${d.slug}.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="${esc(d.name)} — ${esc(d.trade.en)}" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://utiligo.ca/share/demo-${d.slug}.png" />
+<meta name="twitter:image" content="https://utiligo.ca/share/demo-${d.slug}.jpg" />
+<meta name="twitter:image:alt" content="${esc(d.name)} — ${esc(d.trade.en)}" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/demos/demo.css" />
