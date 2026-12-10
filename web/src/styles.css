@@ -649,18 +649,18 @@
     filter: it costs nothing to scroll and keeps the picture sharp above it.
   */
   .hero-meadow {
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), rgb(0 0 0 / 0) 100%);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), rgb(0 0 0 / 0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 70px), rgb(0 0 0 / 0) 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 70px), rgb(0 0 0 / 0) 100%);
   }
 
   /*
-    The near hills stand in front of the demo window. They feather only at the
-    very bottom: a longer fade would turn them see-through over the window and
-    ghost its buttons.
+    The near hills stand in front of the demo window and have a straight top
+    edge of their own. They stay solid: a fade here would turn them see-through
+    over the window and show that edge against the fading meadow behind them.
   */
   .hero-front {
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), rgb(0 0 0 / 0) 100%);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), rgb(0 0 0 / 0) 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   /* Slow breathing on the painted scenes. Nothing jumps; nothing blocks a tap. */

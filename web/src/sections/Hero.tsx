@@ -185,7 +185,7 @@ export function Hero() {
         */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[170px] bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,color-mix(in_oklab,var(--color-paper)_34%,transparent)_34%,color-mix(in_oklab,var(--color-paper)_68%,transparent)_66%,rgb(18_21_17/0)_100%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[240px] bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,color-mix(in_oklab,var(--color-paper)_30%,transparent)_32%,color-mix(in_oklab,var(--color-paper)_64%,transparent)_60%,color-mix(in_oklab,var(--color-paper)_92%,transparent)_76%,var(--color-paper)_84%,var(--color-paper)_100%)]"
         />
 
         {/* Logos on the grass */}
