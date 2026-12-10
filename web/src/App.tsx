@@ -196,7 +196,10 @@ export function App() {
         raf = requestAnimationFrame(run)
         return
       }
-      if (!(samePage && !hash)) scrollToHash(hash, !initial)
+      /* A page that opens at the top with no hash has nowhere to scroll:
+         skipping it keeps a real scroll off the first paint. */
+      const alreadyThere = initial && !hash && window.scrollY === 0
+      if (!alreadyThere && !(samePage && !hash)) scrollToHash(hash, !initial)
       if (!initial && !samePage && !hash) main.current?.focus({ preventScroll: true })
     }
     raf = requestAnimationFrame(run)
