@@ -7,7 +7,7 @@ export function NotFound() {
   return (
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden px-5 pb-40 pt-32" aria-labelledby="nf-h">
       <img src={images.loneTree} alt={ui.altTree} width={1200} height={800} className="absolute inset-0 -z-10 size-full object-cover object-[30%_60%]" decoding="async" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(245_247_242/0.92),rgb(245_247_242/0.6)_45%,transparent_75%)] max-md:bg-[linear-gradient(180deg,rgb(245_247_242/0.92),rgb(245_247_242/0.7)_55%,transparent)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-paper)_92%,transparent),color-mix(in_srgb,var(--color-paper)_60%,transparent)_45%,transparent_75%)] max-md:bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-paper)_94%,transparent),color-mix(in_srgb,var(--color-paper)_86%,transparent)_55%,color-mix(in_srgb,var(--color-paper)_68%,transparent))]" />
       <div className="mx-auto w-full max-w-[1140px] sm:px-3">
         <div className="max-w-[460px]">
           <p className="font-display text-[15px] font-semibold text-leaf">{ui.nfEyebrow}</p>

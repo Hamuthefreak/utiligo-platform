@@ -112,7 +112,7 @@ export function IconButton({
       className={cx(
         'round grid size-10 shrink-0 place-items-center rounded-full transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf data-[force=focus]:outline-2 data-[force=focus]:outline-offset-2 data-[force=focus]:outline-leaf disabled:opacity-40 sm:size-9 [&_svg]:size-[18px]',
         tone === 'plain' && 'text-body hover:bg-ink/[0.06] data-[force=hover]:bg-ink/[0.06] active:bg-ink/[0.1] data-[force=pressed]:bg-ink/[0.1] aria-pressed:bg-ink/[0.08]',
-        tone === 'lime' && 'bg-lime-soft text-leaf-deep hover:bg-lime data-[force=hover]:bg-lime aria-pressed:bg-lime',
+        tone === 'lime' && 'bg-lime-soft text-leaf-deep hover:bg-lime hover:text-on-lime data-[force=hover]:bg-lime data-[force=hover]:text-on-lime aria-pressed:bg-lime aria-pressed:text-on-lime',
         tone === 'dark' && 'bg-night text-on-dark hover:bg-night-hover data-[force=hover]:bg-night-hover aria-pressed:bg-black',
         className,
       )}

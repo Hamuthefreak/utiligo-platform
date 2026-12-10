@@ -41,7 +41,7 @@ export function PricingPage() {
 
         <section id="care" aria-labelledby="care-h" className="mt-6 scroll-mt-24">
           <Reveal y={36}>
-            <Card pad="lg" glow={false} className="grid gap-8 border border-line/70 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+            <Card pad="lg" glow={false} className="grid gap-8 border border-line/70 bg-[linear-gradient(140deg,var(--color-card),var(--color-wash)_60%,var(--color-lime-soft))] lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
               <div>
                 <h2 id="care-h" className="font-display text-[24px] font-bold tracking-[-0.03em] text-ink sm:text-[28px]">
                   {pricing.carePlan.title}
@@ -70,7 +70,7 @@ export function PricingPage() {
 
         <section id="calculator" aria-labelledby="calc-h" className="mt-24 scroll-mt-24">
           <Reveal y={48}>
-            <Card pad="lg" glow={false} className="grid gap-10 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <Card pad="lg" glow={false} className="grid gap-10 bg-[linear-gradient(140deg,var(--color-card),var(--color-wash)_60%,var(--color-lime-soft))] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
               <h2 id="calc-h" className="font-display text-[28px] font-bold tracking-[-0.04em] text-ink sm:text-[34px]">
                 {ui.whichFits}

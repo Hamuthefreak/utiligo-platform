@@ -29,7 +29,7 @@ export function PlanCard({ plan }: { plan: Plan }) {
       <ul className="mt-7 flex flex-col gap-3 text-[15.5px]">
         {plan.features.map((f) => (
           <li key={f} className="flex gap-2.5">
-            <span className={cx('round mt-0.5 grid size-5 shrink-0 place-items-center rounded-full', featured ? 'bg-lime text-ink' : 'bg-lime-soft text-leaf')}>
+            <span className={cx('round mt-0.5 grid size-5 shrink-0 place-items-center rounded-full', featured ? 'bg-lime text-on-lime' : 'bg-lime-soft text-leaf')}>
               <Check className="size-3" strokeWidth={3} aria-hidden />
             </span>
             <span className={featured ? 'text-white/90' : 'text-body'}>{f}</span>

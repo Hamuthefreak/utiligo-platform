@@ -13,7 +13,7 @@ export function Trust() {
     <section aria-labelledby="trust-h" className="pb-24 sm:pb-32">
       <Container>
         <Reveal>
-          <div className="rounded-[28px] border border-line bg-[linear-gradient(135deg,#eaf3e0,#f8faf3_55%,#e6eff4)] p-8 shadow-card sm:p-12">
+          <div className="rounded-[28px] border border-line bg-[linear-gradient(135deg,var(--color-lime-soft),var(--color-card)_55%,var(--color-haze))] p-8 shadow-card sm:p-12">
             <h2 id="trust-h" className="max-w-[560px] text-balance font-display text-[26px] font-semibold leading-[1.25] tracking-[-0.03em] text-ink sm:text-[34px]">
               {trust.title}
             </h2>

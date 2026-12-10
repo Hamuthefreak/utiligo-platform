@@ -53,7 +53,7 @@ export function Field({
 }
 
 export const control =
-  'w-full rounded-[var(--radius-control)] border border-faint bg-card px-3.5 text-[15px] text-ink placeholder:text-faint transition-[border-color,box-shadow] duration-150 hover:border-[#b7bdb3] focus:border-leaf focus:outline-none focus:ring-4 focus:ring-lime/40 data-[force=hover]:border-[#b7bdb3] data-[force=focus]:border-leaf data-[force=focus]:ring-4 data-[force=focus]:ring-lime/40 aria-invalid:border-bad aria-invalid:focus:ring-bad/15 disabled:cursor-not-allowed disabled:bg-wash disabled:text-faint'
+  'w-full rounded-[var(--radius-control)] border border-faint bg-card px-3.5 text-[15px] text-ink placeholder:text-faint transition-[border-color,box-shadow] duration-150 hover:border-line-strong focus:border-leaf focus:outline-none focus:ring-4 focus:ring-lime/40 data-[force=hover]:border-line-strong data-[force=focus]:border-leaf data-[force=focus]:ring-4 data-[force=focus]:ring-lime/40 aria-invalid:border-bad aria-invalid:focus:ring-bad/15 disabled:cursor-not-allowed disabled:bg-wash disabled:text-faint'
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { force?: Force }>(function Input({ className, force, ...rest }, ref) {
   return <input ref={ref} data-force={force} className={cx(control, 'h-12', className)} {...rest} />

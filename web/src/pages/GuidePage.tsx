@@ -88,7 +88,7 @@ export function GuidePage({ id }: { id: string }) {
             </ul>
           </section>
 
-          <Card pad="lg" className="mt-12 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)]">
+          <Card pad="lg" className="mt-12 bg-[linear-gradient(140deg,var(--color-card),var(--color-wash)_60%,var(--color-lime-soft))]">
             <h2 className="text-balance font-display text-[24px] font-bold tracking-[-0.03em] text-ink sm:text-[28px]">{g.endTitle}</h2>
             <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{g.endBody}</p>
             <div className="mt-6">

@@ -38,7 +38,7 @@ export function Accordion({
                 className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left font-display text-[16px] font-semibold tracking-[-0.015em] text-ink transition-colors duration-200 hover:bg-lime-soft/30 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-leaf"
               >
                 {it.q}
-                <span className={cx('round grid size-8 shrink-0 place-items-center rounded-full transition-[transform,background-color] duration-300', on ? 'rotate-45 bg-lime' : 'bg-wash')}>
+                <span className={cx('round grid size-8 shrink-0 place-items-center rounded-full transition-[transform,background-color] duration-300', on ? 'rotate-45 bg-lime text-on-lime' : 'bg-wash')}>
                   <PlusSign />
                 </span>
               </button>

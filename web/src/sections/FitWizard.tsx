@@ -55,7 +55,7 @@ export function FitWizard() {
 
   return (
     <section id="fit" aria-labelledby="fit-h" className="mt-24 scroll-mt-24">
-      <Card pad="lg" className="mx-auto max-w-[820px] overflow-hidden bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)]">
+      <Card pad="lg" className="mx-auto max-w-[820px] overflow-hidden bg-[linear-gradient(140deg,var(--color-card),var(--color-wash)_60%,var(--color-lime-soft))]">
         <div className="flex flex-col gap-3">
           <Eyebrow>{wizard.eyebrow}</Eyebrow>
           <h2 id="fit-h" className="text-balance font-display text-[28px] font-bold tracking-[-0.04em] text-ink sm:text-[34px]">

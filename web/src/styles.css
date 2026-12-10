@@ -167,7 +167,9 @@
     --color-body: #d6d4cb;
     --color-muted: #b0aea5;
     --color-faint: #9b998f;
-    --color-on-dark: #121511;
+    /* Night stays a dark surface in both modes, so the text on it stays light.
+       Flipping this to ink made every dark pill dark on dark. */
+    --color-on-dark: #f7f8f5;
 
     --color-lime: #9fe270;
     --color-lime-hover: #aeea82;
@@ -189,6 +191,35 @@
     --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 48px -18px rgb(0 0 0 / 0.6);
     --shadow-mock: 0 30px 80px -30px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.3);
     --shadow-pop: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+
+  /*
+    The paper canvas is a light painting in the tokens above, so the body's
+    own background has to be repainted here. Without this the whole page keeps
+    the daylight wash and the cream type sits on light paper.
+  */
+  body {
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(52rem 26rem at 10% -6%, rgb(58 92 122 / 0.34), transparent 62%),
+      radial-gradient(40rem 24rem at 94% 4%, rgb(96 148 62 / 0.2), transparent 65%),
+      radial-gradient(38rem 26rem at 84% 48%, rgb(132 104 62 / 0.14), transparent 66%),
+      radial-gradient(46rem 30rem at 2% 72%, rgb(58 92 122 / 0.2), transparent 66%),
+      linear-gradient(180deg, #151a16 0%, #121511 16%, #131813 34%, #111614 52%, #141813 70%, #121511 86%, #131612 100%);
+    background-repeat: no-repeat;
+    background-size: cover, cover, cover, cover, 100% 100%;
+    background-attachment: fixed, fixed, fixed, fixed, scroll;
+  }
+
+  /* The inner-page sky, in its dusk colours. */
+  .page-header-sky {
+    background-image: linear-gradient(
+      180deg,
+      #0d1216 0%,
+      #101614 calc(100% - 240px),
+      rgb(16 22 20 / 0.55) calc(100% - 96px),
+      rgb(16 22 20 / 0) 100%
+    );
   }
 
   /* The painted meadow is a daylight scene: a dusk wash keeps it from glaring
@@ -288,7 +319,15 @@
   }
   ::selection {
     background: var(--color-lime);
-    color: var(--color-ink);
+    /* Lime is light in both modes, so the selected text stays dark. */
+    color: var(--color-on-lime);
+  }
+  /* The placeholder is its own colour, not a faded version of the field text:
+     a faded light text is invisible on a dark field. */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-faint);
+    opacity: 1;
   }
   :focus-visible {
     outline: 2px solid var(--color-leaf);
@@ -516,8 +555,10 @@
       visibility: hidden;
       transition: transform 0.2s var(--ease-brand), visibility 0s linear 0.2s;
     }
+    /* The bar is 60 px tall plus the home indicator. 96 px keeps the last
+       line of the footer clear of it, with room for a two-line button. */
     .action-bar-space {
-      padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
   }
 

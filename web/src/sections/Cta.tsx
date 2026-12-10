@@ -26,7 +26,7 @@ export function Cta() {
             <h2 id="cta-h" className="mx-auto max-w-[620px] text-balance font-display text-[34px] font-bold leading-[1.04] tracking-[-0.045em] text-ink sm:text-[50px]">
               {cta.title}
             </h2>
-            <p className="mx-auto mt-4 max-w-[480px] text-balance text-[16px] leading-relaxed text-[#262b25]">{cta.lede}</p>
+            <p className="mx-auto mt-4 max-w-[480px] text-balance text-[16px] leading-relaxed text-body">{cta.lede}</p>
             <div className="mt-7 flex flex-wrap justify-center gap-2.5">
               <Button href={cta.primary.href} arrow>
                 {cta.primary.label}

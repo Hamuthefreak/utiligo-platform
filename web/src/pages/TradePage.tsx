@@ -120,7 +120,7 @@ export function TradePage({ trade }: { trade: TradeId }) {
         <Reveal className="mt-20">
           <Card
             pad="lg"
-            className="flex flex-col items-start gap-6 bg-[linear-gradient(140deg,#fffdf8,#f8f6ec_60%,#eef3e6)] sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col items-start gap-6 bg-[linear-gradient(140deg,var(--color-card),var(--color-wash)_60%,var(--color-lime-soft))] sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="max-w-[540px]">
               <h2 className="font-display text-[24px] font-bold tracking-[-0.03em] text-ink sm:text-[30px]">{t.closingTitle}</h2>
