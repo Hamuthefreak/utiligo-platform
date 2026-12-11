@@ -281,7 +281,13 @@ footer.site a { color: var(--ink); text-underline-offset: 3px; }
 }
 
 @media (max-width: 859px) {
-  nav.top { display: none; }
+  /* The menu keeps its place on a phone: a second row under the bar, not a
+     hidden one. It is the only way from a demo's home page to its prices. */
+  nav.top {
+    order: 3; flex: 1 0 100%; display: flex; gap: 1.2rem;
+    border-top: 1px solid var(--line); padding: 0.1rem 0 0.15rem;
+  }
+  nav.top a { display: inline-flex; align-items: center; min-height: 44px; }
   .bar { min-height: 66px; }
   .brand b { font-size: 17px; }
   .head-call { font-size: 13px; padding: 0.55rem 0.85rem; }
