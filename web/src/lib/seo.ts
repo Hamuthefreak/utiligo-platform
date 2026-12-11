@@ -27,9 +27,8 @@ export const pages: Record<string, PageSeo> = {
   '/': {
     path: '/',
     lang: 'en',
-    title: 'Website design for Montreal businesses | Utiligo',
-    description:
-      'Utiligo builds websites for Montreal barbers, clinics, shops and plumbers. One price up front, built by hand, usually live in two weeks.',
+    title: 'Montreal websites for local businesses | Utiligo',
+    description: 'Websites for Montreal barbers, salons, clinics, shops, restaurants, plumbers and electricians. One price up front, from $1,900. Live in about two weeks.',
     image: '/share/home.png',
     imageAlt: 'The Utiligo mark above the wordmark utiligo, on a paper background.',
     alternate: '/fr',
@@ -37,9 +36,8 @@ export const pages: Record<string, PageSeo> = {
   '/pricing': {
     path: '/pricing',
     lang: 'en',
-    title: 'Website prices for Montreal businesses | Utiligo',
-    description:
-      'Landing page $650. New website from $1,900. Redesign from $1,200. Care plan $70 a month. Fixed quotes for small businesses in Montreal.',
+    title: 'Website prices in Montreal, all four in the open | Utiligo',
+    description: 'Landing page $650. New site from $1,900. Redesign from $1,200. Care plan $70 a month. Fixed quotes for Montreal small businesses, paid in stages.',
     image: '/share/pricing.png',
     imageAlt: 'The Utiligo mark and the word Prices on a paper background.',
     alternate: '/fr/tarifs',
@@ -47,9 +45,8 @@ export const pages: Record<string, PageSeo> = {
   '/contact': {
     path: '/contact',
     lang: 'en',
-    title: 'Contact Utiligo, website design in Montreal',
-    description:
-      'Tell me about your business and get a price. Book a free 15-minute call with Utiligo, a website designer in Montreal.',
+    title: 'Contact Utiligo, a web designer in Montreal',
+    description: 'Tell me about your business and get a price. Email hello@utiligo.ca or book a free 15-minute call. No form that opens your email app.',
     image: '/share/contact.png',
     imageAlt: 'The Utiligo mark and the words Book a free call on a paper background.',
     alternate: '/fr/contact',
@@ -57,9 +54,8 @@ export const pages: Record<string, PageSeo> = {
   '/faq': {
     path: '/faq',
     lang: 'en',
-    title: 'Questions owners ask before they pay | Utiligo',
-    description:
-      'Twelve answers: time, words, photos, Google, the domain and the care plan. What a website from Utiligo costs and what happens after launch.',
+    title: 'Website questions: time, photos, Google, price | Utiligo',
+    description: 'Twelve answers before you pay: how long it takes, who writes the words, what photos we need, Google, the domain and the $70 a month care plan.',
     image: '/share/faq.png',
     imageAlt: 'The Utiligo mark and the word Questions on a paper background.',
     alternate: '/fr/faq',
@@ -67,9 +63,8 @@ export const pages: Record<string, PageSeo> = {
   '/exemples': {
     path: '/exemples',
     lang: 'en',
-    title: 'Six demo websites for Montreal businesses | Utiligo',
-    description:
-      'Six demo sites: a café, an electrician, a salon, a barber, a clinic and a corner shop. Open one on your phone and tap around.',
+    title: 'Seven demo websites for Montreal trades | Utiligo',
+    description: 'Open seven demo sites on your phone: café, electrician, salon, barber, dental clinic, corner shop and plumber. Real pages, real prices, no sign-up.',
     image: '/share/exemples.png',
     imageAlt: 'The Utiligo mark and the word Work on a paper background.',
     alternate: '/fr/exemples',
@@ -77,9 +72,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr': {
     path: '/fr',
     lang: 'fr',
-    title: 'Création de sites web pour commerces de Montréal | Utiligo',
-    description:
-      'Utiligo crée des sites web pour les barbiers, cliniques, commerces et plombiers de Montréal. Un prix connu d’avance, fait à la main, en ligne en deux semaines.',
+    title: 'Sites web pour commerces de Montréal | Utiligo',
+    description: 'Des sites pour les barbiers, salons, cliniques, dépanneurs, restaurants, plombiers et électriciens de Montréal. Un prix connu d’avance, dès 1 900 $.',
     image: '/share/fr-home.png',
     imageAlt: 'Le logo Utiligo au-dessus du mot utiligo, sur fond de papier.',
     alternate: '/',
@@ -87,9 +81,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/tarifs': {
     path: '/fr/tarifs',
     lang: 'fr',
-    title: 'Tarifs de sites web pour commerces de Montréal | Utiligo',
-    description:
-      'Page unique 650 $. Nouveau site à partir de 1 900 $. Refonte à partir de 1 200 $. Forfait entretien 70 $ par mois. Soumissions fixes pour les petits commerces de Montréal.',
+    title: 'Prix d’un site web à Montréal, les 4 en clair | Utiligo',
+    description: 'Page unique 650 $. Nouveau site dès 1 900 $. Refonte dès 1 200 $. Entretien 70 $ par mois. Soumissions fixes pour les petits commerces de Montréal.',
     image: '/share/fr-tarifs.png',
     imageAlt: 'Le logo Utiligo et le mot Tarifs sur fond de papier.',
     alternate: '/pricing',
@@ -97,9 +90,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/contact': {
     path: '/fr/contact',
     lang: 'fr',
-    title: 'Contactez Utiligo, création de sites web à Montréal',
-    description:
-      'Parlez-moi de votre commerce et obtenez un prix. Réservez un appel gratuit de 15 minutes avec Utiligo, créateur de sites web à Montréal.',
+    title: 'Joindre Utiligo, créateur de sites à Montréal',
+    description: 'Parlez-moi de votre commerce et obtenez un prix. Écrivez à hello@utiligo.ca ou réservez un appel gratuit de 15 minutes. Sans formulaire compliqué.',
     image: '/share/fr-contact.png',
     imageAlt: 'Le logo Utiligo et les mots Réservez un appel sur fond de papier.',
     alternate: '/contact',
@@ -107,9 +99,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/faq': {
     path: '/fr/faq',
     lang: 'fr',
-    title: 'Les questions des propriétaires avant de payer | Utiligo',
-    description:
-      'Douze réponses : délais, textes, photos, Google, le domaine et le forfait entretien. Ce que coûte un site Utiligo et ce qui arrive après la mise en ligne.',
+    title: 'Questions sur un site Utiligo, avant de payer | Utiligo',
+    description: 'Douze réponses avant de payer : les délais, qui écrit les textes, les photos, Google, le domaine et le forfait entretien à 70 $ par mois.',
     image: '/share/fr-faq.png',
     imageAlt: 'Le logo Utiligo et le mot Questions sur fond de papier.',
     alternate: '/faq',
@@ -117,9 +108,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/exemples': {
     path: '/fr/exemples',
     lang: 'fr',
-        title: 'Sept sites de démonstration pour commerces de Montréal | Utiligo',
-    description:
-      'Sept sites de démonstration : un café, un électricien, un salon, un barbier, une clinique, un dépanneur et un plombier. Ouvrez-en un sur votre téléphone.',
+        title: 'Sept sites de démonstration à essayer | Utiligo',
+    description: 'Ouvrez sept sites de démonstration sur votre téléphone : café, électricien, salon, barbier, clinique dentaire, dépanneur et plombier. De vraies pages.',
     image: '/share/fr-exemples.png',
     imageAlt: 'Le logo Utiligo et le mot Exemples sur fond de papier.',
     alternate: '/exemples',
@@ -127,9 +117,8 @@ export const pages: Record<string, PageSeo> = {
   '/check': {
     path: '/check',
     lang: 'en',
-    title: 'Eight questions about your own site | Utiligo',
-    description:
-      'A free one-minute check for a business website: eight yes or no questions, a score out of 8, and what to do next. No email, nothing saved.',
+    title: 'Free website check for Montreal businesses | Utiligo',
+    description: 'Eight yes-or-no questions about your own site. Get a score out of 8 and the one fix to do first. No email, no call, and it takes about a minute.',
     image: '/share/check.png',
     imageAlt: 'The Utiligo mark and the words Free check on a paper background.',
     alternate: '/fr/verification',
@@ -137,9 +126,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/verification': {
     path: '/fr/verification',
     lang: 'fr',
-    title: 'Huit questions sur votre propre site | Utiligo',
-    description:
-      'Une vérification gratuite d’une minute pour le site d’un commerce : huit questions oui ou non, un score sur 8 et la suite. Sans courriel, rien n’est enregistré.',
+    title: 'Vérification gratuite de votre site web | Utiligo',
+    description: 'Huit questions oui ou non sur votre site. Un score sur 8 et la première chose à corriger. Sans courriel, sans appel, en une minute.',
     image: '/share/fr-verification.png',
     imageAlt: 'Le logo Utiligo et les mots Vérification gratuite sur fond de papier.',
     alternate: '/check',
@@ -147,9 +135,8 @@ export const pages: Record<string, PageSeo> = {
   '/one-pager': {
     path: '/one-pager',
     lang: 'en',
-    title: 'Utiligo on one page: prices, work and email',
-    description:
-      'The four prices, three demo sites and the email address on one A4 sheet. Print it, or send it to an owner who wants one page and no scrolling.',
+    title: 'One-page summary: four prices and demos | Utiligo',
+    description: 'The four prices, three demo sites and the email address on one A4 sheet. Print it, or send it to an owner who wants one page and no scrolling.',
     image: '/share/home.png',
     imageAlt: 'The Utiligo mark above the wordmark utiligo, on a paper background.',
     alternate: '/fr/feuillet',
@@ -157,9 +144,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/feuillet': {
     path: '/fr/feuillet',
     lang: 'fr',
-    title: 'Utiligo sur une page : prix, exemples et courriel',
-    description:
-      'Les quatre prix, trois sites de démonstration et l’adresse courriel sur une feuille A4. À imprimer, ou à envoyer à un propriétaire qui veut une seule page.',
+    title: 'Une feuille : les quatre prix et trois exemples | Utiligo',
+    description: 'Les quatre prix, trois sites de démonstration et l’adresse courriel sur une feuille A4. À imprimer, ou à envoyer à un propriétaire pressé.',
     image: '/share/fr-home.png',
     imageAlt: 'Le logo Utiligo au-dessus du mot utiligo, sur fond de papier.',
     alternate: '/one-pager',
@@ -167,9 +153,8 @@ export const pages: Record<string, PageSeo> = {
   '/process': {
     path: '/process',
     lang: 'en',
-    title: 'How a website job runs, step by step | Utiligo',
-    description:
-      'Seven steps from the first call to launch: the quote, the words, the build, one round of changes, then the files. How a Utiligo job runs, in order.',
+    title: 'How your Montreal website gets built | Utiligo',
+    description: 'Seven steps from the first call to launch: the quote, the words, the build, one round of changes, then the site goes live. Usually two weeks.',
     image: '/share/process.png',
     imageAlt: 'The Utiligo mark and the word Process on a paper background.',
     alternate: '/fr/processus',
@@ -177,9 +162,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/processus': {
     path: '/fr/processus',
     lang: 'fr',
-    title: 'Comment se passe un contrat, étape par étape | Utiligo',
-    description:
-      'Sept étapes, du premier appel au lancement\u00a0: la soumission, les textes, la construction, une ronde de changements, puis les fichiers. Un contrat Utiligo, dans l’ordre.',
+    title: 'Du premier appel au lancement, en sept étapes | Utiligo',
+    description: 'La soumission, les textes, la construction, une ronde de changements, puis la mise en ligne. Sept étapes claires, deux semaines en général.',
     image: '/share/fr-processus.png',
     imageAlt: 'Le logo Utiligo et le mot Démarche sur fond de papier.',
     alternate: '/process',
@@ -187,9 +171,8 @@ export const pages: Record<string, PageSeo> = {
   '/barbers': {
     path: '/barbers',
     lang: 'en',
-    title: 'Websites for Montreal barbers | Utiligo',
-    description:
-      'Booking that works on a phone, photos of your cuts and a Google listing that matches. Websites for Montreal barbershops, from $1,900, usually live in two weeks.',
+    title: 'Barbershop websites in Montreal, from $1,900 | Utiligo',
+    description: 'Booking that works on a phone, photos of your cuts and a Google listing that matches. Websites for Montreal barbershops, from $1,900, live in two weeks.',
     image: '/share/barbers.png',
     imageAlt: 'The Utiligo mark and the word Barbers on a paper background.',
     alternate: '/fr/barbiers',
@@ -197,9 +180,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/barbiers': {
     path: '/fr/barbiers',
     lang: 'fr',
-    title: 'Des sites web pour les barbiers de Montréal | Utiligo',
-    description:
-      'Rendez-vous qui marchent sur un téléphone, photos de vos coupes et une fiche Google qui concorde. Des sites pour les barbiers de Montréal, à partir de 1\u00a0900\u00a0$, en ligne en deux semaines.',
+    title: 'Sites web pour barbiers à Montréal, dès 1 900 $ | Utiligo',
+    description: 'Une prise de rendez-vous qui marche sur un téléphone, des photos de vos coupes et une fiche Google qui concorde. Dès 1 900 $, en deux semaines.',
     image: '/share/fr-barbiers.png',
     imageAlt: 'Le logo Utiligo et le mot Barbiers sur fond de papier.',
     alternate: '/barbers',
@@ -207,9 +189,8 @@ export const pages: Record<string, PageSeo> = {
   '/plumbers': {
     path: '/plumbers',
     lang: 'en',
-    title: 'Websites for Montreal plumbers | Utiligo',
-    description:
-      'A phone number a thumb can hit, an emergency line and the boroughs you drive to. Websites for Montreal plumbers, from $1,900, one price agreed before the work.',
+    title: 'Plumber websites in Montreal, from $1,900 | Utiligo',
+    description: 'A number a thumb can hit, an emergency line and the boroughs you drive to. Websites for Montreal plumbers, from $1,900, usually live in two weeks.',
     image: '/share/plumbers.png',
     imageAlt: 'The Utiligo mark and the word Plumbers on a paper background.',
     alternate: '/fr/plombiers',
@@ -217,9 +198,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/plombiers': {
     path: '/fr/plombiers',
     lang: 'fr',
-    title: 'Des sites web pour les plombiers de Montréal | Utiligo',
-    description:
-      'Un numéro que le pouce peut frapper, une ligne d’urgence et les quartiers où vous vous rendez. Des sites pour les plombiers de Montréal, à partir de 1\u00a0900\u00a0$, un prix convenu avant le travail.',
+    title: 'Sites web pour plombiers à Montréal, dès 1 900 $ | Utiligo',
+    description: 'Un numéro que le pouce peut frapper, une ligne d’urgence et les quartiers où vous vous rendez. Pour les plombiers de Montréal, dès 1 900 $.',
     image: '/share/fr-plombiers.png',
     imageAlt: 'Le logo Utiligo et le mot Plombiers sur fond de papier.',
     alternate: '/plumbers',
@@ -227,9 +207,8 @@ export const pages: Record<string, PageSeo> = {
   '/clinics': {
     path: '/clinics',
     lang: 'en',
-    title: 'Websites for Montreal clinics | Utiligo',
-    description:
-      'Appointment requests, hours and directions, and a page per service. Websites for Montreal clinics, from $1,900, in French and English, usually live in two weeks.',
+    title: 'Clinic websites in Montreal, from $1,900 | Utiligo',
+    description: 'Appointment requests, hours and directions, and one page per service. Websites for Montreal dental and medical clinics, from $1,900, live in two weeks.',
     image: '/share/clinics.png',
     imageAlt: 'The Utiligo mark and the word Clinics on a paper background.',
     alternate: '/fr/cliniques',
@@ -237,9 +216,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/cliniques': {
     path: '/fr/cliniques',
     lang: 'fr',
-    title: 'Des sites web pour les cliniques de Montréal | Utiligo',
-    description:
-      'Demandes de rendez-vous, heures et chemin, une page par service. Des sites pour les cliniques de Montréal, à partir de 1\u00a0900\u00a0$, en français et en anglais.',
+    title: 'Sites web pour cliniques à Montréal, dès 1 900 $ | Utiligo',
+    description: 'Demandes de rendez-vous, heures et chemin, une page par service. Pour les cliniques dentaires et médicales de Montréal, dès 1 900 $, en deux semaines.',
     image: '/share/fr-cliniques.png',
     imageAlt: 'Le logo Utiligo et le mot Cliniques sur fond de papier.',
     alternate: '/clinics',
@@ -247,9 +225,8 @@ export const pages: Record<string, PageSeo> = {
   '/electricians': {
     path: '/electricians',
     lang: 'en',
-    title: 'Websites for Montreal electricians | Utiligo',
-    description:
-      'The jobs you take with a starting price, your licence line and a number for an evening call. Websites for Montreal electricians, from $1,900, usually live in two weeks.',
+    title: 'Electrician websites in Montreal, from $1,900 | Utiligo',
+    description: 'The jobs you take with a starting price, your licence line and a number for an evening call. Montreal electricians, from $1,900, live in two weeks.',
     image: '/share/electricians.png',
     imageAlt: 'The Utiligo mark and the word Electricians on a paper background.',
     alternate: '/fr/electriciens',
@@ -257,9 +234,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/electriciens': {
     path: '/fr/electriciens',
     lang: 'fr',
-    title: 'Des sites web pour les électriciens de Montréal | Utiligo',
-    description:
-      'Les travaux que vous prenez avec un prix de départ, votre ligne de licence et un numéro pour un appel en soirée. Des sites pour les électriciens de Montréal, à partir de 1\u00a0900\u00a0$, en ligne en deux semaines.',
+    title: 'Sites web pour électriciens à Montréal | Utiligo',
+    description: 'Les travaux que vous prenez avec un prix de départ, votre ligne de licence et un numéro pour un appel en soirée. Dès 1 900 $, en deux semaines.',
     image: '/share/fr-electriciens.png',
     imageAlt: 'Le logo Utiligo et le mot Électriciens sur fond de papier.',
     alternate: '/electricians',
@@ -267,9 +243,8 @@ export const pages: Record<string, PageSeo> = {
   '/salons': {
     path: '/salons',
     lang: 'en',
-    title: 'Websites for Montreal hair salons | Utiligo',
-    description:
-      'Photos of your work, a price list that fits on one screen and booking with the stylist’s name on it. Websites for Montreal salons, from $1,900, usually live in two weeks.',
+    title: 'Hair salon websites in Montreal, from $1,900 | Utiligo',
+    description: 'Photos of your work, a price list that fits on one screen and booking with the stylist\'s name on it. Montreal salons, from $1,900, live in two weeks.',
     image: '/share/salons.png',
     imageAlt: 'The Utiligo mark and the word Salons on a paper background.',
     alternate: '/fr/salons',
@@ -277,9 +252,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/salons': {
     path: '/fr/salons',
     lang: 'fr',
-    title: 'Des sites web pour les salons de coiffure de Montréal | Utiligo',
-    description:
-      'Des photos de votre travail, une liste de prix qui tient sur un écran et une réservation au nom de la coiffeuse. Des sites pour les salons de Montréal, à partir de 1\u00a0900\u00a0$, en ligne en deux semaines.',
+    title: 'Sites web pour salons de coiffure à Montréal | Utiligo',
+    description: 'Des photos de votre travail, une liste de prix qui tient sur un écran et une réservation au nom de la coiffeuse. Pour les salons, dès 1 900 $.',
     image: '/share/fr-salons.png',
     imageAlt: 'Le logo Utiligo et le mot Salons sur fond de papier.',
     alternate: '/salons',
@@ -287,9 +261,8 @@ export const pages: Record<string, PageSeo> = {
   '/restaurants': {
     path: '/restaurants',
     lang: 'en',
-    title: 'Websites for Montreal restaurants and cafés | Utiligo',
-    description:
-      'Today’s hours, the menu as text with today’s price, and a table to book from the street. Websites for Montreal restaurants and cafés, from $1,900, usually live in two weeks.',
+    title: 'Restaurant and café websites in Montreal | Utiligo',
+    description: 'Today\'s hours, the menu as text with today\'s price, and a table booked from the street. Websites for Montreal restaurants and cafés, from $1,900.',
     image: '/share/restaurants.png',
     imageAlt: 'The Utiligo mark and the word Restaurants on a paper background.',
     alternate: '/fr/restaurants',
@@ -297,9 +270,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/restaurants': {
     path: '/fr/restaurants',
     lang: 'fr',
-    title: 'Des sites web pour les restaurants et les cafés de Montréal | Utiligo',
-    description:
-      'Les heures du jour, le menu en texte avec le prix du jour, et une table qu’on réserve de la rue. Des sites pour les restaurants et les cafés de Montréal, à partir de 1\u00a0900\u00a0$, en ligne en deux semaines.',
+    title: 'Sites web pour restaurants et cafés à Montréal | Utiligo',
+    description: 'Les heures du jour, le menu en texte avec le prix du jour et une table qu’on réserve de la rue. Pour les restaurants et cafés, dès 1 900 $.',
     image: '/share/fr-restaurants.png',
     imageAlt: 'Le logo Utiligo et le mot Restaurants sur fond de papier.',
     alternate: '/restaurants',
@@ -307,9 +279,8 @@ export const pages: Record<string, PageSeo> = {
   '/depanneurs': {
     path: '/depanneurs',
     lang: 'en',
-    title: 'Websites for Montreal corner shops | Utiligo',
-    description:
-      'Hours that include tonight, stock that is true, one number to call ahead and two languages on one page. Websites for Montreal corner shops and dépanneurs, from $1,900.',
+    title: 'Corner shop websites in Montreal, from $1,900 | Utiligo',
+    description: 'Hours that include tonight, stock you can trust, one number to call ahead and both languages on one page. For Montreal dépanneurs, from $1,900.',
     image: '/share/depanneurs.png',
     imageAlt: 'The Utiligo mark and the word Corner shops on a paper background.',
     alternate: '/fr/depanneurs',
@@ -317,9 +288,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/depanneurs': {
     path: '/fr/depanneurs',
     lang: 'fr',
-    title: 'Des sites web pour les dépanneurs de Montréal | Utiligo',
-    description:
-      'Des heures qui incluent ce soir, une liste de marchandise vraie, un numéro pour appeler d’avance et les deux langues sur une page. Des sites pour les dépanneurs de Montréal, à partir de 1\u00a0900\u00a0$.',
+    title: 'Sites web pour dépanneurs à Montréal | Utiligo',
+    description: 'Des heures qui incluent ce soir, une marchandise dont on peut se fier, un numéro pour appeler d’avance et les deux langues sur une page. Dès 1 900 $.',
     image: '/share/fr-depanneurs.png',
     imageAlt: 'Le logo Utiligo et les mots Dépanneurs sur fond de papier.',
     alternate: '/depanneurs',
@@ -327,9 +297,8 @@ export const pages: Record<string, PageSeo> = {
   '/guides': {
     path: '/guides',
     lang: 'en',
-    title: 'Guides for small business websites | Utiligo',
-    description:
-      'Six short guides: what a trade site must do, why a site stays quiet, what a site costs in Montreal, how the map chooses a shop, what Instagram cannot do, and how to ask for a review.',
+    title: 'Six guides for Montreal business owners | Utiligo',
+    description: 'What a trade site must do, why a site stays quiet, what a site costs in Montreal, Google Maps, reviews and Instagram. Six short guides, no jargon.',
     image: '/share/guides.png',
     imageAlt: 'The Utiligo mark and the word Guides on a paper background.',
     alternate: '/fr/guides',
@@ -337,9 +306,8 @@ export const pages: Record<string, PageSeo> = {
   '/guides/website-for-a-barbershop': {
     path: '/guides/website-for-a-barbershop',
     lang: 'en',
-    title: 'What a barbershop website must do | Utiligo',
-    description:
-      'Real photos of your cuts, prices for a cut and a beard, your hours, walk-ins or booking, a map with parking, and one tap to call. What a barbershop website must do.',
+    title: 'A barbershop website: what it must do | Utiligo',
+    description: 'Real photos of your cuts, a cut and beard price, your hours, walk-ins or booking, a map with parking, and a number a thumb can hit on a phone.',
     image: '/share/guide-barbershop.png',
     imageAlt: 'The Utiligo mark and the words A barbershop site on a paper background.',
     alternate: '/fr/guides/site-pour-un-barbier',
@@ -347,9 +315,8 @@ export const pages: Record<string, PageSeo> = {
   '/guides/getting-more-calls': {
     path: '/guides/getting-more-calls',
     lang: 'en',
-    title: 'Why a local business gets no calls | Utiligo',
-    description:
-      'Six reasons a local business site gets no calls: the number is hard to find, the form opens an email app, no prices, a slow page, no proof, one language.',
+    title: 'Why your website gets no calls, and the fix | Utiligo',
+    description: 'Six reasons a local site gets no calls: a hidden number, a form that opens an email app, no price, slow pages, no map and no hours. A fix for each.',
     image: '/share/guide-calls.png',
     imageAlt: 'The Utiligo mark and the words More calls on a paper background.',
     alternate: '/fr/guides/plus-d-appels',
@@ -357,9 +324,8 @@ export const pages: Record<string, PageSeo> = {
   '/guides/website-cost-montreal': {
     path: '/guides/website-cost-montreal',
     lang: 'en',
-    title: 'What a website costs in Montreal | Utiligo',
-    description:
-      'What changes the price of a small business website in Montreal: pages, photos, words, two languages, booking and the domain. The three Utiligo prices and what each includes.',
+    title: 'What a small business website costs in Montreal | Utiligo',
+    description: 'What moves the price: pages, photos, words, two languages, booking and the domain. The three Utiligo prices, what each includes and what we leave out.',
     image: '/share/guide-cost.png',
     imageAlt: 'The Utiligo mark and the words What it costs on a paper background.',
     alternate: '/fr/guides/prix-site-web-montreal',
@@ -367,9 +333,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/guides': {
     path: '/fr/guides',
     lang: 'fr',
-    title: 'Guides pour les sites de petits commerces | Utiligo',
-    description:
-      'Six guides courts\u00a0: ce qu’un site de métier doit faire, pourquoi un site reste tranquille, combien coûte un site à Montréal, comment la carte choisit un commerce, ce qu’Instagram ne peut pas faire, et comment demander un avis.',
+    title: 'Six guides pour les commerces d’ici | Utiligo',
+    description: 'Ce qu’un site de métier doit faire, pourquoi un site reste tranquille, combien coûte un site à Montréal, Google Maps, les avis et Instagram.',
     image: '/share/fr-guides.png',
     imageAlt: 'Le logo Utiligo et le mot Guides sur fond de papier.',
     alternate: '/guides',
@@ -377,9 +342,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/guides/site-pour-un-barbier': {
     path: '/fr/guides/site-pour-un-barbier',
     lang: 'fr',
-    title: 'Ce qu’un site de barbier doit faire | Utiligo',
-    description:
-      'Des photos de vos vraies coupes, les prix d’une coupe et d’une barbe, vos heures, sans rendez-vous ou sur rendez-vous, une carte et un seul geste pour appeler.',
+    title: 'Un site de barbier : ce qu’il doit faire | Utiligo',
+    description: 'Des photos de vos vraies coupes, le prix d’une coupe et d’une barbe, vos heures, sans rendez-vous ou sur rendez-vous, une carte, un numéro facile.',
     image: '/share/fr-guide-barbier.png',
     imageAlt: 'Le logo Utiligo et les mots Un site de barbier sur fond de papier.',
     alternate: '/guides/website-for-a-barbershop',
@@ -387,9 +351,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/guides/plus-d-appels': {
     path: '/fr/guides/plus-d-appels',
     lang: 'fr',
-    title: 'Pourquoi un commerce ne reçoit pas d’appels | Utiligo',
-    description:
-      'Six raisons pour lesquelles le site d’un commerce ne reçoit pas d’appels\u00a0: le numéro est caché, le formulaire ouvre le courriel, pas de prix, une page lente, une seule langue.',
+    title: 'Pourquoi votre site ne reçoit pas d’appels | Utiligo',
+    description: 'Six raisons : un numéro caché, un formulaire qui ouvre le courriel, pas de prix, des pages lentes, pas de carte, pas d’heures. Et quoi corriger.',
     image: '/share/fr-guide-appels.png',
     imageAlt: 'Le logo Utiligo et les mots Plus d’appels sur fond de papier.',
     alternate: '/guides/getting-more-calls',
@@ -398,8 +361,7 @@ export const pages: Record<string, PageSeo> = {
     path: '/fr/guides/prix-site-web-montreal',
     lang: 'fr',
     title: 'Combien coûte un site web à Montréal | Utiligo',
-    description:
-      'Ce qui fait changer le prix d’un site pour un petit commerce à Montréal\u00a0: les pages, les photos, les textes, les deux langues et le domaine. Les trois prix Utiligo.',
+    description: 'Ce qui fait monter le prix : les pages, les photos, les textes, les deux langues, la réservation, le domaine. Les trois prix Utiligo et leur contenu.',
     image: '/share/fr-guide-prix.png',
     imageAlt: 'Le logo Utiligo et les mots Combien ça coûte sur fond de papier.',
     alternate: '/guides/website-cost-montreal',
@@ -407,9 +369,8 @@ export const pages: Record<string, PageSeo> = {
   '/guides/google-maps-for-local-business': {
     path: '/guides/google-maps-for-local-business',
     lang: 'en',
-    title: 'How a Montreal shop gets found on Google Maps | Utiligo',
-    description:
-      'Claim your Google Business Profile, pick the right category, add twenty real photos, keep your hours correct and ask happy customers for reviews the right way.',
+    title: 'How to get found on Google Maps in Montreal | Utiligo',
+    description: 'Claim your Google profile, pick the right category, add twenty real photos, keep your hours right and ask for reviews the legal way. The steps, in order.',
     image: '/share/guide-maps.png',
     imageAlt: 'The Utiligo mark and the words Found on the map on a paper background.',
     alternate: '/fr/guides/google-maps',
@@ -417,9 +378,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/guides/google-maps': {
     path: '/fr/guides/google-maps',
     lang: 'fr',
-    title: 'Comment un commerce de Montréal se fait trouver sur Google Maps | Utiligo',
-    description:
-      'Revendiquez votre fiche Google, choisissez la bonne catégorie, ajoutez vingt vraies photos, gardez vos heures exactes et demandez des avis de la bonne façon.',
+    title: 'Se faire trouver sur Google Maps à Montréal | Utiligo',
+    description: 'Revendiquez votre fiche, choisissez la bonne catégorie, ajoutez vingt vraies photos, tenez vos heures à jour et demandez des avis dans les règles.',
     image: '/share/fr-guide-maps.png',
     imageAlt: 'Le logo Utiligo et les mots Trouvé sur la carte sur fond de papier.',
     alternate: '/guides/google-maps-for-local-business',
@@ -427,9 +387,8 @@ export const pages: Record<string, PageSeo> = {
   '/guides/instagram-or-website': {
     path: '/guides/instagram-or-website',
     lang: 'en',
-    title: 'Do you need a website if you have Instagram? | Utiligo',
-    description:
-      'An honest answer: Instagram is good at photos and messages, but it cannot be found on Google, keep a price list that lasts, or show your hours.',
+    title: 'Instagram or a website: what a shop needs | Utiligo',
+    description: 'Instagram is good at photos and messages. It is not found on Google, it cannot hold a price list and you do not own it. When a site earns its price.',
     image: '/share/guide-instagram.png',
     imageAlt: 'The Utiligo mark and the words Instagram or a site on a paper background.',
     alternate: '/fr/guides/instagram-ou-site-web',
@@ -437,9 +396,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/guides/instagram-ou-site-web': {
     path: '/fr/guides/instagram-ou-site-web',
     lang: 'fr',
-    title: 'Avez-vous besoin d’un site si vous avez Instagram ? | Utiligo',
-    description:
-      'Une réponse honnête : Instagram est bon pour les photos et les messages, mais il ne se trouve pas sur Google, ne garde pas une liste de prix et n’affiche pas vos heures.',
+    title: 'Instagram ou un site web : que choisir? | Utiligo',
+    description: 'Instagram est bon pour les photos et les messages. Il ne se trouve pas sur Google, il ne tient pas une liste de prix et il ne vous appartient pas.',
     image: '/share/fr-guide-instagram.png',
     imageAlt: 'Le logo Utiligo et les mots Instagram ou un site sur fond de papier.',
     alternate: '/guides/instagram-or-website',
@@ -447,9 +405,8 @@ export const pages: Record<string, PageSeo> = {
   '/guides/how-to-ask-for-reviews': {
     path: '/guides/how-to-ask-for-reviews',
     lang: 'en',
-    title: 'How to ask for a Google review | Utiligo',
-    description:
-      'Who to ask, the best moment, the exact text to send by text message, what to do with a bad review, and what never to do.',
+    title: 'How to ask for a Google review, legally | Utiligo',
+    description: 'Who to ask, the best moment, the exact text to send, what to do with a bad review, and what Google forbids. No bought reviews, no incentives.',
     image: '/share/guide-reviews.png',
     imageAlt: 'The Utiligo mark and the words Ask for a review on a paper background.',
     alternate: '/fr/guides/comment-demander-un-avis',
@@ -457,9 +414,8 @@ export const pages: Record<string, PageSeo> = {
   '/fr/guides/comment-demander-un-avis': {
     path: '/fr/guides/comment-demander-un-avis',
     lang: 'fr',
-    title: 'Comment demander un avis Google | Utiligo',
-    description:
-      'À qui demander, le bon moment, le texte exact à envoyer par texto, quoi faire avec un mauvais avis, et ce qu’il ne faut jamais faire.',
+    title: 'Demander un avis Google, sans briser les règles | Utiligo',
+    description: 'À qui demander, le bon moment, le texto à envoyer tel quel, quoi faire avec un mauvais avis et ce que Google interdit. Pas d’avis achetés.',
     image: '/share/fr-guide-avis.png',
     imageAlt: 'Le logo Utiligo et les mots Un avis, s’il vous plaît sur fond de papier.',
     alternate: '/guides/how-to-ask-for-reviews',
