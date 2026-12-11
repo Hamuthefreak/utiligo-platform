@@ -19,11 +19,24 @@ export function startPointerGlow(): () => void {
 
   let raf = 0
   let last: PointerEvent | null = null
+  let px = -1
+  let py = -1
 
   const paint = () => {
     raf = 0
     const e = last
     if (!e) return
+
+    /*
+      A wheel scroll moves the page under a still pointer, which fires
+      `pointerover` for every card that slides beneath it. Reading the card's
+      box then forces a layout on frames where the light cannot possibly move,
+      so a pointer that has not moved is not worth a read.
+    */
+    if (e.clientX === px && e.clientY === py) return
+    px = e.clientX
+    py = e.clientY
+
     const target = e.target as Element | null
     const el = target?.closest?.('[data-glow]') as HTMLElement | null
     if (!el) return
