@@ -614,6 +614,26 @@
     animation: rule-draw 240ms var(--ease-out-strong) both;
   }
 
+  /* The same hairline under the section headings that are not the shared
+     component. Same rule, same 240 ms. */
+  .sec-rule::after,
+  [data-sec-rule]::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 64px;
+    margin-top: 20px;
+    background: var(--color-line-strong);
+    transform-origin: left center;
+  }
+  .sec-rule-center::after {
+    margin-inline: auto;
+  }
+  .reveal.is-in .sec-rule::after,
+  .reveal.is-in [data-sec-rule]::after {
+    animation: rule-draw 240ms var(--ease-out-strong) both;
+  }
+
   /* A picture opens from a 12% inset. */
   .reveal.is-in [data-pic] {
     animation: pic-in 0.5s var(--ease-out-strong) both;

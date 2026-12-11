@@ -15,7 +15,7 @@ export function Trust() {
       <Container>
         <Reveal>
           <div className="rounded-[28px] border border-line bg-[linear-gradient(135deg,var(--color-lime-soft),var(--color-card)_55%,var(--color-haze))] p-8 shadow-card sm:p-12">
-            <h2 id="trust-h" className="max-w-[560px] text-balance font-display text-[26px] font-semibold leading-[1.25] tracking-[-0.03em] text-ink sm:text-[34px]">
+            <h2 id="trust-h" className="sec-rule max-w-[560px] text-balance font-display text-[26px] font-semibold leading-[1.25] tracking-[-0.03em] text-ink sm:text-[34px]">
               {trust.title}
             </h2>
             <p className="mt-3 max-w-[520px] text-[15.5px] leading-relaxed text-muted">{trust.lede}</p>

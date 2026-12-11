@@ -60,6 +60,7 @@ export function Metrics() {
               <Eyebrow>{process.eyebrow}</Eyebrow>
               <h2
                 id="steps-h"
+                data-sec-rule
                 className="mt-4 text-balance font-display text-[36px] font-bold leading-[1.02] tracking-[-0.045em] text-ink sm:text-[52px]"
               >
                 {process.title}

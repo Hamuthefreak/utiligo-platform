@@ -58,7 +58,7 @@ export function FitWizard() {
       <Card pad="lg" className="mx-auto max-w-[820px] overflow-hidden bg-[linear-gradient(140deg,var(--color-card),var(--color-wash)_60%,var(--color-lime-soft))]">
         <div className="flex flex-col gap-3">
           <Eyebrow>{wizard.eyebrow}</Eyebrow>
-          <h2 id="fit-h" className="text-balance font-display text-[28px] font-bold tracking-[-0.04em] text-ink sm:text-[34px]">
+          <h2 id="fit-h" className="sec-rule text-balance font-display text-[28px] font-bold tracking-[-0.04em] text-ink sm:text-[34px]">
             {wizard.title}
           </h2>
           <p className="max-w-[520px] text-[16px] leading-relaxed text-muted">{wizard.lede}</p>
