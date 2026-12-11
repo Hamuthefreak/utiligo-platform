@@ -8,7 +8,7 @@
 
   Output:
     web/public/demos/<slug>/hero.webp        1400 x 875  (16:10, the hero box)
-    web/public/pictures/detail-<slug>.webp   1400 x 1050 (4:3, the detail box)
+    web/public/demos/<slug>/detail.webp      1400 x 1050 (4:3, the detail box)
 
   The grade: a little less saturation, a warm wash of the demo's own paper
   mixed with its accent, and a slight lift in the shadows. The wash is a
@@ -94,7 +94,7 @@ for (const slug of Object.keys(palette)) {
   writeFileSync(join(pub, 'demos', slug, 'hero.webp'), hero.buf)
 
   const detail = await grade(detailFile, DETAIL, pal, 92 * 1024)
-  writeFileSync(join(pub, 'pictures', `detail-${slug}.webp`), detail.buf)
+  writeFileSync(join(pub, 'demos', slug, 'detail.webp'), detail.buf)
 
   /* The work page shows the same picture in a card, so it gets a small copy
      instead of the 1400 px hero. */
@@ -111,7 +111,7 @@ const H = 238
 const tiles = []
 let i = 0
 for (const slug of Object.keys(palette)) {
-  for (const f of [join(pub, 'demos', slug, 'hero.webp'), join(pub, 'pictures', `detail-${slug}.webp`)]) {
+  for (const f of [join(pub, 'demos', slug, 'hero.webp'), join(pub, 'demos', slug, 'detail.webp')]) {
     tiles.push({ input: await sharp(f).resize(W, H, { fit: 'cover' }).toBuffer(), left: (i % 4) * W, top: Math.floor(i / 4) * H })
     i++
   }
