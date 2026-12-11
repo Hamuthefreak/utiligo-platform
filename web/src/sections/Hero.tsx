@@ -60,7 +60,7 @@ export function Hero() {
         ['--scene-w' as string]: 'max(100cqw, 1100px)',
         /* On a phone the demo is a tall frame, so the hill line sits lower to
            leave the top of it clear. */
-        ['--ridge' as string]: narrow ? '300px' : 'max(var(--mock-w) * 0.56, 150px)',
+        ['--ridge' as string]: narrow ? '300px' : 'max(var(--mock-w) * 0.48, 150px)',
       }}
     >
       {/* Copy */}
