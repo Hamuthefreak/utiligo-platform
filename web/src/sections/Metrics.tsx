@@ -73,7 +73,7 @@ export function Metrics() {
               {/* The line the numbers sit on. It draws down once, on arrival. */}
               <span
                 aria-hidden
-                className="step-line absolute left-[21px] top-8 bottom-8 w-[2px] rounded-full bg-[linear-gradient(to_bottom,var(--color-leaf),color-mix(in_oklab,var(--color-leaf)_35%,transparent)_70%,transparent)]"
+                className="step-line absolute left-[21px] top-8 bottom-8 w-[2px] rounded-full bg-[linear-gradient(to_bottom,var(--color-leaf),color-mix(in_oklab,var(--color-leaf)_55%,transparent)_75%,transparent)]"
               />
               {steps.map((s, i) => (
                 <li key={s.n} className="step relative pl-16 sm:pl-20" style={{ ['--i' as string]: String(i) }}>
