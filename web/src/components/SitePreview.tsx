@@ -74,10 +74,10 @@ function MobileSite({ trade }: { trade: DemoTrade }) {
           </a>
         </div>
         <img
-          src={`/demos/${s}/hero-960.webp`}
+          src={`/demos/${s}/hero-700.webp`}
           alt={`${d.brand} — ${ui.altPhoneSite}`}
-          width="960"
-          height="519"
+          width="700"
+          height="467"
           className="aspect-[4/3] w-full object-cover"
           loading="lazy"
           decoding="async"
