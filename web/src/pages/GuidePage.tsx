@@ -19,6 +19,8 @@ export function GuidePage({ id }: { id: string }) {
 
   return (
     <article>
+      {/* How far into the guide you are. The browser draws it from the scroll. */}
+      <div aria-hidden className="reading-line fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-lime" />
       <PageHeader align="left" eyebrow={guides.eyebrow} title={g.title} lede={g.lede} />
 
       <Container className="pb-24">

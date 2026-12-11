@@ -37,13 +37,13 @@ export function Pillars() {
           className="-mx-5 mt-14 flex snap-x snap-mandatory scroll-smooth gap-4 overflow-x-auto overscroll-x-contain px-5 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0"
         >
           {pillars.items.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.08} className="h-full w-[calc(100vw-40px)] shrink-0 snap-center [scroll-snap-stop:always] sm:w-[62vw] md:w-auto md:shrink">
+            <Reveal key={p.id} delay={i * 0.04} className="h-full w-[calc(100vw-40px)] shrink-0 snap-center [scroll-snap-stop:always] sm:w-[62vw] md:w-auto md:shrink">
               <Card
                 pad="none"
-                className="group flex h-full flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-brand)] hover:-translate-y-1 hover:border-line-strong hover:shadow-raised"
+                className="card-lift group flex h-full flex-col overflow-hidden hover:border-line-strong hover:shadow-raised"
               >
                 <div className="flex h-[272px] items-center bg-[linear-gradient(180deg,var(--color-wash),var(--color-card))] px-5 py-6">
-                  <div className="flex h-full w-full items-center justify-center">
+                  <div className="card-zoom flex h-full w-full items-center justify-center">
                     <Suspense fallback={<div className="h-full w-[186px] rounded-[22px] bg-card" />}>
                       <LazySitePreview variant="phone" word={p.word} kicker={p.kicker} action={p.action} image={p.image} />
                     </Suspense>
@@ -70,7 +70,7 @@ export function Pillars() {
                       className="inline-flex min-h-11 items-center gap-1 rounded-[8px] font-display text-[15px] font-semibold text-ink underline decoration-lime decoration-2 underline-offset-4 transition-colors duration-200 hover:text-leaf-deep focus-visible:outline-2 focus-visible:outline-leaf"
                     >
                       {ui.openDemo}
-                      <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                      <ArrowUpRight className="card-arrow size-4" aria-hidden />
                     </a>
                     <Link
                       href={p.href}

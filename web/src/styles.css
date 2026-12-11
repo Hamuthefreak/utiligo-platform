@@ -106,6 +106,8 @@
   --shadow-pop: 0 12px 32px -8px rgb(18 21 17 / 0.22), 0 0 0 1px rgb(18 21 17 / 0.06);
 
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Strong ease-out for anything that enters. From the Convio skill. */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
   /* The spring of the entrance move. Most of the distance is covered in the
      first fifth of the time, then a long soft tail. */
@@ -396,6 +398,54 @@
   from { opacity: 0; transform: translate3d(0, var(--rise, 16px), 0); }
   to { opacity: 1; transform: none; }
 }
+@keyframes line-up {
+  from { transform: translate3d(0, 108%, 0); }
+  to { transform: none; }
+}
+@keyframes mock-in {
+  from { opacity: 0.001; transform: translate3d(0, 28px, 0) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes shadow-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes rule-draw-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes pic-in {
+  from { clip-path: inset(12%); }
+  to { clip-path: inset(0); }
+}
+@keyframes mark-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes meadow-back {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(-50%, -12px, 0); }
+}
+@keyframes meadow-front {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(-50%, -30px, 0); }
+}
+@keyframes meadow-haze {
+  from { transform: none; }
+  to { transform: translate3d(0, -6px, 0); }
+}
+@keyframes page-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -14px, 0); }
+}
+@keyframes read-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 @keyframes rail-draw {
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
@@ -490,6 +540,146 @@
   .reveal.is-in .faq-rows > div:nth-child(5) { animation-delay: 0.16s; }
   .reveal.is-in .faq-rows > div:nth-child(6) { animation-delay: 0.2s; }
   .reveal.is-in .faq-rows > div:nth-child(n + 7) { animation-delay: 0.24s; }
+
+  /*
+    Motion across the site. Every one of these is transform, opacity or
+    clip-path, every one runs once, and every one is triggered by the class
+    the observer already sets, or by a scroll timeline the browser runs on the
+    compositor. With no script the class never arrives and the page is simply
+    there; with less motion asked for, the global rule at the end of this file
+    finishes each of them in a thousandth of a second.
+  */
+
+  /* The hero headline: each line rises inside its own mask, 60 ms apart. */
+  .hero-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .hero-line > span {
+    display: block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-line > span {
+      animation: line-up 0.72s var(--ease-out-strong) both;
+      animation-delay: calc(var(--i, 0) * 60ms);
+    }
+  }
+
+  /* The demo window lifts and settles; its shadow arrives with it. */
+  .mock-in {
+    animation: mock-in 0.9s var(--ease-out-strong) 0.25s both;
+  }
+  .mock-shadow {
+    animation: shadow-in 0.9s ease-out 0.4s both;
+  }
+
+  /* A hairline under a section heading, drawn once. */
+  .heading-rule {
+    display: block;
+    height: 1px;
+    width: 64px;
+    margin-top: 20px;
+    background: var(--color-line-strong);
+    transform-origin: left center;
+  }
+  .heading-rule-center {
+    margin-left: auto;
+    margin-right: auto;
+    transform-origin: center;
+  }
+  .reveal.is-in .heading-rule {
+    animation: rule-draw 240ms var(--ease-out-strong) both;
+  }
+
+  /* A picture opens from a 12% inset. */
+  .reveal.is-in [data-pic] {
+    animation: pic-in 0.5s var(--ease-out-strong) both;
+  }
+
+  /* The price band: the dividers draw down, one after the other. */
+  .price-rule {
+    transform-origin: top center;
+  }
+  .reveal.is-in .price-rule {
+    animation: rule-draw-y 420ms var(--ease-out-strong) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  /* The footer mark writes itself in. */
+  .reveal.is-in .footer-mark {
+    animation: mark-draw 0.7s var(--ease-out-strong) 0.1s both;
+  }
+
+  /* The reading line on a guide, drawn by the scroll itself. */
+  .reading-line {
+    display: none;
+  }
+
+  /* Hover motion, only where there is a real pointer. */
+  .card-zoom,
+  .card-arrow {
+    transition: transform 160ms var(--ease-out-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-lift {
+      transition:
+        transform 160ms var(--ease-out-strong),
+        box-shadow 160ms var(--ease-out-strong),
+        border-color 160ms var(--ease-out-strong);
+    }
+    .card-lift:hover {
+      transform: translate3d(0, -2px, 0);
+    }
+    .card-lift:hover .card-zoom {
+      transform: scale(1.04);
+    }
+    .card-lift:hover .card-arrow {
+      transform: translate3d(2px, -2px, 0);
+    }
+  }
+
+  /*
+    Scroll-driven motion. The browser runs these on the compositor, so the
+    page pays nothing on the main thread while it scrolls. Where the browser
+    has no scroll timeline, nothing is added and the scene is still.
+  */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-meadow {
+        animation: meadow-back linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 900px;
+      }
+      .hero-front {
+        animation: meadow-front linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 900px;
+      }
+      .hero-haze {
+        animation: meadow-haze linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 900px;
+      }
+      /* The demo page inside its window moves a little, so it reads as a page. */
+      .mock-page {
+        animation: page-drift linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 900px;
+      }
+      .proc-line {
+        animation: rail-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 55%;
+      }
+      .reading-line {
+        display: block;
+        animation: read-line linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
   /*
     Sections that read as a sequence: each panel pins under the top bar and
     the next one slides over it. Pure CSS, no script. It stands down on a

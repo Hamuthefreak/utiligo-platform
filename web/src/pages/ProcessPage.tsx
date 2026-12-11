@@ -35,17 +35,22 @@ export function ProcessPage() {
           </figure>
         </Reveal>
 
-        <ol className="mx-auto mt-14 flex max-w-[880px] flex-col gap-4">
+        <ol className="relative mx-auto mt-14 flex max-w-[880px] flex-col gap-4 pl-16">
+          {/* The connector draws itself as the list comes up the screen. */}
+          <span
+            aria-hidden
+            className="proc-line absolute left-[21px] top-8 bottom-8 w-[2px] rounded-full bg-[linear-gradient(to_bottom,var(--color-leaf),color-mix(in_oklab,var(--color-leaf)_35%,transparent)_75%,transparent)]"
+          />
           {processPage.steps.map((s, i) => (
-            <li key={s.title} className="panel">
+            <li key={s.title} className="panel relative">
+              <span
+                aria-hidden
+                className="round absolute -left-16 top-5 grid size-11 place-items-center rounded-full bg-night font-display text-[15px] font-bold text-lime"
+              >
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <Reveal delay={i * 0.08}>
-                <Card className="grid gap-4 sm:grid-cols-[auto_1fr] sm:gap-6">
-                  <span
-                    aria-hidden
-                    className="round grid size-11 place-items-center self-start rounded-full bg-night font-display text-[15px] font-bold text-lime"
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
+                <Card>
                   <div className="min-w-0">
                     <h2 className="font-display text-[21px] font-bold leading-snug tracking-[-0.025em] text-ink sm:text-[23px]">{s.title}</h2>
                     <p className="mt-2 text-[16px] leading-relaxed text-muted">{s.body}</p>

@@ -67,23 +67,22 @@ export function Hero() {
       <div className="relative z-10 mx-auto flex max-w-[1140px] flex-col items-center px-5 pt-[112px] text-center sm:px-8 sm:pt-[118px]">
         <h1
           id="hero-title"
-          className="rise-in text-balance font-display text-[40px] font-bold leading-[1.02] tracking-[-0.04em] text-ink sm:text-[48px] sm:leading-[0.99] sm:tracking-[-0.036em] lg:text-[56px]"
-          style={{ ['--rise' as string]: '16px', ['--rise-delay' as string]: '0s' }}
+          className="text-balance font-display text-[40px] font-bold leading-[1.02] tracking-[-0.04em] text-ink sm:text-[48px] sm:leading-[0.99] sm:tracking-[-0.036em] lg:text-[56px]"
         >
+          {/* Each line rises inside its own mask, 60 ms apart. */}
           {hero.title.map((l, i) => (
-            <span key={l} className="sm:block">
-              {i ? ' ' : null}
-              {l}
+            <span key={l} className="hero-line" style={{ ['--i' as string]: String(i) }}>
+              <span>{l}</span>
             </span>
           ))}
         </h1>
         <p
           className="rise-in mt-4 max-w-[480px] text-[16px] leading-[1.55] text-body"
-          style={{ ['--rise' as string]: '12px', ['--rise-delay' as string]: '0.1s' }}
+          style={{ ['--rise' as string]: '12px', ['--rise-delay' as string]: '0.12s' }}
         >
           {hero.lede}
         </p>
-        <div className="rise-in mt-6 flex flex-wrap justify-center gap-2.5" style={{ ['--rise' as string]: '10px', ['--rise-delay' as string]: '0.18s' }}>
+        <div className="rise-in mt-6 flex flex-wrap justify-center gap-2.5" style={{ ['--rise' as string]: '10px', ['--rise-delay' as string]: '0.24s' }}>
           <Button href={hero.primary.href} size="sm" arrow className="sm:px-3.5">
             {hero.primary.label}
           </Button>
@@ -131,12 +130,17 @@ export function Hero() {
         {/* Soften the painted sky toward the reference's pale haze */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 z-0"
+          className="hero-haze pointer-events-none absolute inset-x-0 z-0"
           style={{ top: `calc(var(--ridge) - var(--scene-w) * ${RIDGE_AT} - 2px)`, height: `calc(var(--scene-w) * ${RIDGE_AT})`, background: 'linear-gradient(to bottom, var(--color-sky), color-mix(in oklab, var(--color-sky) 50%, transparent) 22%, color-mix(in oklab, var(--color-paper) 16%, transparent) 75%, transparent)' }}
         />
 
         <div ref={stage} className="relative z-10 mx-auto" style={{ width: narrow ? '100%' : 'var(--mock-w)' }}>
-          <div className={'rise-in ' + (narrow ? '' : 'rounded-[14px] shadow-mock ring-1 ring-black/5')} style={{ ['--rise' as string]: '60px', ['--rise-delay' as string]: '0.25s', ['--rise-dur' as string]: '1.1s' }}>
+          {/* The shadow is its own layer, so it can fade in without repainting the window. */}
+          <div
+            aria-hidden
+            className="mock-shadow pointer-events-none absolute inset-x-8 -bottom-8 top-12 -z-10 rounded-[28px] shadow-[0_44px_90px_-24px_rgb(18_30_8/0.5)]"
+          />
+          <div className={'mock-in ' + (narrow ? '' : 'rounded-[14px] shadow-mock ring-1 ring-black/5')}>
             {narrow ? (
               <div className="px-1 pb-2">
                 {showMock ? (
@@ -169,7 +173,7 @@ export function Hero() {
                       width={1684}
                       height={948}
                       alt="The Plomberie Bélanger demo site: a plumber in Villeray, with prices, hours and a call button."
-                      className="block w-full"
+                      className="mock-page block w-full"
                       loading="lazy"
                       decoding="async"
                     />

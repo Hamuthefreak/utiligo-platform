@@ -1,7 +1,7 @@
 import { Eyebrow } from '../components/Badge'
 import { Container } from '../components/Container'
+import { CountUp } from '../components/CountUp'
 import { getLang, metrics, process, processPage, steps, ui } from '../content'
-import { money } from '../lib/money'
 import { Reveal } from '../components/Reveal'
 import { Link } from '../lib/router'
 
@@ -29,14 +29,24 @@ export function Metrics() {
                 <Reveal
                   key={m.label}
                   delay={i * 0.08}
-                  className={
-                    'flex flex-col-reverse gap-2' +
-                    (i ? ' lg:border-l lg:border-white/10 lg:pl-8' : '')
-                  }
+                  className={'relative flex flex-col-reverse gap-2' + (i ? ' lg:pl-8' : '')}
                 >
+                  {/* The divider draws down, one after the other. */}
+                  {i ? (
+                    <span
+                      aria-hidden
+                      className="price-rule absolute left-0 top-0 hidden h-full w-px bg-white/10 lg:block"
+                      style={{ ['--i' as string]: String(i) }}
+                    />
+                  ) : null}
                   <dt className="text-[15px] leading-snug text-white/75">{m.label}</dt>
                   <dd className="font-display text-[38px] font-bold tracking-[-0.045em] text-lime sm:text-[52px]">
-                    {money(m.value, lang)}
+                    <CountUp
+                      value={m.value}
+                      duration={0.9}
+                      prefix={lang === 'fr' ? '' : '$'}
+                      suffix={lang === 'fr' ? ' $' : ''}
+                    />
                   </dd>
                 </Reveal>
               ))}

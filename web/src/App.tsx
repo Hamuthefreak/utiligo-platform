@@ -5,6 +5,7 @@ import { brand, setLang, ui } from './content'
 import type { Lang } from './content'
 import { langOf } from './lib/lang'
 import { startPointerGlow } from './lib/pointerGlow'
+import { startSmoothScroll } from './lib/smoothScroll'
 import { syncHead } from './lib/seo'
 import { match, navigate, prefetch, registerPage, scrollToHash, useLocation } from './lib/router'
 import { read, write } from './lib/storage'
@@ -181,6 +182,13 @@ export function App() {
   // The pointer light on cards: one setup for the whole page. Scrolling is the
   // browser's own; nothing runs on the main thread while the page moves.
   useEffect(() => startPointerGlow(), [])
+
+  /*
+    Smooth wheel scrolling. It stands back for touch, for the keyboard, for
+    the scrollbar and for a visitor who asked for less motion; see
+    lib/smoothScroll.ts.
+  */
+  useEffect(() => startSmoothScroll(), [])
 
   // A plain hash link (the skip link) is the browser's own jump, which the
   // smooth scroller would undo. Take it over and glide to the same block.

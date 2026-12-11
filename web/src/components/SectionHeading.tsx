@@ -35,6 +35,8 @@ export function SectionHeading({
           {title}
         </As>
         {lede ? <p className="text-balance text-[16px] leading-relaxed text-muted sm:text-[17px]">{lede}</p> : null}
+        {/* A hairline that draws once, when the heading is seen. */}
+        <span aria-hidden className={cx('heading-rule', align === 'center' && 'heading-rule-center')} />
       </div>
     </Reveal>
   )

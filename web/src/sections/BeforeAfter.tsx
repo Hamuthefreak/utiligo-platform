@@ -1,11 +1,12 @@
 import { ChevronsLeftRight } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent } from 'react'
 
 import { Container } from '../components/Container'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { compare, images } from '../content'
+import { useInView } from '../lib/useInView'
 
 /*
   The same plumber's site, built twice. The left side is the old site, the
@@ -19,6 +20,24 @@ export function BeforeAfter({ size = 'home' }: { size?: 'home' | 'full' }) {
   const [pos, setPos] = useState(50)
   const frame = useRef<HTMLDivElement>(null)
   const holding = useRef(false)
+  const seen = useInView(frame, true)
+  const nudged = useRef(false)
+
+  /*
+    One small pull the first time the slider is seen, so a visitor knows the
+    handle moves. Two renders, and the CSS transition does the easing.
+  */
+  useEffect(() => {
+    if (!seen || nudged.current) return
+    nudged.current = true
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const a = window.setTimeout(() => setPos(56), 80)
+    const b = window.setTimeout(() => setPos(50), 460)
+    return () => {
+      window.clearTimeout(a)
+      window.clearTimeout(b)
+    }
+  }, [seen])
 
   const moveTo = (clientX: number) => {
     const el = frame.current
@@ -81,6 +100,7 @@ export function BeforeAfter({ size = 'home' }: { size?: 'home' | 'full' }) {
                 loading="lazy"
                 decoding="async"
                 className="block h-auto w-full"
+                data-pic
               />
               <img
                 src={images.baBefore}
@@ -89,8 +109,9 @@ export function BeforeAfter({ size = 'home' }: { size?: 'home' | 'full' }) {
                 alt={compare.beforeAlt}
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 size-full object-cover"
+                className="absolute inset-0 size-full object-cover transition-[clip-path] duration-300 ease-[var(--ease-out-strong)]"
                 style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+                data-pic
               />
 
               <span
@@ -124,12 +145,12 @@ export function BeforeAfter({ size = 'home' }: { size?: 'home' | 'full' }) {
               >
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-card/90 shadow-[0_0_0_1px_rgb(0_0_0/0.10)]"
+                  className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-card/90 shadow-[0_0_0_1px_rgb(0_0_0/0.10)] transition-[left] duration-300 ease-[var(--ease-out-strong)]"
                   style={{ left: `${pos}%` }}
                 />
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-card text-ink shadow-raised ring-1 ring-black/10"
+                  className="pointer-events-none absolute top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-card text-ink shadow-raised ring-1 ring-black/10 transition-[left] duration-300 ease-[var(--ease-out-strong)]"
                   style={{ left: `${pos}%` }}
                 >
                   <ChevronsLeftRight className="size-5" />

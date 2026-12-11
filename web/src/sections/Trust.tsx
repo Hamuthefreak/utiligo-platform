@@ -28,6 +28,7 @@ export function Trust() {
                 height={675}
                 loading="lazy"
                 decoding="async"
+                data-pic
                 className="aspect-[16/9] w-full object-cover"
               />
             </figure>
