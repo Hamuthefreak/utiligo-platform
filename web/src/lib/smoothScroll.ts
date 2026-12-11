@@ -70,8 +70,12 @@ function frame(now: number) {
   }
   /* Frame-rate independent: the same easing at 60 and at 120 Hz. */
   current += diff * (1 - Math.exp(-dt / SETTLE))
-  window.scrollTo(0, current)
-  written = current
+  /* A write only when the page would move by a whole pixel: at the tail the
+     step is a fraction, and a scroll write there is work for no visible gain. */
+  if (Math.abs(current - written) >= 1) {
+    window.scrollTo(0, current)
+    written = current
+  }
   raf = requestAnimationFrame(frame)
 }
 
@@ -101,6 +105,8 @@ function onWheel(e: WheelEvent) {
 
 function onScroll() {
   if (!on) return
+  /* While the loop is running, the page is ours. Nothing to check. */
+  if (raf) return
   /* Our own write lands where we put it. Anything else is the browser. */
   if (Math.abs(window.scrollY - written) > 2) {
     stop()
