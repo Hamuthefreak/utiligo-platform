@@ -45,7 +45,7 @@ export function Metrics() {
         </Reveal>
 
         <div id="process" className="mt-24 grid scroll-mt-20 gap-10 sm:mt-32 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
-          <div className="lg:sticky lg:top-24 lg:self-start">
+          <div className="lg:self-center">
             <Reveal y={28}>
               <Eyebrow>{process.eyebrow}</Eyebrow>
               <h2
@@ -96,7 +96,7 @@ export function Metrics() {
                         height={316}
                         loading="lazy"
                         decoding="async"
-                        className="step-art size-[72px] shrink-0 rounded-[18px] object-cover ring-1 ring-line sm:size-[104px]"
+                        className="step-art size-[56px] shrink-0 rounded-[14px] object-cover ring-1 ring-line sm:size-[104px] sm:rounded-[18px]"
                       />
                     </div>
                   </div>
