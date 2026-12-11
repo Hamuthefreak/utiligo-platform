@@ -28,7 +28,7 @@
 const SETTLE = 190
 /* One wheel event can ask for a lot on a trackpad. Cap it, so a flick cannot
    throw the page across the screen. */
-const MAX_STEP = 260
+const MAX_STEP = 400
 /* The top bar is 64 px; `scroll-padding-top: 88px` on <html> is the offset the
    browser uses. An anchor we move ourselves uses the same number. */
 const HEADER = 88

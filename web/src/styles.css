@@ -202,15 +202,16 @@
   */
   body {
     background-color: var(--color-paper);
+    background-image: linear-gradient(180deg, #151a16 0%, #121511 16%, #131813 34%, #111614 52%, #141813 70%, #121511 86%, #131612 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+  body::before {
     background-image:
       radial-gradient(52rem 26rem at 10% -6%, rgb(58 92 122 / 0.34), transparent 62%),
       radial-gradient(40rem 24rem at 94% 4%, rgb(96 148 62 / 0.2), transparent 65%),
       radial-gradient(38rem 26rem at 84% 48%, rgb(132 104 62 / 0.14), transparent 66%),
-      radial-gradient(46rem 30rem at 2% 72%, rgb(58 92 122 / 0.2), transparent 66%),
-      linear-gradient(180deg, #151a16 0%, #121511 16%, #131813 34%, #111614 52%, #141813 70%, #121511 86%, #131612 100%);
-    background-repeat: no-repeat;
-    background-size: cover, cover, cover, cover, 100% 100%;
-    background-attachment: fixed, fixed, fixed, fixed, scroll;
+      radial-gradient(46rem 30rem at 2% 72%, rgb(58 92 122 / 0.2), transparent 66%);
   }
 
   /* The inner-page sky, in its dusk colours. It gives way to the paper of
@@ -280,14 +281,29 @@
     background-color: var(--color-paper);
     background-image:
       url('/images/grain.webp'),
+      linear-gradient(180deg, #f9f5ec 0%, #f4f5ec 15%, #eef3e9 32%, #e9f1f2 50%, #f2f1e4 68%, #f8f3e8 84%, #f3f2e7 100%);
+    background-repeat: repeat, no-repeat;
+    background-size: 72px 72px, 100% 100%;
+  }
+  /*
+    The sky and lime washes used to be `background-attachment: fixed`, which
+    makes the browser repaint the whole viewport on every scroll frame: with
+    the wheel driven from script that cost about 30 ms a frame. A fixed
+    pseudo-element paints them once and the compositor just keeps it still.
+  */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
       radial-gradient(52rem 26rem at 10% -6%, rgb(184 213 236 / 0.55), transparent 62%),
       radial-gradient(40rem 24rem at 94% 4%, rgb(159 226 112 / 0.28), transparent 65%),
       radial-gradient(38rem 26rem at 84% 48%, rgb(229 196 142 / 0.2), transparent 66%),
-      radial-gradient(46rem 30rem at 2% 72%, rgb(184 213 236 / 0.34), transparent 66%),
-      linear-gradient(180deg, #f9f5ec 0%, #f4f5ec 15%, #eef3e9 32%, #e9f1f2 50%, #f2f1e4 68%, #f8f3e8 84%, #f3f2e7 100%);
-    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-    background-size: 72px 72px, cover, cover, cover, cover, 100% 100%;
-    background-attachment: scroll, fixed, fixed, fixed, fixed, scroll;
+      radial-gradient(46rem 30rem at 2% 72%, rgb(184 213 236 / 0.34), transparent 66%);
+    background-repeat: no-repeat;
+    background-size: cover;
   }
   /* No sideways scroll at any width, and no stray scroll container: clip
      keeps position: sticky working, unlike hidden. */
