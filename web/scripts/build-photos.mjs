@@ -8,6 +8,7 @@
 
   Output:
     web/public/demos/<slug>/hero.webp        1400 x 875  (16:10, the hero box)
+    web/public/demos/<slug>/hero-700.webp     700 x 438  (the same, for a phone)
     web/public/demos/<slug>/detail.webp      1400 x 1050 (4:3, the detail box)
 
   The grade: a little less saturation, a warm wash of the demo's own paper
@@ -43,6 +44,7 @@ const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t))
 const HERO = { w: 1400, h: 875 }
 const DETAIL = { w: 1400, h: 1050 }
 const CARD = { w: 640, h: 400 }
+const HERO_SM = { w: 700, h: 438 }
 
 /* Encode at the best quality that still fits the weight budget. */
 async function encode(pipeline, budget) {
@@ -93,6 +95,10 @@ for (const slug of Object.keys(palette)) {
   mkdirSync(join(pub, 'demos', slug), { recursive: true })
   writeFileSync(join(pub, 'demos', slug, 'hero.webp'), hero.buf)
 
+  /* The same picture at 700 px for a phone: half the bytes, same grade. */
+  const heroSm = await grade(heroFile, HERO_SM, pal, 34 * 1024)
+  writeFileSync(join(pub, 'demos', slug, 'hero-700.webp'), heroSm.buf)
+
   const detail = await grade(detailFile, DETAIL, pal, 92 * 1024)
   writeFileSync(join(pub, 'demos', slug, 'detail.webp'), detail.buf)
 
@@ -101,8 +107,8 @@ for (const slug of Object.keys(palette)) {
   const card = await grade(heroFile, CARD, pal, 30 * 1024)
   writeFileSync(join(pub, 'demos', slug, 'card.webp'), card.buf)
 
-  total += hero.buf.length + detail.buf.length + card.buf.length
-  rows.push(`${slug.padEnd(11)} hero ${(hero.buf.length / 1024).toFixed(0)} KB q${hero.q}   detail ${(detail.buf.length / 1024).toFixed(0)} KB q${detail.q}   card ${(card.buf.length / 1024).toFixed(0)} KB`)
+  total += hero.buf.length + heroSm.buf.length + detail.buf.length + card.buf.length
+  rows.push(`${slug.padEnd(11)} hero ${(hero.buf.length / 1024).toFixed(0)} KB + ${(heroSm.buf.length / 1024).toFixed(0)} KB phone q${hero.q}   detail ${(detail.buf.length / 1024).toFixed(0)} KB q${detail.q}   card ${(card.buf.length / 1024).toFixed(0)} KB`)
 }
 
 /* A sheet to look at: each demo's hero and detail, side by side. */

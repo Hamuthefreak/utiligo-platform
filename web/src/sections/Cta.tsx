@@ -1,25 +1,22 @@
-import { useRef } from 'react'
-
 import { Button } from '../components/Button'
 import { Container } from '../components/Container'
 import { Reveal } from '../components/Reveal'
 import { cta, images, ui } from '../content'
-import { useParallax } from '../lib/useParallax'
 
-/* Closing call to action over the painted meadow path. The path drifts
-   slowly against the scroll and breathes while it sits still. */
+/*
+  Closing call to action over the painted meadow path. The path breathes while
+  it sits still; it does not follow the scroll. A scroll-linked drift used to
+  sit here and read the section's box every frame, which forced a layout on
+  every frame of the scroll, and the breathing animation owned `transform`
+  anyway, so the drift never showed.
+*/
 export function Cta() {
-  const section = useRef<HTMLElement>(null)
-  const layer = useRef<HTMLDivElement>(null)
-
-  useParallax(layer, section, 'through', 34, -34)
-
   return (
-    <section ref={section} aria-labelledby="cta-h" className="pb-20">
+    <section aria-labelledby="cta-h" className="pb-20">
       <Container>
         <Reveal y={48}>
           <div className="relative isolate overflow-hidden rounded-[28px] px-6 pb-56 pt-16 text-center sm:px-12 sm:pb-72 sm:pt-20">
-            <div ref={layer} className="absolute inset-0 -z-10">
+            <div className="absolute inset-0 -z-10">
               <img src={images.meadowPath} alt={ui.altMeadow} width={1200} height={800} className="cta-photo ambient-slow size-full object-cover object-[center_70%]" loading="lazy" decoding="async" />
             </div>
             <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-paper)_82%,transparent),color-mix(in_oklab,var(--color-paper)_50%,transparent)_40%,transparent_70%)]" />

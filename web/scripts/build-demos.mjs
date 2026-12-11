@@ -645,6 +645,8 @@ function homeBody(d) {
     </div>
     <figure class="hero-art rise" style="--d:80ms">
       <img src="/demos/${d.slug}/hero.webp"
+           srcset="/demos/${d.slug}/hero-700.webp 700w, /demos/${d.slug}/hero.webp 1400w"
+           sizes="(min-width: 860px) 520px, 92vw"
            width="1400" height="875" fetchpriority="high" decoding="async"
            data-alt-en="${esc(d.alt.en)}" data-alt-fr="${esc(d.alt.fr)}" alt="${esc(d.alt.en)}" />
       <figcaption>${bi(d.caption)}</figcaption>

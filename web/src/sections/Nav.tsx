@@ -32,7 +32,7 @@ export function Nav() {
     <header
       data-nav
       className={cx(
-        'fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter] duration-300',
+        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
         scrolled ? 'bg-card/80 backdrop-blur-xl backdrop-saturate-150' : 'bg-transparent',
       )}
     >
