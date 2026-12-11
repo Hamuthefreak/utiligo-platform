@@ -555,10 +555,30 @@ export function syncHead(path: string) {
   meta('twitter:image', `${SITE}${page.image}`)
 }
 
+/*
+  One graph per page. Every node carries a stable @id, so a Service or an
+  Article points at the one business node instead of repeating it, and no two
+  nodes on a page describe the same thing.
+
+  Nothing is invented. There is no street address and no phone number, because
+  the studio publishes neither. There is no rating, because there are no
+  reviews to count.
+*/
+
+/* The Montréal boroughs the studio names on its own pages. A city, not a
+   street address: the studio works across the island. */
+const boroughs = [
+  'Rosemont–La Petite-Patrie',
+  'Villeray–Saint-Michel–Parc-Extension',
+  'Le Plateau-Mont-Royal',
+  'Mercier–Hochelaga-Maisonneuve',
+  'Le Sud-Ouest',
+  'Verdun',
+]
+
 function businessFor(lang: 'en' | 'fr') {
   const d = lang === 'fr' ? fr : en
   return {
-    '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     '@id': `${SITE}/#business`,
     name: 'Utiligo',
@@ -568,14 +588,35 @@ function businessFor(lang: 'en' | 'fr') {
       lang === 'fr'
         ? 'Création de sites web pour les petits commerces de Montréal : barbiers, cliniques, commerces, plombiers et dépanneurs.'
         : 'Website design and build for small businesses in Montreal: barbers, clinics, shops, plumbers and dépanneurs.',
+    image: { '@type': 'ImageObject', '@id': `${SITE}/#share`, url: `${SITE}/og.png`, width: 1200, height: 630 },
+    logo: {
+      '@type': 'ImageObject',
+      '@id': `${SITE}/#logo`,
+      url: `${SITE}/brand/mark-512.png`,
+      contentUrl: `${SITE}/brand/mark-512.png`,
+      width: 512,
+      height: 512,
+      caption: 'Utiligo',
+    },
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Montreal',
+      addressLocality: 'Montréal',
       addressRegion: 'QC',
       addressCountry: 'CA',
     },
-    areaServed: { '@type': 'City', name: 'Montreal' },
-    knowsLanguage: ['en', 'fr'],
+    areaServed: [
+      { '@type': 'City', name: 'Montréal' },
+      ...boroughs.map((name) => ({
+        '@type': 'AdministrativeArea',
+        name,
+        containedInPlace: { '@type': 'City', name: 'Montréal' },
+      })),
+    ],
+    knowsLanguage: ['en-CA', 'fr-CA'],
+    /* The published prices: $650 to $1,900 for the work. The care plan is a
+       monthly line and is not part of the range. */
+    priceRange: '$650–$1,900',
+    currenciesAccepted: 'CAD',
     makesOffer: d.plans.map((p) => ({
       '@type': 'Offer',
       name: p.name,
@@ -587,12 +628,122 @@ function businessFor(lang: 'en' | 'fr') {
   }
 }
 
-function faqFor(lang: 'en' | 'fr') {
+/* The site itself, one node, so every page can name the same @id. */
+function websiteFor() {
+  return {
+    '@type': 'WebSite',
+    '@id': `${SITE}/#website`,
+    url: `${SITE}/`,
+    name: 'Utiligo',
+    inLanguage: ['en-CA', 'fr-CA'],
+    publisher: { '@id': `${SITE}/#business` },
+  }
+}
+
+/* The page as Google sees it: what it is about, in which language, and what
+   it sits under. */
+function webPageFor(page: PageSeo, hasCrumb: boolean) {
+  const url = urlFor(page.path)
+  return {
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: page.title,
+    description: page.description,
+    inLanguage: page.lang === 'fr' ? 'fr-CA' : 'en-CA',
+    isPartOf: { '@id': `${SITE}/#website` },
+    about: { '@id': `${SITE}/#business` },
+    primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${page.image}` },
+    ...(hasCrumb ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
+  }
+}
+
+/* Short names for the trail. Long titles make a poor breadcrumb. */
+const crumbLabel: Record<string, string> = {
+  '/': 'Home',
+  '/fr': 'Accueil',
+  '/pricing': 'Prices',
+  '/fr/tarifs': 'Tarifs',
+  '/contact': 'Contact',
+  '/fr/contact': 'Contact',
+  '/faq': 'Questions',
+  '/fr/faq': 'Questions',
+  '/exemples': 'Work',
+  '/fr/exemples': 'Exemples',
+  '/check': 'Free check',
+  '/fr/verification': 'Vérification gratuite',
+  '/one-pager': 'One page',
+  '/fr/feuillet': 'Une page',
+  '/process': 'How it works',
+  '/fr/processus': 'Démarche',
+  '/barbers': 'Barbers',
+  '/fr/barbiers': 'Barbiers',
+  '/plumbers': 'Plumbers',
+  '/fr/plombiers': 'Plombiers',
+  '/clinics': 'Clinics',
+  '/fr/cliniques': 'Cliniques',
+  '/electricians': 'Electricians',
+  '/fr/electriciens': 'Électriciens',
+  '/salons': 'Salons',
+  '/fr/salons': 'Salons',
+  '/restaurants': 'Restaurants',
+  '/fr/restaurants': 'Restaurants',
+  '/depanneurs': 'Corner shops',
+  '/fr/depanneurs': 'Dépanneurs',
+  '/guides': 'Guides',
+  '/fr/guides': 'Guides',
+  '/guides/website-for-a-barbershop': 'A barbershop site',
+  '/fr/guides/site-pour-un-barbier': 'Un site de barbier',
+  '/guides/getting-more-calls': 'More calls',
+  '/fr/guides/plus-d-appels': 'Plus d’appels',
+  '/guides/website-cost-montreal': 'What it costs',
+  '/fr/guides/prix-site-web-montreal': 'Combien ça coûte',
+  '/guides/google-maps-for-local-business': 'Found on the map',
+  '/fr/guides/google-maps': 'Trouvé sur la carte',
+  '/guides/instagram-or-website': 'Instagram or a site',
+  '/fr/guides/instagram-ou-site-web': 'Instagram ou un site',
+  '/guides/how-to-ask-for-reviews': 'Ask for a review',
+  '/fr/guides/comment-demander-un-avis': 'Demander un avis',
+}
+
+const nameOf = (path: string, page: PageSeo) =>
+  crumbLabel[path] ?? page.title.replace(/\s*\|\s*Utiligo\s*$/, '')
+
+/* Home, then Guides where there is one, then the page. The home page has no
+   trail, because a trail of one step says nothing. */
+function trailFor(page: PageSeo): { name: string; url: string }[] {
+  const home = page.lang === 'fr' ? '/fr' : '/'
+  const items = [{ name: nameOf(home, page), url: urlFor(home) }]
+  if (page.path === home) return items
+  if (page.path.startsWith('/guides/') || page.path.startsWith('/fr/guides/')) {
+    const g = page.lang === 'fr' ? '/fr/guides' : '/guides'
+    items.push({ name: nameOf(g, page), url: urlFor(g) })
+  }
+  items.push({ name: nameOf(page.path, page), url: urlFor(page.path) })
+  return items
+}
+
+function breadcrumbFor(page: PageSeo) {
+  const items = trailFor(page)
+  if (items.length < 2) return null
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${urlFor(page.path)}#breadcrumb`,
+    itemListElement: items.map((i, n) => ({
+      '@type': 'ListItem',
+      position: n + 1,
+      name: i.name,
+      item: i.url,
+    })),
+  }
+}
+
+function faqFor(lang: 'en' | 'fr', path: string) {
   const d = lang === 'fr' ? fr : en
   return {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    inLanguage: lang,
+    '@id': `${urlFor(path)}#faq`,
+    inLanguage: lang === 'fr' ? 'fr-CA' : 'en-CA',
     mainEntity: d.faq.map((f) => ({
       '@type': 'Question',
       name: f.q,
@@ -602,12 +753,12 @@ function faqFor(lang: 'en' | 'fr') {
 }
 
 /* The same twelve questions as the page shows, word for word. */
-function faqPageFor(lang: 'en' | 'fr') {
+function faqPageFor(lang: 'en' | 'fr', path: string) {
   const d = (lang === 'fr' ? fr : en).faqPage
   return {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    inLanguage: lang,
+    '@id': `${urlFor(path)}#faq`,
+    inLanguage: lang === 'fr' ? 'fr-CA' : 'en-CA',
     mainEntity: d.items.map((f) => ({
       '@type': 'Question',
       name: f.q,
@@ -617,7 +768,7 @@ function faqPageFor(lang: 'en' | 'fr') {
 }
 
 /*
-  The trade named on a trade page, with Montreal as the area served. The
+  The trade named on a trade page, with Montréal as the area served. The
   Service block points at the one business block every page already carries,
   so a crawler reads one business and three services, not four businesses.
 */
@@ -640,18 +791,16 @@ const tradeService: Record<string, { id: TradeKey; service: string; audience: st
   '/fr/depanneurs': { id: 'depanneur', service: 'Création de sites web pour dépanneurs', audience: 'Dépanneurs' },
 }
 
-/*
-  The same three questions the trade page shows, word for word. Nothing is
-  added here that a visitor cannot read on the page.
-*/
+/* The same three questions the trade page shows, word for word. Nothing is
+   added here that a visitor cannot read on the page. */
 function tradeFaqFor(page: PageSeo) {
   const t = tradeService[page.path]
   if (!t) return null
   const d = (page.lang === 'fr' ? fr : en).trades[t.id]
   return {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    inLanguage: page.lang,
+    '@id': `${urlFor(page.path)}#faq`,
+    inLanguage: page.lang === 'fr' ? 'fr-CA' : 'en-CA',
     mainEntity: d.questions.map((f) => ({
       '@type': 'Question',
       name: f.q,
@@ -667,12 +816,12 @@ function tradeFaqFor(page: PageSeo) {
 function howToFor(page: PageSeo) {
   const d = (page.lang === 'fr' ? fr : en).processPage
   return {
-    '@context': 'https://schema.org',
     '@type': 'HowTo',
+    '@id': `${urlFor(page.path)}#howto`,
     name: d.title,
     description: page.description,
     url: urlFor(page.path),
-    inLanguage: page.lang,
+    inLanguage: page.lang === 'fr' ? 'fr-CA' : 'en-CA',
     step: d.steps.map((s, i) => ({
       '@type': 'HowToStep',
       position: i + 1,
@@ -702,14 +851,14 @@ function articleFor(page: PageSeo) {
   const g = (page.lang === 'fr' ? fr : en).guides.items.find((x) => x.id === id)
   if (!g) return null
   return {
-    '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `${urlFor(page.path)}#article`,
     headline: g.title,
     description: page.description,
-    inLanguage: page.lang,
+    inLanguage: page.lang === 'fr' ? 'fr-CA' : 'en-CA',
     author: { '@id': `${SITE}/#business` },
     publisher: { '@id': `${SITE}/#business` },
-    mainEntityOfPage: urlFor(page.path),
+    mainEntityOfPage: { '@id': `${urlFor(page.path)}#webpage` },
     url: urlFor(page.path),
     image: `${SITE}${page.image}`,
     datePublished: '2026-12-09',
@@ -721,40 +870,56 @@ function tradeFor(page: PageSeo) {
   const t = tradeService[page.path]
   if (!t) return null
   return {
-    '@context': 'https://schema.org',
     '@type': 'Service',
-    '@id': `${SITE}${page.path}#service`,
+    '@id': `${urlFor(page.path)}#service`,
     name: t.service,
     serviceType: 'Website design',
     description: page.description,
     url: urlFor(page.path),
-    inLanguage: page.lang,
+    inLanguage: page.lang === 'fr' ? 'fr-CA' : 'en-CA',
     provider: { '@id': `${SITE}/#business` },
-    areaServed: { '@type': 'City', name: 'Montreal' },
+    areaServed: [
+      { '@type': 'City', name: 'Montréal' },
+      ...boroughs.map((name) => ({
+        '@type': 'AdministrativeArea',
+        name,
+        containedInPlace: { '@type': 'City', name: 'Montréal' },
+      })),
+    ],
     audience: { '@type': 'Audience', audienceType: t.audience },
   }
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
+/* The nodes for one page, in one graph. */
+function graphFor(page: PageSeo): unknown[] {
+  const crumb = breadcrumbFor(page)
+  const nodes: unknown[] = [businessFor(page.lang), websiteFor(), webPageFor(page, crumb !== null)]
+  if (crumb) nodes.push(crumb)
+  if (page.path === '/' || page.path === '/fr') nodes.push(faqFor(page.lang, page.path))
+  if (page.path === '/faq' || page.path === '/fr/faq') nodes.push(faqPageFor(page.lang, page.path))
+  const trade = tradeFor(page)
+  if (trade) nodes.push(trade)
+  const tradeFaq = tradeFaqFor(page)
+  if (tradeFaq) nodes.push(tradeFaq)
+  if (page.path === '/process' || page.path === '/fr/processus') nodes.push(howToFor(page))
+  const article = articleFor(page)
+  if (article) nodes.push(article)
+  return nodes
+}
+
 /* The head block for one page. `json` is escaped so it cannot close the tag. */
 export function headFor(page: PageSeo): string {
   const url = urlFor(page.path)
   const image = `${SITE}${page.image}`
-  const blocks: unknown[] = [businessFor(page.lang)]
-  if (page.path === '/' || page.path === '/fr') blocks.push(faqFor(page.lang))
-  if (page.path === '/faq' || page.path === '/fr/faq') blocks.push(faqPageFor(page.lang))
-  const trade = tradeFor(page)
-  if (trade) blocks.push(trade)
-  const tradeFaq = tradeFaqFor(page)
-  if (tradeFaq) blocks.push(tradeFaq)
-  if (page.path === '/process' || page.path === '/fr/processus') blocks.push(howToFor(page))
-  const article = articleFor(page)
-  if (article) blocks.push(article)
 
-  const json = blocks
-    .map((b) => `<script type="application/ld+json">${JSON.stringify(b).replace(/</g, '\\u003c')}</script>`)
-    .join('\n    ')
+  /* One script, one @graph. Google reads a page's structured data as one
+     dataset; separate scripts make it harder to see that the nodes agree. */
+  const json = `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': graphFor(page),
+  }).replace(/</g, '\\u003c')}</script>`
 
   // The home pages paint the meadow first: start that picture with the HTML,
   // before the script and the stylesheet ask for it.
