@@ -396,6 +396,22 @@
   from { opacity: 0; transform: translate3d(0, var(--rise, 16px), 0); }
   to { opacity: 1; transform: none; }
 }
+@keyframes rail-draw {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes step-in {
+  from { opacity: 0.001; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes art-in {
+  from { opacity: 0.001; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes faq-row {
+  from { opacity: 0.001; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: none; }
+}
 @keyframes sheet-in-right {
   from { transform: translate3d(100%, 0, 0); }
   to { transform: none; }
@@ -443,6 +459,37 @@
     opacity: 1;
     transform: none;
   }
+  /*
+    The three steps and the questions beside their heading. The line draws
+    down, each step arrives in order, its picture settles a beat later, and
+    the question rows follow each other. Every one is transform or opacity,
+    each runs once when the block comes into view, and none of them reads the
+    page or listens to the scroll. With no script the class never arrives and
+    everything is simply there.
+  */
+  .step-line {
+    transform-origin: top center;
+  }
+  .reveal.is-in .step-line {
+    animation: rail-draw 0.62s var(--ease-brand) 0.05s both;
+  }
+  .reveal.is-in .step {
+    animation: step-in 0.5s var(--ease-brand) both;
+    animation-delay: calc(var(--i, 0) * 0.1s + 0.06s);
+  }
+  .reveal.is-in .step-art {
+    animation: art-in 0.55s var(--ease-spring) both;
+    animation-delay: calc(var(--i, 0) * 0.1s + 0.22s);
+  }
+  .reveal.is-in .faq-rows > div {
+    animation: faq-row 0.42s var(--ease-brand) both;
+  }
+  .reveal.is-in .faq-rows > div:nth-child(2) { animation-delay: 0.04s; }
+  .reveal.is-in .faq-rows > div:nth-child(3) { animation-delay: 0.08s; }
+  .reveal.is-in .faq-rows > div:nth-child(4) { animation-delay: 0.12s; }
+  .reveal.is-in .faq-rows > div:nth-child(5) { animation-delay: 0.16s; }
+  .reveal.is-in .faq-rows > div:nth-child(6) { animation-delay: 0.2s; }
+  .reveal.is-in .faq-rows > div:nth-child(n + 7) { animation-delay: 0.24s; }
   /*
     Sections that read as a sequence: each panel pins under the top bar and
     the next one slides over it. Pure CSS, no script. It stands down on a
