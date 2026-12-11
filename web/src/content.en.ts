@@ -153,7 +153,7 @@ export const en = {
         tradeLabel: 'Food',
         line: 'A café-bistro in Rosemont. The menu, the hours, and a table to book.',
         demo: '/demos/resto',
-        image: '/demos/resto/hero-960.webp',
+        image: '/demos/resto/card.webp',
         alt: 'A painted café interior: an espresso machine on a wooden counter and a bicycle outside the window.',
       },
       {
@@ -163,7 +163,7 @@ export const en = {
         tradeLabel: 'Trades',
         line: 'An electrician in Villeray. Six services with prices, hours, and a quote by phone.',
         demo: '/demos/contractor',
-        image: '/demos/contractor/hero-960.webp',
+        image: '/demos/contractor/card.webp',
         alt: 'A painted electrician’s van at the curb, an open fuse panel on the wall and a coil of cable.',
       },
       {
@@ -173,7 +173,7 @@ export const en = {
         tradeLabel: 'Beauty',
         line: 'A salon on Mont-Royal. Cut, colour and nails, with the prices beside them.',
         demo: '/demos/salon',
-        image: '/demos/salon/hero-960.webp',
+        image: '/demos/salon/card.webp',
         alt: 'A painted salon station with a round mirror, a green chair and plants.',
       },
       {
@@ -183,7 +183,7 @@ export const en = {
         tradeLabel: 'Beauty',
         line: 'A barbershop in Verdun. Hours, five prices, and one button to call.',
         demo: '/demos/barber',
-        image: '/demos/barber/hero-960.webp',
+        image: '/demos/barber/card.webp',
         alt: 'A painted barbershop window with two leather chairs, a barber pole and a bicycle.',
       },
       {
@@ -193,7 +193,7 @@ export const en = {
         tradeLabel: 'Health',
         line: 'A dental clinic. New patients, insurance, hours and a request form on one page.',
         demo: '/demos/dental',
-        image: '/demos/dental/hero-960.webp',
+        image: '/demos/dental/card.webp',
         alt: 'A painted dental clinic front with a window, a dental chair and a plant.',
       },
       {
@@ -203,7 +203,7 @@ export const en = {
         tradeLabel: 'Trades',
         line: 'A plumber in La Petite-Patrie. Six jobs with prices, a night line and a written price before work starts.',
         demo: '/demos/plumber',
-        image: '/demos/plumber/hero-960.webp',
+        image: '/demos/plumber/card.webp',
         alt: 'A painted basement corner with copper pipes, a red valve and a bucket under a drip.',
       },
       {
@@ -213,7 +213,7 @@ export const en = {
         tradeLabel: 'Retail',
         line: 'A dépanneur open seven days. What is in stock and a number to call ahead.',
         demo: '/demos/shop',
-        image: '/demos/shop/hero-960.webp',
+        image: '/demos/shop/card.webp',
         alt: 'A painted corner grocery with crates of apples and a cat on the step.',
       },
     ],

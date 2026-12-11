@@ -137,7 +137,7 @@ export const fr: Dict = {
         tradeLabel: 'Restauration',
         line: 'Un café-bistro à Rosemont. Le menu, les heures et une table à réserver.',
         demo: '/demos/resto',
-        image: '/demos/resto/hero-960.webp',
+        image: '/demos/resto/card.webp',
         alt: 'Un café peint : une machine à espresso sur un comptoir de bois et un vélo devant la fenêtre.',
       },
       {
@@ -147,7 +147,7 @@ export const fr: Dict = {
         tradeLabel: 'Métiers',
         line: 'Un électricien à Villeray. Six services avec les prix, les heures et une soumission au téléphone.',
         demo: '/demos/contractor',
-        image: '/demos/contractor/hero-960.webp',
+        image: '/demos/contractor/card.webp',
         alt: 'La camionnette peinte d’un électricien, un panneau de fusibles ouvert et un câble enroulé.',
       },
       {
@@ -157,7 +157,7 @@ export const fr: Dict = {
         tradeLabel: 'Beauté',
         line: 'Un salon sur Mont-Royal. Coupe, couleur et ongles, avec les prix à côté.',
         demo: '/demos/salon',
-        image: '/demos/salon/hero-960.webp',
+        image: '/demos/salon/card.webp',
         alt: 'Un poste de salon peint avec un miroir rond, un fauteuil vert et des plantes.',
       },
       {
@@ -167,7 +167,7 @@ export const fr: Dict = {
         tradeLabel: 'Beauté',
         line: 'Un barbier à Verdun. Les heures, cinq prix et un seul bouton pour appeler.',
         demo: '/demos/barber',
-        image: '/demos/barber/hero-960.webp',
+        image: '/demos/barber/card.webp',
         alt: 'La vitrine peinte d’un barbier avec deux fauteuils de cuir, une enseigne rayée et un vélo.',
       },
       {
@@ -177,7 +177,7 @@ export const fr: Dict = {
         tradeLabel: 'Santé',
         line: 'Une clinique dentaire. Nouveaux patients, assurance, heures et formulaire sur une page.',
         demo: '/demos/dental',
-        image: '/demos/dental/hero-960.webp',
+        image: '/demos/dental/card.webp',
         alt: 'La façade peinte d’une clinique dentaire avec une fenêtre, un fauteuil et une plante.',
       },
       {
@@ -187,7 +187,7 @@ export const fr: Dict = {
         tradeLabel: 'Métier',
         line: 'Un plombier de La Petite-Patrie. Six travaux avec les prix, une ligne de nuit et un prix par écrit avant le travail.',
         demo: '/demos/plumber',
-        image: '/demos/plumber/hero-960.webp',
+        image: '/demos/plumber/card.webp',
         alt: 'Un coin de sous-sol peint, avec des tuyaux de cuivre, un robinet rouge et un seau sous une fuite.',
       },
       {
@@ -197,7 +197,7 @@ export const fr: Dict = {
         tradeLabel: 'Commerce',
         line: 'Un dépanneur ouvert sept jours. Ce qu’il vend et un numéro pour appeler d’avance.',
         demo: '/demos/shop',
-        image: '/demos/shop/hero-960.webp',
+        image: '/demos/shop/card.webp',
         alt: 'Une épicerie de coin peinte avec des caisses de pommes et un chat sur le perron.',
       },
     ],
