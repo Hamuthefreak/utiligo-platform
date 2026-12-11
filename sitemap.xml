@@ -51,4 +51,18 @@
   <url><loc>https://utiligo.ca/demos/contractor/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://utiligo.ca/demos/salon/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://utiligo.ca/demos/plumber/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://utiligo.ca/demos/barber/services.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://utiligo.ca/demos/barber/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://utiligo.ca/demos/dental/services.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://utiligo.ca/demos/dental/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://utiligo.ca/demos/shop/services.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://utiligo.ca/demos/shop/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://utiligo.ca/demos/resto/services.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://utiligo.ca/demos/resto/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://utiligo.ca/demos/contractor/services.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://utiligo.ca/demos/contractor/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://utiligo.ca/demos/salon/services.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://utiligo.ca/demos/salon/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://utiligo.ca/demos/plumber/services.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://utiligo.ca/demos/plumber/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

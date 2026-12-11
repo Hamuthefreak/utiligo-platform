@@ -120,6 +120,7 @@ export const fr: Dict = {
     filterLabel: 'Filtrer les démos par métier',
     showing: 'sites de démonstration affichés',
     showingOne: 'site de démonstration affiché',
+    pagesNote: 'Chaque démo a maintenant trois pages : l’accueil, une page de services avec les prix, et une page de contact avec les heures et le numéro de téléphone.',
     trades: [
       { id: 'all', label: 'Tout' },
       { id: 'food', label: 'Restauration' },

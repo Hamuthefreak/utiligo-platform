@@ -136,6 +136,7 @@ export const en = {
     filterLabel: 'Filter the demos by trade',
     showing: 'demo sites shown',
     showingOne: 'demo site shown',
+    pagesNote: 'Each demo is three pages now: the home page, a services page with the prices, and a contact page with the hours and the phone number.',
     trades: [
       { id: 'all', label: 'All' },
       { id: 'food', label: 'Food' },

@@ -54,6 +54,7 @@ const detail = {
 const demos = [
   {
     slug: 'plumber',
+    layout: 'list',
     mark: 'PB',
     name: 'Plomberie Bélanger',
     trade: t('Plumber · Villeray', 'Plombier · Villeray'),
@@ -98,6 +99,7 @@ const demos = [
   },
   {
     slug: 'barber',
+    layout: 'list',
     mark: 'RW',
     name: 'Rue Wellington Barbers',
     trade: t('Barbershop · Verdun', 'Barbier · Verdun'),
@@ -143,6 +145,7 @@ const demos = [
   },
   {
     slug: 'dental',
+    layout: 'cards',
     mark: 'DV',
     name: 'Clinique Dentaire Villeray',
     trade: t('Dentistry · Villeray', 'Dentisterie · Villeray'),
@@ -188,6 +191,7 @@ const demos = [
   },
   {
     slug: 'shop',
+    layout: 'shelf',
     mark: 'SZ',
     name: 'Marché Saint-Zotique',
     trade: t('Corner grocery · La Petite-Patrie', 'Épicerie de quartier · La Petite-Patrie'),
@@ -232,6 +236,7 @@ const demos = [
   },
   {
     slug: 'contractor',
+    layout: 'list',
     mark: 'RE',
     name: 'Rivet Électrique',
     trade: t('Electricians · Villeray', 'Électriciens · Villeray'),
@@ -277,6 +282,7 @@ const demos = [
   },
   {
     slug: 'salon',
+    layout: 'list',
     mark: 'SM',
     name: 'Studio Mèche',
     trade: t('Hair and nails · Mont-Royal', 'Coiffure et ongles · Mont-Royal'),
@@ -322,6 +328,7 @@ const demos = [
   },
   {
     slug: 'resto',
+    layout: 'menu',
     mark: 'CB',
     name: 'Café Bécane',
     trade: t('Café-bistro · Rosemont', 'Café-bistro · Rosemont'),
@@ -378,35 +385,171 @@ const place = {
   resto: { cross: 'Rue de Lorimier', hood: 'Rosemont' },
 }
 
+/* Contact page copy: a title, one line, and three things to say on the phone. */
+const extra = {
+  plumber: {
+    contactTitle: t('Call, or come by the office', 'Appelez, ou passez au bureau'),
+    contactSub: t('A plumber answers the phone. If water is running, call; do not write.', 'C’est un plombier qui répond. Si l’eau coule, appelez; n’écrivez pas.'),
+    say: [t('What is leaking, and where.', 'Ce qui coule, et où.'), t('Your address and the floor.', 'Votre adresse et l’étage.'), t('Whether the water is shut off.', 'Si l’eau est fermée.')],
+  },
+  barber: {
+    contactTitle: t('Find the shop, or call the chair', 'Trouvez le salon, ou appelez la chaise'),
+    contactSub: t('Walk in and take the next chair, or call and we give you a time.', 'Entrez et prenez la prochaine chaise, ou appelez et on vous donne une heure.'),
+    say: [t('The cut you want, in a few words.', 'La coupe que vous voulez, en quelques mots.'), t('When you can come.', 'Quand vous pouvez venir.'), t('Whether it is for a child.', 'Si c’est pour un enfant.')],
+  },
+  dental: {
+    contactTitle: t('Book a visit, or ask a question', 'Prenez rendez-vous, ou posez une question'),
+    contactSub: t('A person answers during opening hours. If the line is busy, we call you back the same day.', 'Une personne répond pendant les heures d’ouverture. Si la ligne est occupée, on vous rappelle le jour même.'),
+    say: [t('Whether it is pain or a check-up.', 'Si c’est une douleur ou un examen.'), t('Your insurance plan, if you have one.', 'Votre régime d’assurance, si vous en avez un.'), t('The days that suit you.', 'Les jours qui vous conviennent.')],
+  },
+  shop: {
+    contactTitle: t('Call before you walk over', 'Appelez avant de venir'),
+    contactSub: t('Ask what is in stock and we put it aside behind the counter.', 'Demandez ce qui est en stock, on le met de côté derrière le comptoir.'),
+    say: [t('What you want, and how much.', 'Ce que vous voulez, et en quelle quantité.'), t('When you will come by.', 'Quand vous passerez.'), t('Whether we can hold it until close.', 'Si on peut le garder jusqu’à la fermeture.')],
+  },
+  contractor: {
+    contactTitle: t('Call for a quote', 'Appelez pour une soumission'),
+    contactSub: t('Three lines on the phone are enough for a written price the same day.', 'Trois lignes au téléphone suffisent pour un prix écrit le jour même.'),
+    say: [t('The job, in one line.', 'Le travail, en une ligne.'), t('The address and the age of the building.', 'L’adresse et l’âge du bâtiment.'), t('What you want it to do.', 'Ce que vous voulez obtenir.')],
+  },
+  salon: {
+    contactTitle: t('Book a chair', 'Réservez une chaise'),
+    contactSub: t('Tell us what you want and how much time you have. We find the slot.', 'Dites-nous ce que vous voulez et le temps dont vous disposez. On trouve la plage.'),
+    say: [t('Cut, colour or nails.', 'Coupe, couleur ou ongles.'), t('Your hair length, if it is colour.', 'La longueur de vos cheveux, s’il s’agit de couleur.'), t('The day and the hour you want.', 'Le jour et l’heure que vous voulez.')],
+  },
+  resto: {
+    contactTitle: t('Book a table, or ask what is on', 'Réservez une table, ou demandez le menu'),
+    contactSub: t('We answer between services. For a party over eight, call two days ahead.', 'On répond entre les services. Pour un groupe de plus de huit, appelez deux jours d’avance.'),
+    say: [t('How many people, and when.', 'Combien de personnes, et quand.'), t('Whether anyone eats no meat.', 'Si quelqu’un ne mange pas de viande.'), t('Whether you want the wine night.', 'Si vous voulez la soirée vin.')],
+  },
+}
+
 /* One phone glyph, defined once per page and used three times. */
 const phoneIcon = '<svg class="ico" aria-hidden="true"><use href="#ph" /></svg>'
 const phoneSprite = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ph" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol></svg>'
 
-function page(d) {
-  const hoursRows = d.hours
-    .map(([day, time]) => `        <tr><th scope="row">${bi(day)}</th><td>${typeof time === 'string' ? time : bi(time)}</td></tr>`)
-    .join('\n')
+/* The menu across a demo's own pages. The page you are on is marked. */
+const navLabel = { home: t('Home', 'Accueil'), services: t('Services', 'Services'), contact: t('Contact', 'Contact') }
 
-  const serviceRows = d.services
+function nav(d, current) {
+  const links = [
+    ['home', `/demos/${d.slug}/`],
+    ['services', `/demos/${d.slug}/services.html`],
+    ['contact', `/demos/${d.slug}/contact.html`],
+  ]
+  return links
+    .map(([k, href]) => `<a href="${href}"${k === current ? ' aria-current="page"' : ''}>${bi(navLabel[k])}</a>`)
+    .join('\n      ')
+}
+
+function hoursTable(d) {
+  return d.hours
+    .map(([day, time]) => `            <tr><th scope="row">${bi(day)}</th><td>${typeof time === 'string' ? time : bi(time)}</td></tr>`)
+    .join('\n')
+}
+
+/* A price list: name, price, one line under it. Right for a barber, a salon,
+   a plumber and an electrician. */
+function priceRows(d, list) {
+  return list
     .map(
-      (s) => `        <li>
-          <span class="name">${bi(s.name)}</span>
-          <span class="price">${typeof s.price === 'string' ? s.price : bi(s.price)}</span>
-          <span class="note">${bi(s.note)}</span>
-        </li>`,
+      (s) => `          <li>
+            <span class="name">${bi(s.name)}</span>
+            <span class="price">${typeof s.price === 'string' ? s.price : bi(s.price)}</span>
+            <span class="note">${bi(s.note)}</span>
+          </li>`,
     )
     .join('\n')
+}
 
-  const trust = d.trust.map((x) => `<li>${bi(x)}</li>`).join('')
+/* The same six prices, laid out the way that business would lay them out:
+   a list, treatment cards, a shelf, or a menu with dotted leaders. */
+function servicesList(d) {
+  if (d.layout === 'cards') {
+    return `<ul class="svc-cards">
+${d.services
+  .map(
+    (s) => `          <li>
+            <h3>${bi(s.name)}</h3>
+            <p>${bi(s.note)}</p>
+            <span class="price">${typeof s.price === 'string' ? s.price : bi(s.price)}</span>
+          </li>`,
+  )
+  .join('\n')}
+        </ul>`
+  }
+  if (d.layout === 'shelf') {
+    return `<ul class="svc-shelf">
+${d.services
+  .map(
+    (s) => `          <li>
+            <span class="name">${bi(s.name)}</span>
+            <span class="price">${typeof s.price === 'string' ? s.price : bi(s.price)}</span>
+            <small>${bi(s.note)}</small>
+          </li>`,
+  )
+  .join('\n')}
+        </ul>`
+  }
+  if (d.layout === 'menu') {
+    return `<ul class="svc-menu">
+${d.services
+  .map(
+    (s) => `          <li>
+            <span class="name">${bi(s.name)}</span>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="price">${typeof s.price === 'string' ? s.price : bi(s.price)}</span>
+            <small>${bi(s.note)}</small>
+          </li>`,
+  )
+  .join('\n')}
+        </ul>`
+  }
+  return `<div class="prices">
+        <ul>
+${priceRows(d, d.services)}
+        </ul>
+      </div>`
+}
 
+function mapBlock(d) {
+  return `<img class="map" src="/demos/map.svg" width="320" height="190" loading="lazy" decoding="async" alt="${esc(d.addr[0])}, near ${esc(place[d.slug].cross)}, ${esc(place[d.slug].hood)}" />
+          <p class="mapnote">${esc(place[d.slug].hood)} · ${esc(d.addr[0])}</p>`
+}
+
+function callBlock(d, withSay) {
+  const say = withSay
+    ? `      <div>
+        <p class="saytitle">${bi(t('What to say', 'Quoi dire'))}</p>
+        <ul class="say">
+${extra[d.slug].say.map((x) => `          <li>${bi(x)}</li>`).join('\n')}
+        </ul>
+        <p class="callhours">${bi(d.short)}</p>
+      </div>`
+    : `      <p class="callhours">${bi(d.short)}</p>`
+
+  return `<section class="call-block" id="call">
+    <div class="wrap rise">
+      <div>
+        <h2>${bi(d.callTitle)}</h2>
+        <p>${bi(d.callBody)}</p>
+        <a class="btn" href="tel:${d.tel}">${phoneIcon}${bi(d.cta)}</a>
+        <p class="fine">${bi(d.callFine)}</p>
+      </div>
+${say}
+    </div>
+  </section>`
+}
+
+function shell(d, { path, current, title, desc, body }) {
   return `<!doctype html>
-<html lang="en" data-title-en="${esc(d.name)} — demo site by Utiligo" data-title-fr="${esc(d.name)} — site de démonstration par Utiligo" data-desc-en="${esc(d.desc.en)}" data-desc-fr="${esc(d.desc.fr)}">
+<html lang="en" data-title-en="${esc(title.en)}" data-title-fr="${esc(title.fr)}" data-desc-en="${esc(desc.en)}" data-desc-fr="${esc(desc.fr)}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${esc(d.name)} — démo Utiligo</title>
-<meta name="description" content="${esc(d.desc.fr)}" />
-<link rel="canonical" href="https://utiligo.ca/demos/${d.slug}/" />
+<title>${esc(title.en)}</title>
+<meta name="description" content="${esc(desc.en)}" />
+<link rel="canonical" href="https://utiligo.ca${path}" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#f7f3e9" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#121511" media="(prefers-color-scheme: dark)" />
@@ -414,9 +557,9 @@ function page(d) {
 <meta property="og:site_name" content="Utiligo" />
 <meta property="og:locale" content="en_CA" />
 <meta property="og:locale:alternate" content="fr_CA" />
-<meta property="og:url" content="https://utiligo.ca/demos/${d.slug}/" />
-<meta property="og:title" content="${esc(d.name)} — démo Utiligo" />
-<meta property="og:description" content="${esc(d.desc.fr)}" />
+<meta property="og:url" content="https://utiligo.ca${path}" />
+<meta property="og:title" content="${esc(title.en)}" />
+<meta property="og:description" content="${esc(desc.en)}" />
 <meta property="og:image" content="https://utiligo.ca/share/demo-${d.slug}.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
@@ -446,23 +589,40 @@ ${phoneSprite}
 
 <header class="site-head">
   <div class="wrap bar">
-    <a class="brand" href="#top">
+    <a class="brand" href="/demos/${d.slug}/">
       <span class="mark" aria-hidden="true">${d.mark}</span>
       <span>
         <b>${esc(d.name)}</b>
         <small>${bi(d.trade)}</small>
       </span>
     </a>
-    <nav class="top" aria-label="Sections">
-      <a href="#services">${bi(t('Services', 'Services'))}</a>
-      <a href="#hours">${bi(t('Hours', 'Heures'))}</a>
-      <a href="#place">${bi(t('Visit', 'Visiter'))}</a>
+    <nav class="top" aria-label="Pages">
+      ${nav(d, current)}
     </nav>
     <a class="head-call" href="tel:${d.tel}">${phoneIcon}${d.phone}</a>
   </div>
 </header>
 
-<main id="top">
+${body}
+
+<footer class="site">
+  <div class="wrap">
+    <p>${bi(t('Demo site made by Utiligo', 'Site de démonstration fait par Utiligo'))} — <a href="/" data-home>utiligo.ca</a></p>
+    <p><a href="/contact/" data-contact>${bi(t('Want one like this?', 'Vous en voulez un comme ça?'))}</a></p>
+  </div>
+</footer>
+
+<script src="/demos/demo.js" defer></script>
+</body>
+</html>
+`
+}
+
+function homeBody(d) {
+  const trust = d.trust.map((x) => `<li>${bi(x)}</li>`).join('')
+  const teaser = d.services.slice(0, 3)
+
+  return `<main id="top">
   <div class="wrap hero">
     <div class="rise">
       <p class="kicker">${bi(d.kicker)}</p>
@@ -488,9 +648,10 @@ ${phoneSprite}
       <p class="sub">${bi(d.servicesSub)}</p>
       <div class="prices">
         <ul>
-${serviceRows}
+${priceRows(d, teaser)}
         </ul>
       </div>
+      <p class="more"><a href="/demos/${d.slug}/services.html">${bi(t('All prices and services', 'Tous les prix et services'))} →</a></p>
     </div>
   </section>
 
@@ -502,7 +663,7 @@ ${serviceRows}
           <h2>${bi(d.hoursTitle)}</h2>
           <table class="hours">
             <tbody>
-${hoursRows}
+${hoursTable(d)}
             </tbody>
           </table>
           <p class="fine">${bi(d.hoursNote)}</p>
@@ -521,8 +682,7 @@ ${hoursRows}
           <p><a class="tel-link" href="tel:${d.tel}">${d.phone}</a></p>
           <p>${bi(d.area)}</p>
           <p>${bi(d.metro)}</p>
-          <img class="map" src="/demos/map.svg" width="320" height="190" loading="lazy" decoding="async" alt="${esc(d.addr[0])}, near ${esc(place[d.slug].cross)}, ${esc(place[d.slug].hood)}" />
-          <p class="mapnote">${esc(place[d.slug].hood)} · ${esc(d.addr[0])}</p>
+          ${mapBlock(d)}
         </div>
       </div>
     </div>
@@ -538,36 +698,126 @@ ${hoursRows}
     </div>
   </section>
 
-  <section class="call-block" id="call">
+  ${callBlock(d, false)}
+</main>`
+}
+
+function servicesBody(d) {
+  return `<main id="top">
+  <div class="wrap page-head rise">
+    <p class="eyebrow">${bi(t('Services', 'Services'))}</p>
+    <h1>${bi(d.servicesTitle)}</h1>
+    <p class="lede">${bi(d.servicesSub)}</p>
+    <a class="btn" href="tel:${d.tel}">${phoneIcon}${bi(d.cta)}</a>
+  </div>
+
+  <section class="svc">
     <div class="wrap rise">
-      <div>
-        <h2>${bi(d.callTitle)}</h2>
-        <p>${bi(d.callBody)}</p>
-        <a class="btn" href="tel:${d.tel}">${phoneIcon}${bi(d.cta)}</a>
-        <p class="fine">${bi(d.callFine)}</p>
-      </div>
-      <p class="callhours">${bi(d.short)}</p>
+      ${servicesList(d)}
+      <p class="fine">${bi(d.callFine)}</p>
     </div>
   </section>
-</main>
 
-<footer class="site">
-  <div class="wrap">
-    <p>${bi(t('Demo site made by Utiligo', 'Site de démonstration fait par Utiligo'))} — <a href="/" data-home>utiligo.ca</a></p>
-    <p><a href="/contact/" data-contact>${bi(t('Want one like this?', 'Vous en voulez un comme ça?'))}</a></p>
+  <section class="quote">
+    <div class="wrap rise">
+      <blockquote>
+        <span class="mark-q" aria-hidden="true">“</span>
+        <p>${bi(d.quote)}</p>
+        <cite>${bi(d.quoteBy)}</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  ${callBlock(d, false)}
+</main>`
+}
+
+function contactBody(d) {
+  return `<main id="top">
+  <div class="wrap page-head rise">
+    <p class="eyebrow">${bi(t('Contact', 'Contact'))}</p>
+    <h1>${bi(extra[d.slug].contactTitle)}</h1>
+    <p class="lede">${bi(extra[d.slug].contactSub)}</p>
+    <a class="btn" href="tel:${d.tel}">${phoneIcon}${d.phone}</a>
   </div>
-</footer>
 
-<script src="/demos/demo.js" defer></script>
-</body>
-</html>
-`
+  <section id="hours">
+    <div class="wrap rise">
+      <div class="split">
+        <div class="place">
+          <p class="eyebrow">${bi(t('Address', 'Adresse'))}</p>
+          <h2>${bi(d.placeTitle)}</h2>
+          <p class="addr" style="margin-top:1rem">${esc(d.addr[0])}</p>
+          <p>${esc(d.addr[1])}</p>
+          <p><a class="tel-link" href="tel:${d.tel}">${d.phone}</a></p>
+          <p>${bi(d.area)}</p>
+          <p>${bi(d.metro)}</p>
+          ${mapBlock(d)}
+        </div>
+        <div>
+          <p class="eyebrow">${bi(t('Hours', 'Heures'))}</p>
+          <h2>${bi(d.hoursTitle)}</h2>
+          <table class="hours">
+            <tbody>
+${hoursTable(d)}
+            </tbody>
+          </table>
+          <p class="fine">${bi(d.hoursNote)}</p>
+          <figure class="detail">
+            <img src="${detail[d.slug].src}"
+                 width="1200" height="900" loading="lazy" decoding="async"
+                 data-alt-en="${esc(detail[d.slug].alt.en)}" data-alt-fr="${esc(detail[d.slug].alt.fr)}"
+                 alt="${esc(detail[d.slug].alt.en)}" />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  ${callBlock(d, true)}
+</main>`
 }
 
 for (const d of demos) {
   const dir = join(out, d.slug)
   mkdirSync(dir, { recursive: true })
-  const html = page(d)
-  writeFileSync(join(dir, 'index.html'), html)
-  console.log(d.slug, Buffer.byteLength(html), 'bytes')
+
+  const pages = [
+    {
+      file: 'index.html',
+      path: `/demos/${d.slug}/`,
+      current: 'home',
+      title: { en: `${d.name} — demo site by Utiligo`, fr: `${d.name} — site de démonstration par Utiligo` },
+      desc: d.desc,
+      body: homeBody(d),
+    },
+    {
+      file: 'services.html',
+      path: `/demos/${d.slug}/services.html`,
+      current: 'services',
+      title: { en: `${d.servicesTitle.en} — ${d.name}`, fr: `${d.servicesTitle.fr} — ${d.name}` },
+      desc: {
+        en: `${d.servicesTitle.en} at ${d.name}, ${d.trade.en}. ${d.servicesSub.en}`,
+        fr: `${d.servicesTitle.fr} chez ${d.name}, ${d.trade.fr}. ${d.servicesSub.fr}`,
+      },
+      body: servicesBody(d),
+    },
+    {
+      file: 'contact.html',
+      path: `/demos/${d.slug}/contact.html`,
+      current: 'contact',
+      title: { en: `Contact and hours — ${d.name}`, fr: `Contact et heures — ${d.name}` },
+      desc: {
+        en: `${d.addr[0]}, ${d.addr[1]}. ${d.phone}. ${d.hoursNote.en}`,
+        fr: `${d.addr[0]}, ${d.addr[1]}. ${d.phone}. ${d.hoursNote.fr}`,
+      },
+      body: contactBody(d),
+    },
+  ]
+
+  for (const pg of pages) {
+    const html = shell(d, pg)
+    writeFileSync(join(dir, pg.file), html)
+    console.log(d.slug, pg.file, Buffer.byteLength(html), 'bytes')
+  }
 }

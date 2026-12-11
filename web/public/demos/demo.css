@@ -160,6 +160,49 @@ h2 { font-size: clamp(1.6rem, 3.4vw, 2.15rem); letter-spacing: -0.035em; line-he
   color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 
+/* A link to the full list, under the three prices on the home page */
+.more { margin-top: 1.1rem; font-size: 15px; }
+.more a { color: var(--lime-deep); font-weight: 600; text-underline-offset: 3px; }
+
+/*
+  The services page. The same six prices, laid out the way that business
+  would lay them out: a list, treatment cards, a shelf, or a menu.
+*/
+.page-head { padding: 3rem 0 1.6rem; }
+.page-head h1 { font-size: clamp(1.9rem, 4.6vw, 2.9rem); letter-spacing: -0.04em; line-height: 1.06; font-weight: 800; max-width: 20ch; }
+.page-head .lede { margin-top: 1rem; }
+.page-head .btn { margin-top: 1.4rem; }
+.svc { padding: 0 0 3.4rem; }
+
+.svc-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.svc-cards li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.15rem 1.25rem; }
+.svc-cards h3 { font-size: 17px; letter-spacing: -0.02em; }
+.svc-cards p { font-size: 14px; color: var(--muted); margin: 0.3rem 0 0.8rem; }
+.svc-cards .price { font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.svc-shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.svc-shelf li { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.9rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.svc-shelf .name { font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--ink); }
+.svc-shelf .price { font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.svc-shelf small { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+
+.svc-menu { list-style: none; margin: 0; padding: 0; }
+.svc-menu li { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 0.4rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+.svc-menu li:last-child { border-bottom: 0; }
+.svc-menu .name { font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--ink); }
+.svc-menu .dots { border-bottom: 1px dotted var(--line-strong); transform: translateY(-4px); }
+.svc-menu .price { font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.svc-menu small { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+
+/* The three lines to say on the phone, in the dark block on the contact page */
+.saytitle { font-family: var(--display); font-weight: 700; font-size: 15px; color: #fff; margin: 0; }
+.say { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+.say li { display: flex; gap: 0.6rem; font-size: 15px; color: #c9c8bd; }
+.say li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); flex: none; margin-top: 0.55rem; }
+
+/* The page you are on, in the demo's own menu */
+nav.top a[aria-current='page'] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--lime); }
+
 /* Hours and place */
 .split { display: grid; gap: 2.5rem; margin-top: 1.6rem; }
 .hours { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -230,6 +273,8 @@ footer.site a { color: var(--ink); text-underline-offset: 3px; }
   .prices ul { columns: 2; column-gap: 2.6rem; }
   .prices li { break-inside: avoid; }
   .call-block .wrap { grid-template-columns: 1.1fr 0.9fr; gap: 3rem; }
+  .svc-cards, .svc-shelf { grid-template-columns: 1fr 1fr; }
+  .svc-menu { max-width: 760px; }
 }
 
 @media (max-width: 859px) {

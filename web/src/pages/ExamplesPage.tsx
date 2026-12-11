@@ -50,6 +50,7 @@ export function ExamplesPage() {
           <p aria-live="polite" className="text-[15px] text-muted">
             {items.length} {items.length === 1 ? exemples.showingOne : exemples.showing}
           </p>
+          <p className="max-w-[620px] text-[15px] leading-relaxed text-muted">{exemples.pagesNote}</p>
         </div>
 
         <ul className="mt-6 flex flex-col gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-3">
