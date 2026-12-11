@@ -304,6 +304,11 @@
       radial-gradient(46rem 30rem at 2% 72%, rgb(184 213 236 / 0.34), transparent 66%);
     background-repeat: no-repeat;
     background-size: cover;
+    /* Its own layer, painted once: without this the browser re-rastered the
+       whole viewport on every scroll frame and the smooth scroll cost six
+       times the frames of native. */
+    transform: translateZ(0);
+    will-change: transform;
   }
   /* No sideways scroll at any width, and no stray scroll container: clip
      keeps position: sticky working, unlike hidden. */
