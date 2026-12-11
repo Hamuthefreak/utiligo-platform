@@ -164,7 +164,7 @@ h2 { font-size: clamp(1.6rem, 3.4vw, 2.15rem); letter-spacing: -0.035em; line-he
 .more { margin-top: 1.1rem; font-size: 15px; }
 .more a {
   display: inline-flex; align-items: center; min-height: 44px;
-  color: var(--lime-deep); font-weight: 600; text-underline-offset: 3px;
+  color: var(--accent-deep); font-weight: 600; text-underline-offset: 3px;
 }
 
 /*
@@ -215,7 +215,7 @@ nav.top a[aria-current='page'] { color: var(--ink); font-weight: 600; box-shadow
 .hours tr:last-child th, .hours tr:last-child td { border-bottom: 0; }
 .place p { margin: 0.25rem 0; font-size: 15.5px; }
 .place .addr { font-family: var(--display); font-weight: 700; font-size: 17px; color: var(--ink); }
-.place a { color: var(--lime-deep); text-underline-offset: 3px; font-weight: 600; }
+.place a { color: var(--accent-deep); text-underline-offset: 3px; font-weight: 600; }
 .map {
   margin-top: 1.2rem; width: 100%; height: auto; display: block;
   border: 1px solid var(--line); border-radius: 16px;
@@ -555,6 +555,7 @@ body[data-trade='resto'] .call-block { background: #2a1a13; }
 
 /* The close detail beside the hours: a second picture, same frame as the hero. */
 .detail { margin: 1.4rem 0 0; }
+.detail figcaption { font-size: 12.5px; color: var(--muted); margin-top: 0.6rem; }
 .detail img {
   width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
   border-radius: 16px; border: 1px solid var(--line);

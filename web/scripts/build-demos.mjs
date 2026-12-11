@@ -24,30 +24,37 @@ const detail = {
   plumber: {
     src: '/demos/plumber/detail.webp',
     alt: t('An open toolbox on a basement floor: a pipe wrench, a coil of white tape and a brass fitting.', 'Coffre à outils ouvert sur un plancher de sous-sol : clé à tuyau, rouleau de ruban blanc et raccord en laiton.'),
+    cap: t('The kit in the van: a pipe wrench, tape and a brass fitting.', 'La trousse dans la camionnette : clé à tuyau, ruban et raccord en laiton.'),
   },
   barber: {
     src: '/demos/barber/detail.webp',
     alt: t('Barber tools on a cream towel: scissors, a straight razor, a comb and a small bottle of oil.', 'Outils de barbier sur une serviette crème : ciseaux, rasoir droit, peigne et petit flacon d’huile.'),
+    cap: t('The tools, cleaned between chairs.', 'Les outils, nettoyés entre deux chaises.'),
   },
   dental: {
     src: '/demos/dental/detail.webp',
     alt: t('A dental chair armrest with a tray of clean instruments and a folded pale towel.', 'Accoudoir de fauteuil dentaire avec plateau d’instruments propres et serviette pâle pliée.'),
+    cap: t('Instruments come out of the sterilizer for every patient.', 'Les instruments sortent du stérilisateur pour chaque patient.'),
   },
   shop: {
     src: '/demos/shop/detail.webp',
     alt: t('A wooden crate of apples and green grapes beside a paper bag and a glass bottle on a shop counter.', 'Caisse de bois de pommes et de raisins verts à côté d’un sac de papier et d’une bouteille de verre sur un comptoir.'),
+    cap: t('Fruit comes in twice a week, from a farm in Lanaudière.', 'Les fruits arrivent deux fois par semaine, d’une ferme de Lanaudière.'),
   },
   contractor: {
     src: '/demos/contractor/detail.webp',
     alt: t('An open electrical panel with neat rows of breakers, a coil of cable and a yellow voltage tester.', 'Panneau électrique ouvert avec rangées de disjoncteurs, rouleau de câble et testeur de tension jaune.'),
+    cap: t('The cable goes through the wall, not around it.', 'Le câble passe dans le mur, pas autour.'),
   },
   salon: {
     src: '/demos/salon/detail.webp',
     alt: t('A salon shelf with three glass bottles, a folded towel and a small vase with one stem.', 'Tablette de salon avec trois flacons de verre, serviette pliée et petit vase avec une tige.'),
+    cap: t('The products on the shelf are the ones we use in the chair.', 'Les produits de la tablette sont ceux qu’on utilise au fauteuil.'),
   },
   resto: {
     src: '/demos/resto/detail.webp',
     alt: t('A small table set for two: two plates, folded napkins, a candle and a glass of water.', 'Petite table dressée pour deux : deux assiettes, serviettes pliées, chandelle et verre d’eau.'),
+    cap: t('Table four, set for the first sitting.', 'La table quatre, dressée pour le premier service.'),
   },
 }
 
@@ -519,10 +526,9 @@ ${priceRows(d, d.services)}
       </div>`
 }
 
-function mapBlock(d) {
-  return `<img class="map" src="/demos/map.svg" width="320" height="190" loading="lazy" decoding="async" alt="${esc(d.addr[0])}, near ${esc(place[d.slug].cross)}, ${esc(place[d.slug].hood)}" />
-          <p class="mapnote">${esc(place[d.slug].hood)} · ${esc(d.addr[0])}</p>`
-}
+/* There used to be a drawn map here, the same four blocks and green dot on
+   every demo. It read as a placeholder, not a map, so the address block stands
+   on its own: street, phone, transit, and nothing faked in between. */
 
 function callBlock(d, withSay) {
   const say = withSay
@@ -676,6 +682,7 @@ ${hoursTable(d)}
                  width="1400" height="1050" loading="lazy" decoding="async"
                  data-alt-en="${esc(detail[d.slug].alt.en)}" data-alt-fr="${esc(detail[d.slug].alt.fr)}"
                  alt="${esc(detail[d.slug].alt.en)}" />
+            <figcaption>${bi(detail[d.slug].cap)}</figcaption>
           </figure>
         </div>
         <div class="place" id="place">
@@ -686,7 +693,6 @@ ${hoursTable(d)}
           <p><a class="tel-link" href="tel:${d.tel}">${d.phone}</a></p>
           <p>${bi(d.area)}</p>
           <p>${bi(d.metro)}</p>
-          ${mapBlock(d)}
         </div>
       </div>
     </div>
@@ -756,7 +762,6 @@ function contactBody(d) {
           <p><a class="tel-link" href="tel:${d.tel}">${d.phone}</a></p>
           <p>${bi(d.area)}</p>
           <p>${bi(d.metro)}</p>
-          ${mapBlock(d)}
         </div>
         <div>
           <p class="eyebrow">${bi(t('Hours', 'Heures'))}</p>
@@ -772,6 +777,7 @@ ${hoursTable(d)}
                  width="1400" height="1050" loading="lazy" decoding="async"
                  data-alt-en="${esc(detail[d.slug].alt.en)}" data-alt-fr="${esc(detail[d.slug].alt.fr)}"
                  alt="${esc(detail[d.slug].alt.en)}" />
+            <figcaption>${bi(detail[d.slug].cap)}</figcaption>
           </figure>
         </div>
       </div>
