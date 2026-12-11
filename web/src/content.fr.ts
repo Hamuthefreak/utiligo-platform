@@ -80,7 +80,7 @@ export const fr: Dict = {
         word: 'Barbier',
         kicker: 'Sans rendez-vous ou sur rendez-vous',
         action: 'Réserver un fauteuil',
-        image: '/demos/barber/hero-480.webp',
+        image: '/demos/barber/card.webp',
       },
       {
         id: 'redesign',
@@ -93,7 +93,7 @@ export const fr: Dict = {
         word: 'Clinique',
         kicker: 'Rendez-vous et itinéraire',
         action: 'Prendre rendez-vous',
-        image: '/demos/dental/hero-480.webp',
+        image: '/demos/dental/card.webp',
       },
       {
         id: 'landing',
@@ -106,7 +106,7 @@ export const fr: Dict = {
         word: 'Dépanneur',
         kicker: 'Commander pour emporter',
         action: 'Commander d’avance',
-        image: '/demos/shop/hero-480.webp',
+        image: '/demos/shop/card.webp',
       },
     ],
   },

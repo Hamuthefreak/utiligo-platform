@@ -95,7 +95,7 @@ export const en = {
         word: 'Barber',
         kicker: 'Walk-ins and bookings',
         action: 'Book a chair',
-        image: '/demos/barber/hero-480.webp',
+        image: '/demos/barber/card.webp',
       },
       {
         id: 'redesign',
@@ -108,7 +108,7 @@ export const en = {
         word: 'Clinic',
         kicker: 'Appointments and directions',
         action: 'Book a visit',
-        image: '/demos/dental/hero-480.webp',
+        image: '/demos/dental/card.webp',
       },
       {
         id: 'landing',
@@ -121,7 +121,7 @@ export const en = {
         word: 'Shop',
         kicker: 'Order for pickup',
         action: 'Order ahead',
-        image: '/demos/shop/hero-480.webp',
+        image: '/demos/shop/card.webp',
       },
     ],
   },

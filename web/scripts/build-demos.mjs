@@ -54,6 +54,7 @@ const detail = {
 const demos = [
   {
     slug: 'plumber',
+    theme: '#f4f6f7',
     layout: 'list',
     mark: 'PB',
     name: 'Plomberie Bélanger',
@@ -68,8 +69,8 @@ const demos = [
     lede: t('Two plumbers, one van, and a price on the phone before we drive. Most jobs are done the same day.', 'Deux plombiers, une camionnette, et un prix au téléphone avant de partir. La plupart des travaux se font le jour même.'),
     cta: t('Call 514-555-0117', 'Appeler le 514-555-0117'),
     trust: [t('Same-day visits', 'Visite le jour même'), t('Price before we start', 'Prix avant de commencer'), t('Licensed and insured', 'Licencié et assuré')],
-    alt: t('A painted basement corner: copper pipes, a red valve wheel, a bucket under a drip and an open toolbox.', 'Coin de sous-sol peint : tuyaux de cuivre, robinet rouge, chaudière sous une fuite et coffre à outils ouvert.'),
-    caption: t('A basement on Rue Drolet, painted for this demo.', 'Un sous-sol de la rue Drolet, peint pour cette démo.'),
+    alt: t('A plumber’s hands on a pipe wrench under a kitchen sink, the cabinet open and tools on the floor.', 'Les mains d’un plombier sur une clé à tuyau sous un évier de cuisine, armoire ouverte et outils au sol.'),
+    caption: t('A sink on Rue Drolet, photographed for this demo.', 'Un évier de la rue Drolet, photographié pour cette démo.'),
     servicesTitle: t('What we fix', 'Ce qu’on répare'),
     servicesSub: t('Prices are for a standard job in a house or a triplex. We confirm the price on the phone.', 'Les prix visent un travail standard dans une maison ou un triplex. On confirme le prix au téléphone.'),
     services: [
@@ -99,6 +100,7 @@ const demos = [
   },
   {
     slug: 'barber',
+    theme: '#f6efe3',
     layout: 'list',
     mark: 'RW',
     name: 'Rue Wellington Barbers',
@@ -113,8 +115,8 @@ const demos = [
     lede: t('A neighbourhood barbershop on Rue Wellington. Open six days, coffee while you wait, and the same barber every time you come back.', 'Un barbier de quartier sur la rue Wellington. Ouvert six jours, café pendant l’attente, et le même barbier chaque fois.'),
     cta: t('Call the shop', 'Appeler le salon'),
     trust: [t('Walk in, sit down', 'Entrez, asseyez-vous'), t('Cash or card', 'Comptant ou carte'), t('Kids welcome', 'Enfants bienvenus')],
-    alt: t('A painted barbershop window on Rue Wellington: a striped pole, two chairs and a mirror inside, a bicycle outside.', 'Vitrine de barbier peinte sur la rue Wellington : enseigne rayée, deux chaises et un miroir à l’intérieur, un vélo dehors.'),
-    caption: t('The window on Wellington, painted for this demo.', 'La vitrine sur Wellington, peinte pour cette démo.'),
+    alt: t('A black leather barber chair in front of a mirror, with clippers and bottles on the shelf behind.', 'Fauteuil de barbier en cuir noir devant un miroir, tondeuses et flacons sur la tablette derrière.'),
+    caption: t('The chair on Wellington, photographed for this demo.', 'Le fauteuil sur Wellington, photographié pour cette démo.'),
     servicesTitle: t('Prices', 'Prix'),
     servicesSub: t('Prices include tax. A cut takes twenty-five to forty minutes.', 'Les prix incluent les taxes. Une coupe prend de vingt-cinq à quarante minutes.'),
     services: [
@@ -145,6 +147,7 @@ const demos = [
   },
   {
     slug: 'dental',
+    theme: '#f5faf8',
     layout: 'cards',
     mark: 'DV',
     name: 'Clinique Dentaire Villeray',
@@ -159,8 +162,8 @@ const demos = [
     lede: t('Two dentists, one quiet office, and appointments that start on time. Most insurance plans accepted, and the cost is explained before the work starts.', 'Deux dentistes, un cabinet calme, et des rendez-vous qui commencent à l’heure. La plupart des assurances sont acceptées, et le coût est expliqué avant les soins.'),
     cta: t('Call the clinic', 'Appeler la clinique'),
     trust: [t('Evening hours on Wednesday', 'Heures du soir le mercredi'), t('Claims sent for you', 'Réclamations envoyées pour vous'), t('Emergency slots each morning', 'Plages d’urgence chaque matin')],
-    alt: t('A painted dental clinic front in Villeray: an awning, a window with a dental chair and a plant, a tooth-shaped sign.', 'Façade de clinique dentaire peinte à Villeray : auvent, fenêtre avec fauteuil et plante, enseigne en forme de dent.'),
-    caption: t('The clinic on Jean-Talon Est, painted for this demo.', 'La clinique sur Jean-Talon Est, peinte pour cette démo.'),
+    alt: t('A pale dental chair under an overhead lamp, with a clean instrument tray beside it.', 'Fauteuil dentaire pâle sous une lampe suspendue, plateau d’instruments propres à côté.'),
+    caption: t('A room on Jean-Talon Est, photographed for this demo.', 'Une salle sur Jean-Talon Est, photographiée pour cette démo.'),
     servicesTitle: t('Services and prices', 'Services et prix'),
     servicesSub: t('Prices are for patients without insurance. We tell you what your plan covers before we begin.', 'Prix pour les patients sans assurance. On vous dit ce que votre régime couvre avant de commencer.'),
     services: [
@@ -191,6 +194,7 @@ const demos = [
   },
   {
     slug: 'shop',
+    theme: '#fbf3e6',
     layout: 'shelf',
     mark: 'SZ',
     name: 'Marché Saint-Zotique',
@@ -205,8 +209,8 @@ const demos = [
     lede: t('A small shop on Rue Saint-Zotique. Fresh bread in the morning, cold beer until close, and a phone number for when you are two minutes away.', 'Une petite épicerie sur la rue Saint-Zotique. Pain frais le matin, bière froide jusqu’à la fermeture, et un numéro pour quand vous êtes à deux minutes.'),
     cta: t('Call ahead: 514-555-0163', 'Appeler d’avance : 514-555-0163'),
     trust: [t('Bread baked in the neighbourhood', 'Pain cuit dans le quartier'), t('Local produce', 'Produits locaux'), t('Open until 22:00', 'Ouvert jusqu’à 22 h')],
-    alt: t('A painted corner grocery in Montreal: crates of apples and tomatoes under a striped awning, a cat on the step.', 'Épicerie de coin peinte à Montréal : caisses de pommes et de tomates sous un auvent rayé, un chat sur le perron.'),
-    caption: t('The shop on Saint-Zotique, painted for this demo.', 'Le magasin sur Saint-Zotique, peint pour cette démo.'),
+    alt: t('Glass jars of grains, dried fruit and preserves on wooden shelves, with paper bags below.', 'Bocaux de verre de grains, fruits séchés et conserves sur des tablettes de bois, sacs de papier en dessous.'),
+    caption: t('The shelves on Saint-Zotique, photographed for this demo.', 'Les tablettes sur Saint-Zotique, photographiées pour cette démo.'),
     servicesTitle: t('What is on the shelf', 'Ce qu’on a en tablette'),
     servicesSub: t('A short list of what people ask for most. Call and we will say what is in today.', 'Une courte liste de ce qu’on demande le plus. Appelez et on vous dit ce qui est arrivé aujourd’hui.'),
     services: [
@@ -236,6 +240,7 @@ const demos = [
   },
   {
     slug: 'contractor',
+    theme: '#f2f1ec',
     layout: 'list',
     mark: 'RE',
     name: 'Rivet Électrique',
@@ -251,8 +256,8 @@ const demos = [
     lede: t('Two licensed electricians and a small crew. We pull the permit, do the Hydro-Québec paperwork, and leave the site clean.', 'Deux électriciens licenciés et une petite équipe. On sort le permis, on fait les papiers d’Hydro-Québec et on laisse le chantier propre.'),
     cta: t('Call for a quote', 'Appeler pour une soumission'),
     trust: [t('Written price the same day', 'Prix écrit le jour même'), t('Permit and inspection included', 'Permis et inspection inclus'), t('Evening work available', 'Travail de soir disponible')],
-    alt: t('A painted electrician’s van at the curb in front of a Montreal triplex, an open fuse panel and a tool bag on the ground.', 'Camionnette d’électricien peinte devant un triplex de Montréal, panneau de fusibles ouvert et sac d’outils au sol.'),
-    caption: t('A job on Rue Saint-Denis, painted for this demo.', 'Un chantier de la rue Saint-Denis, peint pour cette démo.'),
+    alt: t('An open electrical panel with rows of breakers, a yellow voltage tester on the edge and a coil of copper cable below.', 'Panneau électrique ouvert avec rangées de disjoncteurs, testeur de tension jaune sur le rebord et rouleau de câble de cuivre en dessous.'),
+    caption: t('A panel on Rue Saint-Denis, photographed for this demo.', 'Un panneau de la rue Saint-Denis, photographié pour cette démo.'),
     servicesTitle: t('What we do', 'Ce qu’on fait'),
     servicesSub: t('Prices are starting points for a house or a triplex. A written quote follows the visit, and the visit is free on the island.', 'Les prix sont des points de départ pour une maison ou un triplex. Une soumission écrite suit la visite, et la visite est gratuite sur l’île.'),
     services: [
@@ -282,6 +287,7 @@ const demos = [
   },
   {
     slug: 'salon',
+    theme: '#faf5f1',
     layout: 'list',
     mark: 'SM',
     name: 'Studio Mèche',
@@ -296,8 +302,8 @@ const demos = [
     lede: t('Four chairs, two sinks and a small team that knows your hair. Colour, cuts and gel nails, by appointment.', 'Quatre chaises, deux lavabos et une petite équipe qui connaît vos cheveux. Couleur, coupes et ongles en gel, sur rendez-vous.'),
     cta: t('Book a chair', 'Réserver une chaise'),
     trust: [t('Colour specialists', 'Spécialistes de la couleur'), t('Gel nails on site', 'Ongles en gel sur place'), t('Open Thursday and Friday nights', 'Ouvert jeudi et vendredi soir')],
-    alt: t('A painted hair salon interior: one chair facing a round mirror, a plant, scissors and a comb on a shelf.', 'Intérieur de salon de coiffure peint : une chaise devant un miroir rond, une plante, des ciseaux et un peigne sur une tablette.'),
-    caption: t('The room on Mont-Royal, painted for this demo.', 'La salle sur Mont-Royal, peinte pour cette démo.'),
+    alt: t('A round brass mirror over a stone counter with brushes and amber bottles, a pale chair in front.', 'Miroir rond en laiton au-dessus d’un comptoir de pierre avec brosses et flacons ambrés, chaise pâle devant.'),
+    caption: t('The station on Mont-Royal, photographed for this demo.', 'Le poste sur Mont-Royal, photographié pour cette démo.'),
     servicesTitle: t('Prices', 'Prix'),
     servicesSub: t('Prices depend on hair length and how much colour you need. We confirm before we start.', 'Les prix varient selon la longueur et la quantité de couleur. On confirme avant de commencer.'),
     services: [
@@ -328,6 +334,7 @@ const demos = [
   },
   {
     slug: 'resto',
+    theme: '#fbf4e8',
     layout: 'menu',
     mark: 'CB',
     name: 'Café Bécane',
@@ -342,8 +349,8 @@ const demos = [
     lede: t('Twelve tables, one kitchen, bread from the bakery across the street. Breakfast at seven, lunch until three, wine on Thursday, Friday and Saturday nights.', 'Douze tables, une cuisine, le pain de la boulangerie d’en face. Déjeuner à sept heures, dîner jusqu’à quinze heures, vin les jeudis, vendredis et samedis soirs.'),
     cta: t('Book a table', 'Réserver une table'),
     trust: [t('28 seats', '28 places'), t('Bread from across the street', 'Pain de la boulangerie d’en face'), t('Wine nights Thursday to Saturday', 'Soirées vin du jeudi au samedi')],
-    alt: t('A painted café interior: an espresso machine on a wooden counter, two cups, a bicycle outside the window.', 'Intérieur de café peint : machine à espresso sur un comptoir de bois, deux tasses, un vélo devant la fenêtre.'),
-    caption: t('The counter on Beaubien, painted for this demo.', 'Le comptoir sur Beaubien, peint pour cette démo.'),
+    alt: t('A steel espresso machine and a glass case of croissants on a wooden café counter.', 'Machine à espresso en acier et vitrine de croissants sur un comptoir de café en bois.'),
+    caption: t('The counter, photographed for this demo.', 'Le comptoir, photographié pour cette démo.'),
     servicesTitle: t('The menu, this week', 'Le menu, cette semaine'),
     servicesSub: t('Served from seven. The kitchen closes at three. Prices in Canadian dollars, tax extra.', 'Servi dès sept heures. La cuisine ferme à quinze heures. Prix en dollars canadiens, taxes en sus.'),
     services: [
@@ -551,8 +558,7 @@ function shell(d, { path, current, title, desc, body }) {
 <meta name="description" content="${esc(desc.en)}" />
 <link rel="canonical" href="https://utiligo.ca${path}" />
 <meta name="robots" content="index, follow" />
-<meta name="theme-color" content="#f7f3e9" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#121511" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="${d.theme}" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Utiligo" />
 <meta property="og:locale" content="en_CA" />
@@ -632,10 +638,8 @@ function homeBody(d) {
       <ul class="trust">${trust}</ul>
     </div>
     <figure class="hero-art rise" style="--d:80ms">
-      <img src="/demos/${d.slug}/hero-1280.webp"
-           srcset="/demos/${d.slug}/hero-960.webp 960w, /demos/${d.slug}/hero-1280.webp 1280w"
-           sizes="(min-width: 860px) 520px, 92vw"
-           width="1280" height="691" loading="lazy" decoding="async"
+      <img src="/demos/${d.slug}/hero.webp"
+           width="1400" height="875" fetchpriority="high" decoding="async"
            data-alt-en="${esc(d.alt.en)}" data-alt-fr="${esc(d.alt.fr)}" alt="${esc(d.alt.en)}" />
       <figcaption>${bi(d.caption)}</figcaption>
     </figure>
@@ -669,7 +673,7 @@ ${hoursTable(d)}
           <p class="fine">${bi(d.hoursNote)}</p>
           <figure class="detail">
             <img src="${detail[d.slug].src}"
-                 width="1200" height="900" loading="lazy" decoding="async"
+                 width="1400" height="1050" loading="lazy" decoding="async"
                  data-alt-en="${esc(detail[d.slug].alt.en)}" data-alt-fr="${esc(detail[d.slug].alt.fr)}"
                  alt="${esc(detail[d.slug].alt.en)}" />
           </figure>
@@ -765,7 +769,7 @@ ${hoursTable(d)}
           <p class="fine">${bi(d.hoursNote)}</p>
           <figure class="detail">
             <img src="${detail[d.slug].src}"
-                 width="1200" height="900" loading="lazy" decoding="async"
+                 width="1400" height="1050" loading="lazy" decoding="async"
                  data-alt-en="${esc(detail[d.slug].alt.en)}" data-alt-fr="${esc(detail[d.slug].alt.fr)}"
                  alt="${esc(detail[d.slug].alt.en)}" />
           </figure>
