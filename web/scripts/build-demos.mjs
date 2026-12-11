@@ -275,7 +275,7 @@ const demos = [
       { name: t('Small commercial', 'Petit commercial'), note: t('Café, shop or office, after hours.', 'Café, commerce ou bureau, après les heures.'), price: t('Quoted per job', 'Soumission par projet') },
       { name: t('Emergency call', 'Appel d’urgence'), note: t('No power, burning smell, a tripping main.', 'Pas de courant, odeur de brûlé, disjoncteur principal qui saute.'), price: t('from 220 $', 'à partir de 220 $') },
     ],
-    hoursTitle: t('Hours', 'Heures'),
+    hoursTitle: t('When we work', 'Quand on travaille'),
     hours: [
       [t('Monday to Friday', 'Du lundi au vendredi'), '7:00 – 17:00'],
       [t('Saturday', 'Samedi'), '8:00 – 14:00'],
