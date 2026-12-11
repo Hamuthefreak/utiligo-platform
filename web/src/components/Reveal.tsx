@@ -1,8 +1,8 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 
 import { cx } from '../lib/cx'
-import { useInView } from '../lib/useInView'
+import { onInView } from '../lib/useInView'
 
 /*
   The entrance measured on the reference site: the block starts almost
@@ -32,12 +32,31 @@ export function Reveal({
   once?: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const seen = useInView(ref, once)
+  /*
+    The class goes on the element from the observer callback, not through
+    React state. A state change re-rendered the block and recalculated style
+    for its whole subtree, and a scroll brings about forty blocks into view.
+  */
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (!once) {
+      const io = new IntersectionObserver(
+        ([e]) => {
+          if (e) el.classList.toggle('is-in', e.isIntersecting)
+        },
+        { rootMargin: '0px 0px -10% 0px' },
+      )
+      io.observe(el)
+      return () => io.disconnect()
+    }
+    return onInView(el, () => el.classList.add('is-in'))
+  }, [once])
 
   return (
     <div
       ref={ref}
-      className={cx('reveal', seen && 'is-in', className)}
+      className={cx('reveal', className)}
       style={{ ['--reveal-y' as string]: `${y}px`, ['--reveal-delay' as string]: `${delay}s` }}
     >
       {children}

@@ -41,6 +41,18 @@ function pool(rootMargin: string) {
   return p
 }
 
+/* The callback form: the observer calls you once and you change the DOM
+   directly, so a block that comes into view does not re-render React. */
+export function onInView(el: Element, cb: () => void, rootMargin = '0px 0px -10% 0px') {
+  const { io, entries } = pool(rootMargin)
+  entries.set(el, { cb, once: true })
+  io.observe(el)
+  return () => {
+    entries.delete(el)
+    io.unobserve(el)
+  }
+}
+
 export function useInView(ref: RefObject<Element | null>, once = true, rootMargin = '0px 0px -10% 0px') {
   const [seen, setSeen] = useState(false)
 
