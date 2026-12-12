@@ -727,7 +727,12 @@
     short screen, where a pinned panel could hide its own bottom under the
     bar, and when the visitor asks for less motion.
   */
-  @media (prefers-reduced-motion: no-preference) and (min-height: 700px) {
+  /*
+    Only where the cards sit side by side. Below 1024 px they are one under
+    the other, and a pinned card there lands on the card after it: on a phone
+    the three price cards were seen stacked on top of each other.
+  */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 700px) and (min-width: 1024px) {
     .panel {
       position: sticky;
       top: 120px;
@@ -877,7 +882,7 @@
     /* The bar is 60 px tall plus the home indicator. 96 px keeps the last
        line of the footer clear of it, with room for a two-line button. */
     .action-bar-space {
-      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
     }
   }
 
@@ -1071,5 +1076,140 @@
   .action-bar,
   .action-bar-hide {
     transition: none;
+  }
+}
+
+/*
+  The demo stage keeps the height the collage needs on a wide screen. On a
+  phone the collage is gone and the stage grows with its content instead.
+*/
+.hero-stage {
+  height: calc(var(--ridge) + 262px + 80px);
+}
+
+/*
+  The phone and tablet layout, under 1024 px.
+
+  The desktop hero is one collage: the window stands in the meadow, the near
+  hills pass in front of it, and the trade names sit on a soft band over the
+  bottom of the window. On a phone the window is drawn at full size and is
+  taller than that band, so the names landed on the window, the paper ramp
+  clipped its bottom, and the next section's words showed through the wash.
+
+  Here the hero is a plain stack: sky, the words, the window with room around
+  it, then the trade names on paper. The hills and the two fades are not drawn
+  at all, so nothing covers the window and the scroll has three large pictures
+  fewer to paint. Each section sits on solid paper: the next one can never
+  show through the one above it.
+*/
+@media (max-width: 1023px) {
+  /* One opaque canvas. The fixed mesh of washes is off on phones: a
+     full-screen fixed layer is the first thing to cost frames on iOS, and it
+     has nothing to show now that every section is solid. */
+  body {
+    background-image: none;
+    background-color: var(--color-paper);
+  }
+  body::before {
+    display: none;
+  }
+  main,
+  footer,
+  .action-bar-space {
+    background-color: var(--color-paper);
+  }
+
+  /* The hero ends on paper, so the next section starts on the same colour. */
+  .hero {
+    background-image: linear-gradient(
+      180deg,
+      var(--color-sky) 0%,
+      var(--color-sky) calc(100% - 150px),
+      var(--color-paper) 100%
+    );
+  }
+  .hero-copy {
+    padding-top: calc(128px + env(safe-area-inset-top, 0px));
+  }
+  .hero-prices {
+    margin-top: 28px;
+  }
+  .hero-meadow,
+  .hero-front,
+  .hero-haze,
+  .hero-fade-words,
+  .hero-fade-paper {
+    display: none;
+  }
+  .hero-stage {
+    height: auto;
+    margin-top: 36px;
+  }
+  .hero-mock {
+    padding-inline: 20px;
+  }
+  /* The phone frame already casts its own shadow. The extra layer was a
+     faint blue board behind the card on the sky. */
+  .hero-mock .mock-shadow {
+    display: none;
+  }
+  .hero-clients {
+    position: static;
+    margin-top: 32px;
+    padding: 0 20px 40px;
+    background: none;
+  }
+  .hero-clients p {
+    color: var(--color-muted);
+    text-shadow: none;
+  }
+  .hero-clients ul {
+    gap: 10px 28px;
+    color: var(--color-ink);
+    text-shadow: none;
+  }
+  .hero-clients li {
+    font-size: 19px;
+  }
+
+  /* A phone is not a place for an endless drift on every picture. */
+  .ambient,
+  .ambient-slow,
+  .glow {
+    animation: none;
+    will-change: auto;
+  }
+
+  /*
+    No reveal on a phone. A thumb crosses a screen faster than a fade, so a
+    section was often half-there while it went by, and a jump to an anchor can
+    skip the observer altogether and leave a block invisible. Here the page is
+    simply there: every block, every picture, every rule. The hero's own
+    entrance still plays, and nothing waits on a scroll.
+  */
+  .reveal,
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .reveal.is-in [data-pic],
+  .reveal.is-in .heading-rule,
+  .reveal.is-in [data-sec-rule]::after,
+  .reveal.is-in .sec-rule::after,
+  .reveal.is-in .footer-mark,
+  .reveal.is-in .price-rule,
+  .reveal.is-in .step-line,
+  .reveal.is-in .step {
+    animation: none;
+  }
+
+  /* The top bar sits under the notch when the site is opened from the home
+     screen, and the hero clears it by the same amount. */
+  header[data-nav] {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  html {
+    scroll-padding-top: calc(88px + env(safe-area-inset-top, 0px));
   }
 }

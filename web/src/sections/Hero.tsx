@@ -54,7 +54,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative overflow-hidden bg-[linear-gradient(180deg,var(--color-sky)_0%,var(--color-sky)_calc(100%-300px),transparent_100%)] [container-type:inline-size]"
+      className="hero relative overflow-hidden bg-[linear-gradient(180deg,var(--color-sky)_0%,var(--color-sky)_calc(100%-300px),transparent_100%)] [container-type:inline-size]"
       style={{
         ['--mock-w' as string]: 'min(842px, 100cqw - 40px)',
         ['--scene-w' as string]: 'max(100cqw, 1100px)',
@@ -64,7 +64,7 @@ export function Hero() {
       }}
     >
       {/* Copy */}
-      <div className="relative z-10 mx-auto flex max-w-[1140px] flex-col items-center px-5 pt-[112px] text-center sm:px-8 sm:pt-[118px]">
+      <div className="hero-copy relative z-10 mx-auto flex max-w-[1140px] flex-col items-center px-5 pt-[112px] text-center sm:px-8 sm:pt-[118px]">
         <h1
           id="hero-title"
           className="text-balance font-display text-[40px] font-bold leading-[1.02] tracking-[-0.04em] text-ink sm:text-[48px] sm:leading-[0.99] sm:tracking-[-0.036em] lg:text-[56px]"
@@ -96,7 +96,7 @@ export function Hero() {
           already written for the prices page.
         */}
         <ul
-          className="rise-in mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[14.5px] font-semibold text-body"
+          className="hero-prices rise-in mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[14.5px] font-semibold text-body"
           style={{ ['--rise' as string]: '8px', ['--rise-delay' as string]: '0.24s' }}
         >
           {hero.priceItems.map((item) => (
@@ -113,7 +113,7 @@ export function Hero() {
       {/* The stage carries 170 px of extra height below the hills: that is the
           room the meadow needs to pass into the section under it, instead of
           stopping on a straight line. */}
-      <div className="relative mt-12" style={{ height: 'calc(var(--ridge) + 262px + 80px)' }}>
+      <div className="hero-stage relative mt-12">
         <img
           src={images.hero}
           srcSet={`${images.heroSmall} 1280w, ${images.hero} 1536w`}
@@ -134,7 +134,7 @@ export function Hero() {
           style={{ top: `calc(var(--ridge) - var(--scene-w) * ${RIDGE_AT} - 2px)`, height: `calc(var(--scene-w) * ${RIDGE_AT})`, background: 'linear-gradient(to bottom, var(--color-sky), color-mix(in oklab, var(--color-sky) 50%, transparent) 22%, color-mix(in oklab, var(--color-paper) 16%, transparent) 75%, transparent)' }}
         />
 
-        <div ref={stage} className="relative z-10 mx-auto" style={{ width: narrow ? '100%' : 'var(--mock-w)' }}>
+        <div ref={stage} className="hero-mock relative z-10 mx-auto" style={{ width: narrow ? '100%' : 'var(--mock-w)' }}>
           {/* The shadow is its own layer, so it can fade in without repainting the window. */}
           <div
             aria-hidden
@@ -199,7 +199,7 @@ export function Hero() {
         />
         {/* A soft band under the words. It fades at both ends: a band that ends
             on a solid stop draws the straight line it was meant to hide. */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[80px] z-20 h-[260px] bg-[linear-gradient(to_bottom,rgb(26_48_10/0)_0%,rgb(26_48_10/0.5)_34%,rgb(26_48_10/0.62)_62%,rgb(26_48_10/0.24)_86%,rgb(26_48_10/0)_100%)]" />
+        <div aria-hidden className="hero-fade-words pointer-events-none absolute inset-x-0 bottom-[80px] z-20 h-[260px] bg-[linear-gradient(to_bottom,rgb(26_48_10/0)_0%,rgb(26_48_10/0.5)_34%,rgb(26_48_10/0.62)_62%,rgb(26_48_10/0.24)_86%,rgb(26_48_10/0)_100%)]" />
         {/*
           The meadow passes into the paper, and this is the only thing that
           does it. One ramp, from clear at the top to the section's own colour,
@@ -211,14 +211,14 @@ export function Hero() {
         */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[300px] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-paper)_0%,transparent)_0%,color-mix(in_oklab,var(--color-paper)_50%,transparent)_20%,var(--color-paper)_75%,var(--color-paper)_100%)]"
+          className="hero-fade-paper pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[300px] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-paper)_0%,transparent)_0%,color-mix(in_oklab,var(--color-paper)_50%,transparent)_20%,var(--color-paper)_75%,var(--color-paper)_100%)]"
         />
 
         {/* Logos on the grass */}
         {/* A soft wash of dark behind the trade names: the grass behind them is
             bright, and white type on it is hard to read without it. It fades at
             both ends, so it has no edge of its own. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-[80px] z-40 bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,rgb(18_21_17/0.42)_32%,rgb(18_21_17/0.5)_72%,rgb(18_21_17/0)_100%)] px-5 pb-24 text-center sm:pb-28">
+        <div className="hero-clients pointer-events-none absolute inset-x-0 bottom-[80px] z-40 bg-[linear-gradient(to_bottom,rgb(18_21_17/0)_0%,rgb(18_21_17/0.42)_32%,rgb(18_21_17/0.5)_72%,rgb(18_21_17/0)_100%)] px-5 pb-24 text-center sm:pb-28">
           <Reveal delay={0.5}>
             <p className="text-[15px] font-medium text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.6)]">{hero.clientsLabel}</p>
             <ul className="mx-auto mt-4 flex max-w-[820px] flex-wrap items-center justify-center gap-x-10 sm:gap-x-14 gap-y-3 text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.55),0_1px_3px_rgb(0_0_0/0.35)]" aria-label={ui.clientsNav}>
