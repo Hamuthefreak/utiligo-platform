@@ -16,6 +16,9 @@ import { useNarrow } from '../lib/useNarrow'
 /*
   The hero from the reference: headline over a painted sky, and the live
   product mock standing in the meadow with the near hills in front of it.
+  A phone has no room for that collage, so there the same painting is a plain
+  band under the window: sky, hills, then the paper. It sits in the page flow,
+  so it scrolls like every other block and can never sit on the window.
   The scene is one illustration drawn twice: the full image behind the mock
   and a cut-out of its foreground hills (same pixels, transparent sky) on
   top, both sized and placed identically so they line up at any width.
@@ -182,6 +185,31 @@ export function Hero() {
               </ScaledFrame>
             )}
           </div>
+        </div>
+
+        {/*
+          The meadow as its own block, under the window and in the flow.
+          It is drawn only under 1024 px; a wide screen keeps the collage
+          above, which uses the same picture as a layer.
+        */}
+        <div className="hero-hill-band">
+          <img
+            src={images.hero}
+            srcSet={`${images.heroSmall} 1280w, ${images.hero} 1536w`}
+            sizes="100vw"
+            alt=""
+            aria-hidden
+            width={1536}
+            height={1024}
+            className="hero-hill-band-img select-none"
+            loading="lazy"
+            decoding="async"
+          />
+          {/* The flat sky is laid over the top of the picture, so the picture's
+              own sky and the page's sky meet without a line. */}
+          <div aria-hidden className="hero-hill-band-sky" />
+          {/* The grass ends in the paper, never on a straight green edge. */}
+          <div aria-hidden className="hero-hill-band-paper" />
         </div>
 
         <img
